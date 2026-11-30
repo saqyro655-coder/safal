@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fresh Mart — Groceries Delivered Fresh</title>
-  <meta name="description" content="Fresh Mart: fresh fruits, vegetables and daily groceries. Order on WhatsApp, delivered same day.">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <title data-ja="Fresh Mart｜新鮮な食料品をその日のうちに">Fresh Mart — Groceries Delivered Fresh</title>
+  <meta name="description" content="Fresh Mart: fresh fruits, vegetables and daily groceries. Order on WhatsApp, delivered same day." data-ja-content="Fresh Mart：新鮮な果物・野菜・日用品。WhatsAppで注文、当日お届け。">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --green:#15803d; --lime:#84cc16; --light:#f0fdf4; --dark:#14281d; --muted:#4b6355; }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; }
-    body { font-family:"Nunito",sans-serif; color:var(--dark); background:#fff; line-height:1.6; }
+    body { font-family:"Nunito","Noto Sans JP",sans-serif; color:var(--dark); background:#fff; line-height:1.6; }
     a { color:inherit; text-decoration:none; }
     .container { width:min(1100px, 100% - 32px); margin-inline:auto; }
     h2 { font-size:clamp(1.7rem,4vw,2.4rem); text-align:center; font-weight:800; }
@@ -63,18 +63,18 @@
   </style>
 </head>
 <body>
-  <div class="topbar">🚚 Free delivery on orders above ¥3,000 · Same-day delivery</div>
+  <div class="topbar" data-ja="🚚 ¥3,000以上のご注文で送料無料 · 当日配達">🚚 Free delivery on orders above ¥3,000 · Same-day delivery</div>
   <nav><div class="container nav-inner">
     <a href="#" class="logo">🥬 Fresh Mart</a>
-    <button class="btn cart-btn" id="checkout">🛒 Order <span class="cart-count" id="count">0</span></button>
+    <button class="btn cart-btn" id="checkout">🛒 <span data-ja="注文">Order</span> <span class="cart-count" id="count">0</span></button>
   </div></nav>
 
   <header class="hero">
     <div class="container hero-inner">
       <div>
-        <h1>Fresh groceries,<br><span>delivered today.</span></h1>
-        <p>Farm-fresh fruits, vegetables and daily essentials from your neighbourhood store. Add items and send your order on WhatsApp.</p>
-        <a href="#shop" class="btn">Start Shopping</a>
+        <h1 data-ja="新鮮な食料品を、<br><span>今日お届け。</span>">Fresh groceries,<br><span>delivered today.</span></h1>
+        <p data-ja="地元のお店から、採れたての果物・野菜・日用品をお届け。商品を選んで、WhatsAppで注文を送るだけ。">Farm-fresh fruits, vegetables and daily essentials from your neighbourhood store. Add items and send your order on WhatsApp.</p>
+        <a href="#shop" class="btn" data-ja="買い物を始める">Start Shopping</a>
       </div>
       <div class="hero-emoji" aria-hidden="true">🧺</div>
     </div>
@@ -82,8 +82,8 @@
 
   <section id="shop">
     <div class="container">
-      <h2>Shop Products</h2>
-      <p class="sub">Tap "Add" then press Order to send your list on WhatsApp</p>
+      <h2 data-ja="商品一覧">Shop Products</h2>
+      <p class="sub" data-ja="「追加」をタップしてから「注文」を押すと、WhatsAppで注文リストを送れます">Tap "Add" then press Order to send your list on WhatsApp</p>
       <div class="filters" id="filters"></div>
       <div class="products" id="products"></div>
     </div>
@@ -91,42 +91,60 @@
 
   <section class="perks">
     <div class="container perk-grid">
-      <div class="perk"><div>🌱</div><h3>Farm Fresh</h3><p>Sourced daily from local farms.</p></div>
-      <div class="perk"><div>⚡</div><h3>Same-Day Delivery</h3><p>Order before 5pm, get it today.</p></div>
-      <div class="perk"><div>💵</div><h3>Cash or Online</h3><p>Pay the way that suits you.</p></div>
+      <div class="perk"><div>🌱</div><h3 data-ja="産地直送">Farm Fresh</h3><p data-ja="毎日、地元の農家から仕入れています。">Sourced daily from local farms.</p></div>
+      <div class="perk"><div>⚡</div><h3 data-ja="当日配達">Same-Day Delivery</h3><p data-ja="17時までのご注文で当日お届け。">Order before 5pm, get it today.</p></div>
+      <div class="perk"><div>💵</div><h3 data-ja="現金・オンライン決済OK">Cash or Online</h3><p data-ja="お好きな方法でお支払いいただけます。">Pay the way that suits you.</p></div>
     </div>
   </section>
 
-  <footer>© Fresh Mart · 78 Market Road, Your City · Open daily 7am – 9pm<br>Sample website by SafalSites</footer>
+  <footer data-ja="© Fresh Mart · ○○市○○町7-8 · 営業時間 毎日7:00〜21:00<br>SafalSites制作のサンプルサイト">© Fresh Mart · 78 Market Road, Your City · Open daily 7am – 9pm<br>Sample website by SafalSites</footer>
   <div class="toast" id="toast"></div>
-  <a href="../../index.html" class="back">← Back to portfolio</a>
+  <a href="../../index.html" class="back" data-ja="← ポートフォリオに戻る">← Back to portfolio</a>
+  <script src="../../js/i18n.js"></script>
 
   <script>
     const WHATSAPP = "819082852556"; // store's WhatsApp number
     const products = [
-      { name:"Bananas (1 dozen)", price:250, pic:"🍌", cat:"Fruits" },
-      { name:"Apples (1 kg)", price:600, pic:"🍎", cat:"Fruits" },
-      { name:"Mangoes (1 kg)", price:900, pic:"🥭", cat:"Fruits" },
-      { name:"Tomatoes (1 kg)", price:400, pic:"🍅", cat:"Vegetables" },
-      { name:"Potatoes (2 kg)", price:500, pic:"🥔", cat:"Vegetables" },
-      { name:"Carrots (1 kg)", price:300, pic:"🥕", cat:"Vegetables" },
-      { name:"Milk (1 L)", price:250, pic:"🥛", cat:"Dairy" },
-      { name:"Eggs (12)", price:350, pic:"🥚", cat:"Dairy" },
+      { id:"banana", en:"Bananas (1 dozen)", ja:"バナナ（1房）",    price:250, pic:"🍌", cat:"fruits" },
+      { id:"apple",  en:"Apples (1 kg)",     ja:"りんご（1kg）",    price:600, pic:"🍎", cat:"fruits" },
+      { id:"mango",  en:"Mangoes (1 kg)",    ja:"マンゴー（1kg）",  price:900, pic:"🥭", cat:"fruits" },
+      { id:"tomato", en:"Tomatoes (1 kg)",   ja:"トマト（1kg）",    price:400, pic:"🍅", cat:"vegetables" },
+      { id:"potato", en:"Potatoes (2 kg)",   ja:"じゃがいも（2kg）", price:500, pic:"🥔", cat:"vegetables" },
+      { id:"carrot", en:"Carrots (1 kg)",    ja:"にんじん（1kg）",  price:300, pic:"🥕", cat:"vegetables" },
+      { id:"milk",   en:"Milk (1 L)",        ja:"牛乳（1L）",       price:250, pic:"🥛", cat:"dairy" },
+      { id:"eggs",   en:"Eggs (12)",         ja:"卵（12個）",       price:350, pic:"🥚", cat:"dairy" },
     ];
+    const CATS = {
+      all:        { en:"All",        ja:"すべて" },
+      fruits:     { en:"Fruits",     ja:"果物" },
+      vegetables: { en:"Vegetables", ja:"野菜" },
+      dairy:      { en:"Dairy",      ja:"乳製品" },
+    };
+    const TEXT = {
+      en: { add:"Add", added: n => `Added ${n}`, empty:"Your cart is empty",
+            msg: (lines, total) => `Hi Fresh Mart! My order:\n${lines}\nTotal: ${total}`, qty: q => `x${q}` },
+      ja: { add:"追加", added: n => `${n}を追加しました`, empty:"カートが空です",
+            msg: (lines, total) => `Fresh Mart様\nご注文をお願いします。\n${lines}\n合計：${total}`, qty: q => `×${q}` },
+    };
+    const lang = () => (window.siteLang === "ja" ? "ja" : "en");
+    const yen = n => "¥" + n.toLocaleString("ja-JP");
     const cart = {};
-    const cats = ["All", ...new Set(products.map(p => p.cat))];
-    let active = "All";
+    let active = "all";
+
+    const filtersEl = document.getElementById("filters");
+    const productsEl = document.getElementById("products");
+    const countEl = document.getElementById("count");
 
     function renderFilters() {
-      filters.innerHTML = cats.map(c =>
-        `<button class="filter ${c === active ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      filtersEl.innerHTML = Object.keys(CATS).map(c =>
+        `<button class="filter ${c === active ? "active" : ""}" data-cat="${c}">${CATS[c][lang()]}</button>`).join("");
     }
     function renderProducts() {
-      document.getElementById("products").innerHTML = products
-        .filter(p => active === "All" || p.cat === active)
-        .map(p => `<div class="product"><div class="pic">${p.pic}</div><h3>${p.name}</h3>
-          <p class="price">¥${p.price.toLocaleString()}</p>
-          <button class="btn" data-name="${p.name}">Add</button></div>`).join("");
+      productsEl.innerHTML = products
+        .filter(p => active === "all" || p.cat === active)
+        .map(p => `<div class="product"><div class="pic">${p.pic}</div><h3>${p[lang()]}</h3>
+          <p class="price">${yen(p.price)}</p>
+          <button class="btn" data-id="${p.id}">${TEXT[lang()].add}</button></div>`).join("");
     }
     function toast(msg) {
       const t = document.getElementById("toast");
@@ -134,28 +152,30 @@
       setTimeout(() => t.classList.remove("show"), 1600);
     }
 
-    filters.addEventListener("click", e => {
+    filtersEl.addEventListener("click", e => {
       if (!e.target.dataset.cat) return;
       active = e.target.dataset.cat; renderFilters(); renderProducts();
     });
-    document.getElementById("products").addEventListener("click", e => {
-      const name = e.target.dataset.name; if (!name) return;
-      cart[name] = (cart[name] || 0) + 1;
-      count.textContent = Object.values(cart).reduce((a, b) => a + b, 0);
-      toast(`Added ${name}`);
+    productsEl.addEventListener("click", e => {
+      const id = e.target.dataset.id; if (!id) return;
+      cart[id] = (cart[id] || 0) + 1;
+      countEl.textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+      toast(TEXT[lang()].added(products.find(p => p.id === id)[lang()]));
     });
-    checkout.addEventListener("click", () => {
+    document.getElementById("checkout").addEventListener("click", () => {
       const items = Object.entries(cart);
-      if (!items.length) return toast("Your cart is empty");
+      const t = TEXT[lang()];
+      if (!items.length) return toast(t.empty);
       let total = 0;
-      const lines = items.map(([n, q]) => {
-        const p = products.find(x => x.name === n); total += p.price * q;
-        return `• ${n} x${q}`;
-      });
-      const msg = `Hi Fresh Mart! My order:\n${lines.join("\n")}\nTotal: ¥${total.toLocaleString()}`;
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+      const lines = items.map(([id, q]) => {
+        const p = products.find(x => x.id === id); total += p.price * q;
+        return `• ${p[lang()]} ${t.qty(q)}`;
+      }).join("\n");
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t.msg(lines, yen(total)))}`, "_blank");
     });
 
+    // Re-draw products when the visitor switches language
+    document.addEventListener("langchange", () => { renderFilters(); renderProducts(); });
     renderFilters(); renderProducts();
   </script>
 </body>

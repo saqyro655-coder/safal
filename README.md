@@ -34,3 +34,15 @@ Open `index.html` in any browser by double-clicking it.
 4. Netlify gives you a link like `your-name.netlify.app`. Share it on LinkedIn, Fiverr, WhatsApp and Instagram.
 
 The contact form works automatically on Netlify. Messages appear under **Site → Forms**, and you can turn on email notifications there.
+
+## Japanese / English
+
+Every page has a **日本語 / EN** button. Visitors whose phone or browser is set to Japanese see Japanese first; their choice is remembered.
+
+To change a translation, edit the `data-ja="..."` text on the same line as the English text, for example:
+
+```html
+<h2 data-ja="シンプルな料金プラン">Simple packages</h2>
+```
+
+The switching logic is in `js/i18n.js`. The shop demo's product names are in the `products` list inside `samples/shop/index.html`.
