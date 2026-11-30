@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Mart — Groceries Delivered Fresh</title>
+  <meta name="description" content="Fresh Mart: fresh fruits, vegetables and daily groceries. Order on WhatsApp, delivered same day.">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --green:#15803d; --lime:#84cc16; --light:#f0fdf4; --dark:#14281d; --muted:#4b6355; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:"Nunito",sans-serif; color:var(--dark); background:#fff; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1100px, 100% - 32px); margin-inline:auto; }
+    h2 { font-size:clamp(1.7rem,4vw,2.4rem); text-align:center; font-weight:800; }
+    .sub { text-align:center; color:var(--muted); margin-bottom:36px; }
+    .btn { display:inline-block; background:var(--green); color:#fff; padding:12px 22px; border-radius:12px; font-weight:800; border:none; cursor:pointer; font-family:inherit; font-size:1rem; transition:.2s; }
+    .btn:hover { background:var(--dark); }
+
+    .topbar { background:var(--green); color:#fff; text-align:center; padding:8px; font-size:.9rem; font-weight:600; }
+    nav { border-bottom:1px solid #e3efe6; background:#fff; position:sticky; top:0; z-index:5; }
+    .nav-inner { display:flex; justify-content:space-between; align-items:center; height:66px; }
+    .logo { font-size:1.6rem; font-weight:800; color:var(--green); }
+    .cart-btn { position:relative; }
+    .cart-count { position:absolute; top:-8px; right:-8px; background:#ef4444; color:#fff; font-size:.75rem; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; }
+
+    .hero { background:linear-gradient(120deg,var(--light),#ecfccb); padding:70px 0; }
+    .hero-inner { display:grid; grid-template-columns:1.2fr .8fr; gap:30px; align-items:center; }
+    .hero h1 { font-size:clamp(2.2rem,5.5vw,3.8rem); line-height:1.1; font-weight:800; margin-bottom:14px; }
+    .hero h1 span { color:var(--green); }
+    .hero p { color:var(--muted); font-size:1.1rem; margin-bottom:26px; }
+    .hero-emoji { font-size:clamp(5rem,14vw,9rem); text-align:center; }
+
+    section { padding:80px 0; }
+    .filters { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; }
+    .filter { padding:8px 18px; border-radius:30px; border:2px solid #d9eadf; background:#fff; cursor:pointer; font-family:inherit; font-weight:600; }
+    .filter.active { background:var(--green); color:#fff; border-color:var(--green); }
+    .products { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .product { border:1px solid #e3efe6; border-radius:18px; padding:18px; text-align:center; transition:.2s; }
+    .product:hover { box-shadow:0 10px 24px rgba(21,128,61,.12); }
+    .product .pic { font-size:3.2rem; background:var(--light); border-radius:14px; padding:18px 0; margin-bottom:12px; }
+    .product h3 { font-size:1.05rem; }
+    .product .price { color:var(--green); font-weight:800; margin:4px 0 12px; }
+    .product .btn { width:100%; padding:10px; }
+
+    .perks { background:var(--light); }
+    .perk-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; text-align:center; }
+    .perk { background:#fff; border-radius:18px; padding:28px; }
+    .perk div { font-size:2.2rem; }
+
+    footer { background:var(--dark); color:#b9cfc0; padding:30px 0; text-align:center; font-size:.92rem; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--dark); color:#fff; padding:12px 22px; border-radius:30px; transition:.3s; z-index:10; }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+    .back { position:fixed; left:16px; bottom:16px; background:#fff; border:1px solid #d9eadf; padding:8px 14px; border-radius:20px; font-size:.85rem; }
+
+    @media (max-width:900px) { .products { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) {
+      .hero-inner, .perk-grid { grid-template-columns:1fr; }
+      .hero-emoji { display:none; }
+      section { padding:56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">🚚 Free delivery on orders above $30 · Same-day delivery</div>
+  <nav><div class="container nav-inner">
+    <a href="#" class="logo">🥬 Fresh Mart</a>
+    <button class="btn cart-btn" id="checkout">🛒 Order <span class="cart-count" id="count">0</span></button>
+  </div></nav>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>Fresh groceries,<br><span>delivered today.</span></h1>
+        <p>Farm-fresh fruits, vegetables and daily essentials from your neighbourhood store. Add items and send your order on WhatsApp.</p>
+        <a href="#shop" class="btn">Start Shopping</a>
+      </div>
+      <div class="hero-emoji" aria-hidden="true">🧺</div>
+    </div>
+  </header>
+
+  <section id="shop">
+    <div class="container">
+      <h2>Shop Products</h2>
+      <p class="sub">Tap "Add" then press Order to send your list on WhatsApp</p>
+      <div class="filters" id="filters"></div>
+      <div class="products" id="products"></div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="container perk-grid">
+      <div class="perk"><div>🌱</div><h3>Farm Fresh</h3><p>Sourced daily from local farms.</p></div>
+      <div class="perk"><div>⚡</div><h3>Same-Day Delivery</h3><p>Order before 5pm, get it today.</p></div>
+      <div class="perk"><div>💵</div><h3>Cash or Online</h3><p>Pay the way that suits you.</p></div>
+    </div>
+  </section>
+
+  <footer>© Fresh Mart · 78 Market Road, Your City · Open daily 7am – 9pm<br>Sample website by Safal Web Studio</footer>
+  <div class="toast" id="toast"></div>
+  <a href="../../index.html" class="back">← Back to portfolio</a>
+
+  <script>
+    const WHATSAPP = "10000000000"; // store's WhatsApp number
+    const products = [
+      { name:"Bananas (1 dozen)", price:2.5, pic:"🍌", cat:"Fruits" },
+      { name:"Apples (1 kg)", price:3.2, pic:"🍎", cat:"Fruits" },
+      { name:"Mangoes (1 kg)", price:4.0, pic:"🥭", cat:"Fruits" },
+      { name:"Tomatoes (1 kg)", price:1.8, pic:"🍅", cat:"Vegetables" },
+      { name:"Potatoes (2 kg)", price:2.0, pic:"🥔", cat:"Vegetables" },
+      { name:"Carrots (1 kg)", price:1.5, pic:"🥕", cat:"Vegetables" },
+      { name:"Milk (1 L)", price:1.2, pic:"🥛", cat:"Dairy" },
+      { name:"Eggs (12)", price:3.0, pic:"🥚", cat:"Dairy" },
+    ];
+    const cart = {};
+    const cats = ["All", ...new Set(products.map(p => p.cat))];
+    let active = "All";
+
+    function renderFilters() {
+      filters.innerHTML = cats.map(c =>
+        `<button class="filter ${c === active ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+    }
+    function renderProducts() {
+      document.getElementById("products").innerHTML = products
+        .filter(p => active === "All" || p.cat === active)
+        .map(p => `<div class="product"><div class="pic">${p.pic}</div><h3>${p.name}</h3>
+          <p class="price">$${p.price.toFixed(2)}</p>
+          <button class="btn" data-name="${p.name}">Add</button></div>`).join("");
+    }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    filters.addEventListener("click", e => {
+      if (!e.target.dataset.cat) return;
+      active = e.target.dataset.cat; renderFilters(); renderProducts();
+    });
+    document.getElementById("products").addEventListener("click", e => {
+      const name = e.target.dataset.name; if (!name) return;
+      cart[name] = (cart[name] || 0) + 1;
+      count.textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+      toast(`Added ${name}`);
+    });
+    checkout.addEventListener("click", () => {
+      const items = Object.entries(cart);
+      if (!items.length) return toast("Your cart is empty");
+      let total = 0;
+      const lines = items.map(([n, q]) => {
+        const p = products.find(x => x.name === n); total += p.price * q;
+        return `• ${n} x${q}`;
+      });
+      const msg = `Hi Fresh Mart! My order:\n${lines.join("\n")}\nTotal: $${total.toFixed(2)}`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    renderFilters(); renderProducts();
+  </script>
+</body>
+</html>

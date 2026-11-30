@@ -1,0 +1,156 @@
+/* ===== Safal Web Studio — main stylesheet ===== */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --accent: #f59e0b;
+  --text: #0f172a;
+  --muted: #475569;
+  --bg: #ffffff;
+  --bg-alt: #f5f7ff;
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+a { color: var(--primary); text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.center { text-align: center; }
+.hidden { display: none; }
+
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.2; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.lead { font-size: 1.1rem; color: var(--muted); margin: 18px 0 28px; }
+.sub { color: var(--muted); margin-bottom: 8px; }
+.eyebrow { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; margin-bottom: 10px; }
+.highlight { background: linear-gradient(90deg, var(--primary), #9333ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Buttons */
+.btn {
+  display: inline-block; background: var(--primary); color: #fff; font-weight: 600;
+  padding: 14px 24px; border-radius: 10px; border: 2px solid var(--primary);
+  cursor: pointer; font-size: 1rem; font-family: inherit; transition: 0.2s;
+}
+.btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-small { padding: 9px 16px; font-size: 0.9rem; }
+.btn-block { display: block; width: 100%; text-align: center; }
+
+/* Navbar */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { font-size: 1.4rem; font-weight: 800; color: var(--text); }
+.logo span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 26px; }
+.nav-links a:not(.btn) { color: var(--muted); font-weight: 500; }
+.nav-links a:not(.btn):hover { color: var(--primary); }
+.nav-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text); }
+
+/* Hero */
+.hero { padding: 80px 0 90px; background: radial-gradient(circle at 80% 20%, #e0e7ff 0, transparent 50%), radial-gradient(circle at 10% 90%, #fef3c7 0, transparent 40%); }
+.hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-points { list-style: none; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; color: var(--muted); font-size: 0.95rem; }
+
+/* Hero mockup */
+.hero-visual { position: relative; height: 380px; }
+.mock-browser { position: absolute; inset: 0 40px 40px 0; background: #fff; border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--border); }
+.mock-bar { display: flex; gap: 6px; padding: 12px; background: #f1f5f9; }
+.mock-bar span { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
+.mock-bar span:first-child { background: #f87171; }
+.mock-bar span:nth-child(2) { background: #fbbf24; }
+.mock-bar span:nth-child(3) { background: #34d399; }
+.mock-body { padding: 18px; }
+.mock-hero { height: 110px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), #9333ea); margin-bottom: 14px; }
+.mock-hero.small { height: 80px; }
+.mock-line { height: 10px; border-radius: 6px; background: #e2e8f0; margin-bottom: 8px; }
+.w80 { width: 80%; } .w60 { width: 60%; }
+.mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.mock-cards div { height: 60px; border-radius: 8px; background: #eef2ff; }
+.mock-phone { position: absolute; right: 0; bottom: 0; width: 150px; height: 260px; background: #fff; border-radius: 22px; border: 6px solid var(--text); padding: 12px; box-shadow: var(--shadow); }
+.mock-btn { height: 26px; border-radius: 8px; background: var(--accent); margin-top: 14px; }
+
+/* Sections */
+.section { padding: 90px 0; }
+.section-alt { background: var(--bg-alt); }
+.grid { display: grid; gap: 24px; margin-top: 40px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: 0.2s; }
+.card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.card p { color: var(--muted); }
+.icon { font-size: 2rem; margin-bottom: 12px; }
+
+/* Portfolio */
+.work-card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); color: var(--text); transition: 0.2s; display: block; }
+.work-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.work-thumb { height: 190px; display: grid; place-items: center; color: #fff; font-size: 1.6rem; font-weight: 800; }
+.thumb-restaurant { background: linear-gradient(135deg, #b91c1c, #f97316); }
+.thumb-salon { background: linear-gradient(135deg, #be185d, #f9a8d4); }
+.thumb-shop { background: linear-gradient(135deg, #15803d, #84cc16); }
+.work-info { padding: 22px; }
+.work-info p { color: var(--muted); margin-bottom: 12px; }
+.link { font-weight: 600; color: var(--primary); }
+
+/* Pricing */
+.price-card { position: relative; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; display: flex; flex-direction: column; }
+.price-card.featured { border: 2px solid var(--primary); box-shadow: var(--shadow); transform: scale(1.03); }
+.badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+.price { font-size: 2.5rem; font-weight: 800; margin-top: 6px; }
+.price-note { color: var(--muted); margin-bottom: 18px; }
+.price-card ul { list-style: none; margin-bottom: 24px; flex: 1; }
+.price-card li { padding: 7px 0; border-bottom: 1px dashed var(--border); }
+.price-card li::before { content: "✓ "; color: var(--primary); font-weight: 700; }
+.small-note { margin-top: 30px; color: var(--muted); }
+
+/* Steps */
+.step { text-align: center; padding: 10px; }
+.step-num { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; font-size: 1.3rem; margin-bottom: 14px; }
+.step p { color: var(--muted); }
+
+/* Contact */
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+.contact-list { list-style: none; }
+.contact-list li { padding: 8px 0; font-size: 1.05rem; }
+.contact-form { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; width: 100%;
+}
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+/* Footer */
+.footer { background: var(--text); color: #cbd5e1; padding: 28px 0; text-align: center; font-size: 0.92rem; }
+
+/* WhatsApp floating button */
+.whatsapp-float { position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; background: #25d366; display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 60; }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .hero-inner, .contact-inner { grid-template-columns: 1fr; }
+  .hero-visual { height: 300px; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .price-card.featured { transform: none; }
+}
+@media (max-width: 720px) {
+  .nav-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; background: #fff; padding: 20px; gap: 16px; border-bottom: 1px solid var(--border); }
+  .nav-links.open { display: flex; }
+  .hero { padding: 50px 0 60px; }
+  .section { padding: 64px 0; }
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+}
