@@ -1,4 +1,4 @@
-# Safal Web Studio
+# SafalSites
 
 A portfolio website for a small-business web design service, plus three sample client websites to show potential customers.
 
@@ -21,7 +21,7 @@ Search the files for these placeholders and replace them with your real details:
 - `+1 000 000 0000` → your phone number
 - `hello@example.com` → your email
 - Prices in `index.html` (Pricing section) → prices that suit your country
-- "Safal Web Studio" → your business name, if different
+- "SafalSites" → your business name, if different
 
 ## See it on your computer
 

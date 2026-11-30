@@ -1,4 +1,4 @@
-/* ===== Safal Web Studio — main stylesheet ===== */
+/* ===== SafalSites — main stylesheet ===== */
 :root {
   --primary: #4f46e5;
   --primary-dark: #4338ca;
@@ -51,7 +51,7 @@ h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .logo { font-size: 1.4rem; font-weight: 800; color: var(--text); }
-.logo span { color: var(--accent); }
+.logo span { color: var(--primary); }
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-links a:not(.btn) { color: var(--muted); font-weight: 500; }
 .nav-links a:not(.btn):hover { color: var(--primary); }
