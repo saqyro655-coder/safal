@@ -63,7 +63,7 @@
   </style>
 </head>
 <body>
-  <div class="topbar">🚚 Free delivery on orders above $30 · Same-day delivery</div>
+  <div class="topbar">🚚 Free delivery on orders above ¥3,000 · Same-day delivery</div>
   <nav><div class="container nav-inner">
     <a href="#" class="logo">🥬 Fresh Mart</a>
     <button class="btn cart-btn" id="checkout">🛒 Order <span class="cart-count" id="count">0</span></button>
@@ -102,16 +102,16 @@
   <a href="../../index.html" class="back">← Back to portfolio</a>
 
   <script>
-    const WHATSAPP = "10000000000"; // store's WhatsApp number
+    const WHATSAPP = "819082852556"; // store's WhatsApp number
     const products = [
-      { name:"Bananas (1 dozen)", price:2.5, pic:"🍌", cat:"Fruits" },
-      { name:"Apples (1 kg)", price:3.2, pic:"🍎", cat:"Fruits" },
-      { name:"Mangoes (1 kg)", price:4.0, pic:"🥭", cat:"Fruits" },
-      { name:"Tomatoes (1 kg)", price:1.8, pic:"🍅", cat:"Vegetables" },
-      { name:"Potatoes (2 kg)", price:2.0, pic:"🥔", cat:"Vegetables" },
-      { name:"Carrots (1 kg)", price:1.5, pic:"🥕", cat:"Vegetables" },
-      { name:"Milk (1 L)", price:1.2, pic:"🥛", cat:"Dairy" },
-      { name:"Eggs (12)", price:3.0, pic:"🥚", cat:"Dairy" },
+      { name:"Bananas (1 dozen)", price:250, pic:"🍌", cat:"Fruits" },
+      { name:"Apples (1 kg)", price:600, pic:"🍎", cat:"Fruits" },
+      { name:"Mangoes (1 kg)", price:900, pic:"🥭", cat:"Fruits" },
+      { name:"Tomatoes (1 kg)", price:400, pic:"🍅", cat:"Vegetables" },
+      { name:"Potatoes (2 kg)", price:500, pic:"🥔", cat:"Vegetables" },
+      { name:"Carrots (1 kg)", price:300, pic:"🥕", cat:"Vegetables" },
+      { name:"Milk (1 L)", price:250, pic:"🥛", cat:"Dairy" },
+      { name:"Eggs (12)", price:350, pic:"🥚", cat:"Dairy" },
     ];
     const cart = {};
     const cats = ["All", ...new Set(products.map(p => p.cat))];
@@ -125,7 +125,7 @@
       document.getElementById("products").innerHTML = products
         .filter(p => active === "All" || p.cat === active)
         .map(p => `<div class="product"><div class="pic">${p.pic}</div><h3>${p.name}</h3>
-          <p class="price">$${p.price.toFixed(2)}</p>
+          <p class="price">¥${p.price.toLocaleString()}</p>
           <button class="btn" data-name="${p.name}">Add</button></div>`).join("");
     }
     function toast(msg) {
@@ -152,7 +152,7 @@
         const p = products.find(x => x.name === n); total += p.price * q;
         return `• ${n} x${q}`;
       });
-      const msg = `Hi Fresh Mart! My order:\n${lines.join("\n")}\nTotal: $${total.toFixed(2)}`;
+      const msg = `Hi Fresh Mart! My order:\n${lines.join("\n")}\nTotal: ¥${total.toLocaleString()}`;
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 

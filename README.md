@@ -17,10 +17,9 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 
 Search the files for these placeholders and replace them with your real details:
 
-- `10000000000` → your WhatsApp number in international format, without `+` (for example `919876543210`)
-- `+1 000 000 0000` → your phone number
-- `hello@example.com` → your email
-- Prices in `index.html` (Pricing section) → prices that suit your country
+- WhatsApp / phone: +81 90-8285-2556 (already set)
+- Email: already set
+- Prices are in Japanese yen (¥). Edit the Pricing section in `index.html` to change them.
 - "SafalSites" → your business name, if different
 
 ## See it on your computer
