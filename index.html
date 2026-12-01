@@ -104,22 +104,9 @@
           <div class="stat"><b>100%</b><span data-ja="スマホ対応">mobile-friendly</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="mock-browser">
-          <div class="mock-bar"><span></span><span></span><span></span></div>
-          <div class="mock-body">
-            <div class="mock-hero"></div>
-            <div class="mock-line w80"></div>
-            <div class="mock-line w60"></div>
-            <div class="mock-cards"><div></div><div></div><div></div></div>
-          </div>
-        </div>
-        <div class="mock-phone">
-          <div class="mock-hero small"></div>
-          <div class="mock-line w80"></div>
-          <div class="mock-line w60"></div>
-          <div class="mock-btn"></div>
-        </div>
+      <!-- 3D "melting glass" shape, drawn by js/blob.js -->
+      <div class="hero-visual hero-3d" aria-hidden="true">
+        <canvas id="blob"></canvas>
       </div>
     </div>
   </section>
@@ -400,5 +387,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/blob.js"></script>
 </body>
 </html>
