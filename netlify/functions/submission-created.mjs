@@ -11,7 +11,7 @@
 
 import nodemailer from "nodemailer";
 
-const SITE = "https://safalsite.com/";
+const SITE = "https://safalsites.com/";
 const LINE_ID = "@709xqgza";
 // Only plain addresses like name@example.com: no spaces, quotes, brackets,
 // commas, semicolons or comments that could sneak in extra recipients.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://safalsite.com/sitemap.xml
+Sitemap: https://safalsites.com/sitemap.xml
