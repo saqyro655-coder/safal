@@ -1,0 +1,8 @@
+# Static site: no build step. Netlify installs package.json dependencies
+# and bundles the functions in netlify/functions.
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
