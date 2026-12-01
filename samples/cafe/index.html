@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-style-names="Natural,Retro,Night" data-style-names-ja="ナチュラル,レトロ,ナイト">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,8 @@
   <meta name="description" content="Café Komorebi: house-roasted coffee, homemade sweets, free Wi-Fi and a quiet place to relax."
         data-ja-content="Café 木漏れ日：自家焙煎コーヒーと手作りスイーツ。Wi-Fi・電源完備の落ち着いたカフェです。">
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/samples.css">
+  <script>/* apply the saved design style before the page draws */(function(){var m=location.search.match(/[?&]style=(\d)/),s=m&&m[1];try{s=s||localStorage.getItem("safal-style-cafe")}catch(e){}if(s)document.documentElement.setAttribute("data-style",s)})()</script>
   <style>
     :root { --green:#4f6f52; --leaf:#a3b18a; --cream:#faf6ee; --latte:#e9dcc7; --brown:#5a3e2b; --muted:#7c6a5b; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -49,13 +51,13 @@
 
     .gallery { background:var(--latte); }
     .gal { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-    .gal div { aspect-ratio:1; border-radius:18px; display:grid; place-items:center; font-size:2.8rem; }
-    .gal div:nth-child(1) { background:linear-gradient(135deg,#d4a373,#faedcd); }
-    .gal div:nth-child(2) { background:linear-gradient(135deg,#a3b18a,#dad7cd); }
-    .gal div:nth-child(3) { background:linear-gradient(135deg,#f4acb7,#ffe5d9); }
-    .gal div:nth-child(4) { background:linear-gradient(135deg,#ccd5ae,#fefae0); }
-    .gal div:nth-child(5) { background:linear-gradient(135deg,#bc6c25,#dda15e); }
-    .gal div:nth-child(6) { background:linear-gradient(135deg,#588157,#a3b18a); }
+    .gal .tile { margin:0; aspect-ratio:1; border-radius:18px; display:grid; place-items:center; font-size:2.8rem; }
+    .gal .tile:nth-child(1) { background:linear-gradient(135deg,#d4a373,#faedcd); }
+    .gal .tile:nth-child(2) { background:linear-gradient(135deg,#a3b18a,#dad7cd); }
+    .gal .tile:nth-child(3) { background:linear-gradient(135deg,#f4acb7,#ffe5d9); }
+    .gal .tile:nth-child(4) { background:linear-gradient(135deg,#ccd5ae,#fefae0); }
+    .gal .tile:nth-child(5) { background:linear-gradient(135deg,#bc6c25,#dda15e); }
+    .gal .tile:nth-child(6) { background:linear-gradient(135deg,#588157,#a3b18a); }
     .insta { text-align:center; margin-top:26px; }
 
     .visit-grid { display:grid; grid-template-columns:1fr 1fr; gap:34px; }
@@ -76,6 +78,21 @@
       .gal { grid-template-columns:repeat(2,1fr); }
       section, .hero { padding:56px 0; }
     }
+
+    /* ===== Style 2: Retro — warm mustard, 70s kissaten ===== */
+    [data-style="2"] { --green:#b45309; --leaf:#f59e0b; --cream:#fef6e4; --latte:#fcd9a8; --brown:#431407; --muted:#7c4a2d; }
+    [data-style="2"] .btn, [data-style="2"] .chip { border-radius:8px; }
+    [data-style="2"] .menu-box, [data-style="2"] .hours { border:2px solid var(--brown); border-radius:10px; box-shadow:5px 5px 0 var(--brown); }
+    [data-style="2"] .gal .tile { border-radius:8px; }
+
+    /* ===== Style 3: Night — dark café after sunset ===== */
+    [data-style="3"] { --green:#d4a373; --leaf:#6b4f3a; --cream:#1c1714; --latte:#3a2f28; --brown:#f3e9dc; --muted:#bfae9f; }
+    [data-style="3"] .btn { color:#1c1714; }
+    [data-style="3"] .menu-box, [data-style="3"] .hours, [data-style="3"] .chip { background:#2a221d; border-color:#3a2f28; }
+    [data-style="3"] .cup { background:radial-gradient(circle, #3a2f28 0 45%, #2a221d 46% 70%, #6b4f3a 71%); }
+    [data-style="3"] .back { background:#2a221d; color:#f3e9dc; }
+    [data-style="3"] .reserve { background:#3a2f28; }
+    [data-style="3"] .gal .tile { filter:brightness(.8) saturate(.9); }
   </style>
 </head>
 <body>
@@ -93,7 +110,12 @@
         <p data-ja="自家焙煎のコーヒーと、毎朝焼き上げる手作りスイーツ。読書にも、お仕事にも、ゆっくりおしゃべりにも。">House-roasted coffee and sweets baked every morning. Perfect for reading, working, or a slow chat with friends.</p>
         <a href="#menu" class="btn" data-ja="メニューを見る">See the Menu</a>
       </div>
-      <div class="cup" aria-hidden="true">☕</div>
+      <!-- Slideshow: add photos as photos/hero-1.jpg, hero-2.jpg, hero-3.jpg -->
+      <div class="cup ss" data-ss>
+        <div class="ss-slide" data-photo="photos/hero-1.jpg"><span class="ph-art" aria-hidden="true">☕</span></div>
+        <div class="ss-slide" data-photo="photos/hero-2.jpg"><span class="ph-art" aria-hidden="true">🍰</span></div>
+        <div class="ss-slide" data-photo="photos/hero-3.jpg"><span class="ph-art" aria-hidden="true">🥐</span></div>
+      </div>
     </div>
   </header>
 
@@ -133,8 +155,14 @@
     <div class="container">
       <h2 data-ja="ギャラリー">Gallery</h2>
       <p class="sub" data-ja="店内の様子や季節のメニュー">Inside the café and seasonal treats</p>
-      <div class="gal" aria-hidden="true">
-        <div>🥞</div><div>🌿</div><div>🍓</div><div>📚</div><div>🥐</div><div>🍵</div>
+      <!-- Photos: add photos/gallery-1.jpg … gallery-6.jpg -->
+      <div class="gal">
+        <figure class="tile" data-photo="photos/gallery-1.jpg">🥞<figcaption data-ja="スフレパンケーキ">Soufflé pancakes</figcaption></figure>
+        <figure class="tile" data-photo="photos/gallery-2.jpg">🌿<figcaption data-ja="窓際の席">Window seats</figcaption></figure>
+        <figure class="tile" data-photo="photos/gallery-3.jpg">🍓<figcaption data-ja="季節のタルト">Seasonal tart</figcaption></figure>
+        <figure class="tile" data-photo="photos/gallery-4.jpg">📚<figcaption data-ja="本棚コーナー">Book corner</figcaption></figure>
+        <figure class="tile" data-photo="photos/gallery-5.jpg">🥐<figcaption data-ja="焼きたて">Fresh from the oven</figcaption></figure>
+        <figure class="tile" data-photo="photos/gallery-6.jpg">🍵<figcaption data-ja="抹茶ラテ">Matcha latte</figcaption></figure>
       </div>
       <div class="insta"><a href="#" class="btn" data-ja="Instagramをフォロー">Follow us on Instagram</a></div>
     </div>
@@ -173,5 +201,6 @@
   <footer data-ja="© Café 木漏れ日 · SafalSites制作のサンプルサイト">© Café Komorebi · Sample website by SafalSites</footer>
   <a href="../../index.html" class="back" data-ja="← ポートフォリオに戻る">← Back to portfolio</a>
   <script src="../../js/i18n.js"></script>
+  <script src="../../js/samples.js"></script>
 </body>
 </html>
