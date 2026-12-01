@@ -111,6 +111,9 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; overflow-wra
 .thumb-restaurant { background: linear-gradient(135deg, #b91c1c, #f97316); }
 .thumb-salon { background: linear-gradient(135deg, #be185d, #f9a8d4); }
 .thumb-shop { background: linear-gradient(135deg, #15803d, #84cc16); }
+.thumb-ramen { background: linear-gradient(135deg, #151212, #c8102e); }
+.thumb-cafe { background: linear-gradient(135deg, #4f6f52, #d4a373); }
+.thumb-nail { background: linear-gradient(135deg, #5b4b8a, #f3c4d6); }
 .work-info { padding: 22px; }
 .work-info p { color: var(--muted); margin-bottom: 12px; }
 .link { font-weight: 600; color: var(--primary); }

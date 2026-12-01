@@ -1,6 +1,6 @@
 # SafalSites
 
-A portfolio website for a small-business web design service, plus three sample client websites to show potential customers.
+A portfolio website for a small-business web design service, plus six sample client websites to show potential customers.
 
 ## What's inside
 
@@ -10,6 +10,9 @@ A portfolio website for a small-business web design service, plus three sample c
 | Restaurant demo | `samples/restaurant/index.html` | Menu, opening hours, map, book a table on WhatsApp |
 | Salon demo | `samples/salon/index.html` | Service price list, gallery, reviews, booking form that sends to WhatsApp |
 | Shop demo | `samples/shop/index.html` | Product grid with filters, cart, order sent on WhatsApp |
+| Ramen demo | `samples/ramen/index.html` | Menu, limited special, hours/closing day, ticket-machine note, takeout order on WhatsApp |
+| Café demo | `samples/cafe/index.html` | Drinks and sweets menu, Wi-Fi/outlet info, gallery, hours, reservations |
+| Nail salon demo | `samples/nail/index.html` | Price list, first-visit discount, designs, booking policy, booking form on WhatsApp |
 
 Plain HTML, CSS and JavaScript. Nothing to install or build.
 
