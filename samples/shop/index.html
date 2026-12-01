@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-style-names="Fresh,Vivid,Organic" data-style-names-ja="フレッシュ,ビビッド,オーガニック">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,8 @@
   <title data-ja="Fresh Mart｜新鮮な食料品をその日のうちに">Fresh Mart — Groceries Delivered Fresh</title>
   <meta name="description" content="Fresh Mart: fresh fruits, vegetables and daily groceries. Order on WhatsApp, delivered same day." data-ja-content="Fresh Mart：新鮮な果物・野菜・日用品。WhatsAppで注文、当日お届け。">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/samples.css">
+  <script>/* apply the saved design style before the page draws */(function(){var m=location.search.match(/[?&]style=(\d)/),s=m&&m[1];try{s=s||localStorage.getItem("safal-style-shop")}catch(e){}if(s)document.documentElement.setAttribute("data-style",s)})()</script>
   <style>
     :root { --green:#15803d; --lime:#84cc16; --light:#f0fdf4; --dark:#14281d; --muted:#4b6355; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -62,6 +64,25 @@
       .hero-emoji { display:none; }
       section { padding:56px 0; }
     }
+
+    .hero-ss { aspect-ratio:4/3; width:100%; border-radius:24px; background:#fff; font-size:clamp(5rem,12vw,8rem); box-shadow:0 18px 40px rgba(21,128,61,.12); }
+    .hero-ss .s2 { background:linear-gradient(135deg,var(--light),var(--lime)); }
+    .hero-ss .s3 { background:linear-gradient(135deg,#fee2e2,#fca5a5); }
+    .product .pic.has-photo { aspect-ratio:4/3; padding:0; }
+    @media (max-width:760px) { .hero-ss { max-width:320px; margin:10px auto 0; font-size:5rem; } }
+
+    /* ===== Style 2: Vivid — bold blue and yellow ===== */
+    [data-style="2"] { --green:#1d4ed8; --lime:#facc15; --light:#eff6ff; --dark:#0f172a; --muted:#475569; }
+    [data-style="2"] .hero { background:linear-gradient(120deg,#dbeafe,#fef9c3); }
+    [data-style="2"] .btn { border-radius:40px; }
+    [data-style="2"] .product { border-width:2px; border-color:#dbeafe; }
+
+    /* ===== Style 3: Organic — earthy, farmers' market ===== */
+    [data-style="3"] { --green:#7c4a1e; --lime:#a3a33a; --light:#fbf7ee; --dark:#2b2118; --muted:#6b5a48; }
+    [data-style="3"] .hero { background:linear-gradient(120deg,#fbf7ee,#f1ead7); }
+    [data-style="3"] .btn { border-radius:4px; }
+    [data-style="3"] .product, [data-style="3"] .perk, [data-style="3"] .hero-ss { border-radius:6px; }
+    [data-style="3"] .product { border-color:#e7dcc4; }
   </style>
 </head>
 <body>
@@ -78,7 +99,12 @@
         <p data-ja="地元のお店から、採れたての果物・野菜・日用品をお届け。商品を選んで、WhatsAppで注文を送るだけ。">Farm-fresh fruits, vegetables and daily essentials from your neighbourhood store. Add items and send your order on WhatsApp.</p>
         <a href="#shop" class="btn" data-ja="買い物を始める">Start Shopping</a>
       </div>
-      <div class="hero-emoji" aria-hidden="true">🧺</div>
+      <!-- Slideshow: add photos as photos/hero-1.jpg, hero-2.jpg, hero-3.jpg -->
+      <div class="hero-ss ss" data-ss>
+        <div class="ss-slide" data-photo="photos/hero-1.jpg"><span class="ph-art" aria-hidden="true">🧺</span></div>
+        <div class="ss-slide s2" data-photo="photos/hero-2.jpg"><span class="ph-art" aria-hidden="true">🥬</span></div>
+        <div class="ss-slide s3" data-photo="photos/hero-3.jpg"><span class="ph-art" aria-hidden="true">🍎</span></div>
+      </div>
     </div>
   </header>
 
@@ -103,6 +129,7 @@
   <div class="toast" id="toast"></div>
   <a href="../../index.html" class="back" data-ja="← ポートフォリオに戻る">← Back to portfolio</a>
   <script src="../../js/i18n.js"></script>
+  <script src="../../js/samples.js"></script>
 
   <script>
     const WHATSAPP = "819082852556"; // store's WhatsApp number
@@ -144,9 +171,11 @@
     function renderProducts() {
       productsEl.innerHTML = products
         .filter(p => active === "all" || p.cat === active)
-        .map(p => `<div class="product"><div class="pic">${p.pic}</div><h3>${p[lang()]}</h3>
+        .map(p => `<div class="product"><div class="pic tile" data-photo="photos/${p.id}.jpg">${p.pic}</div><h3>${p[lang()]}</h3>
           <p class="price">${yen(p.price)}</p>
           <button class="btn" data-id="${p.id}">${TEXT[lang()].add}</button></div>`).join("");
+      // Product photos: add photos/<product id>.jpg, e.g. photos/banana.jpg
+      if (window.loadPhotos) window.loadPhotos(productsEl);
     }
     function toast(msg) {
       const t = document.getElementById("toast");

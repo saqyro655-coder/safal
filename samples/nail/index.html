@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-style-names="Soft,Chic,Coral" data-style-names-ja="ソフト,シック,コーラル">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,8 @@
   <meta name="description" content="Nail Atelier Mio: gel nails, nail art and care in a private one-on-one salon. 20% off your first visit."
         data-ja-content="Nail Atelier Mio：完全予約制・マンツーマンのプライベートネイルサロン。初回限定20%OFF。">
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/samples.css">
+  <script>/* apply the saved design style before the page draws */(function(){var m=location.search.match(/[?&]style=(\d)/),s=m&&m[1];try{s=s||localStorage.getItem("safal-style-nail")}catch(e){}if(s)document.documentElement.setAttribute("data-style",s)})()</script>
   <style>
     :root { --lav:#8e7cc3; --lav-dark:#5b4b8a; --blush:#f7f2fb; --pink:#f3c4d6; --ink:#2b2338; --muted:#7a6f88; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -76,10 +78,32 @@
     @media (max-width:760px) {
       .nav-links a:not(.btn) { display:none; }
       .hero-inner, .menu-grid, form { grid-template-columns:minmax(0,1fr); }
-      .hands { max-width:240px; margin-top:20px; }
+      .hands { max-width:200px; }
+      .hero-ss { max-width:320px; }
       .design-grid { grid-template-columns:repeat(2,1fr); }
       section, .hero { padding:56px 0; }
     }
+
+    .hero-ss { aspect-ratio:1; width:100%; max-width:420px; margin:auto; border-radius:32px; background:rgba(255,255,255,.55); box-shadow:0 20px 40px rgba(91,75,138,.12); }
+    .hero-ss .hands { padding-top:22px; width:80%; }
+    .hero-ss .s2 { background:linear-gradient(135deg,var(--pink),var(--lav)); font-size:6rem; }
+    .hero-ss .s3 { background:linear-gradient(135deg,var(--lav-dark),var(--lav)); font-size:6rem; }
+
+    /* ===== Style 2: Chic — black, white and nude ===== */
+    [data-style="2"] { --lav:#1f1f1f; --lav-dark:#000; --blush:#f5f3f0; --pink:#e8ddd3; --ink:#1a1a1a; --muted:#6f6a64; }
+    [data-style="2"] .btn { border-radius:0; letter-spacing:.1em; }
+    [data-style="2"] .hero { background:var(--blush); }
+    [data-style="2"] .hero-ss { border-radius:0; }
+    [data-style="2"] .hands span:nth-child(even) { background:linear-gradient(#3a3a3a,#111); }
+    [data-style="2"] .hands span:nth-child(odd) { background:linear-gradient(#f5ebe0,#d6c3b0); }
+    [data-style="2"] .menu-box, [data-style="2"] .design, [data-style="2"] .policy, [data-style="2"] .swatch { border-radius:0; }
+
+    /* ===== Style 3: Coral — bright and playful ===== */
+    [data-style="3"] { --lav:#f43f5e; --lav-dark:#be123c; --blush:#fff1f2; --pink:#fecdd3; --ink:#3f0d1a; --muted:#8a4a5a; }
+    [data-style="3"] .hero { background:linear-gradient(135deg,#fff1f2,#ffedd5); }
+    [data-style="3"] .hands span:nth-child(even) { background:linear-gradient(#fda4af,#f43f5e); }
+    [data-style="3"] .hands span:nth-child(odd) { background:linear-gradient(#fed7aa,#fb923c); }
+    [data-style="3"] .hero-ss, [data-style="3"] .menu-box, [data-style="3"] .policy { border-radius:40px; }
   </style>
 </head>
 <body>
@@ -99,7 +123,12 @@
         <p data-ja="完全予約制・マンツーマンのプライベートサロン。爪にやさしいジェルで、長持ちする仕上がりをお約束します。">A private, one-on-one salon by appointment only. Gentle gels and long-lasting results.</p>
         <a href="#book" class="btn" data-ja="ご予約はこちら">Book an Appointment</a>
       </div>
-      <div class="hands" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <!-- Slideshow: add photos as photos/hero-1.jpg, hero-2.jpg, hero-3.jpg -->
+      <div class="hero-ss ss" data-ss>
+        <div class="ss-slide" data-photo="photos/hero-1.jpg"><div class="hands ph-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div class="ss-slide s2" data-photo="photos/hero-2.jpg"><span class="ph-art" aria-hidden="true">💅</span></div>
+        <div class="ss-slide s3" data-photo="photos/hero-3.jpg"><span class="ph-art" aria-hidden="true">✨</span></div>
+      </div>
     </div>
   </header>
 
@@ -133,10 +162,10 @@
       <h2 data-ja="人気デザイン">Popular Designs</h2>
       <p class="sub" data-ja="季節ごとに新作デザインをご用意しています">New seasonal designs every month</p>
       <div class="design-grid">
-        <div class="design"><div class="swatch d1"></div><strong data-ja="桜ピンク">Sakura Pink</strong></div>
-        <div class="design"><div class="swatch d2"></div><strong data-ja="ラベンダーギャラクシー">Lavender Galaxy</strong></div>
-        <div class="design"><div class="swatch d3"></div><strong data-ja="ハーフフレンチ">Half French</strong></div>
-        <div class="design"><div class="swatch d4"></div><strong data-ja="ゴールドミラー">Gold Mirror</strong></div>
+        <div class="design"><div class="swatch tile d1" data-photo="photos/design-1.jpg"></div><strong data-ja="桜ピンク">Sakura Pink</strong></div>
+        <div class="design"><div class="swatch tile d2" data-photo="photos/design-2.jpg"></div><strong data-ja="ラベンダーギャラクシー">Lavender Galaxy</strong></div>
+        <div class="design"><div class="swatch tile d3" data-photo="photos/design-3.jpg"></div><strong data-ja="ハーフフレンチ">Half French</strong></div>
+        <div class="design"><div class="swatch tile d4" data-photo="photos/design-4.jpg"></div><strong data-ja="ゴールドミラー">Gold Mirror</strong></div>
       </div>
     </div>
   </section>
@@ -180,6 +209,7 @@
   <footer data-ja="© Nail Atelier Mio · SafalSites制作のサンプルサイト">© Nail Atelier Mio · Sample website by SafalSites</footer>
   <a href="../../index.html" class="back" data-ja="← ポートフォリオに戻る">← Back to portfolio</a>
   <script src="../../js/i18n.js"></script>
+  <script src="../../js/samples.js"></script>
 
   <script>
     // Sends the booking request to the salon's WhatsApp, in the visitor's language

@@ -48,6 +48,27 @@ To change a translation, edit the `data-ja="..."` text on the same line as the E
 
 The switching logic is in `js/i18n.js`. The shop demo's product names are in the `products` list inside `samples/shop/index.html`.
 
+## Sample sites: photos, slideshow and design styles
+
+Every sample site has:
+
+- **A photo slideshow** at the top that changes every 5 seconds (visitors can also tap the dots or swipe).
+- **3 design styles**. The 🎨 button at the bottom right switches between them, and the choice is remembered. A link can open a style directly, for example `samples/ramen/index.html?style=2`.
+- **Photo slots**. Until you add photos, each slot shows colourful artwork instead.
+
+| Sample | Styles (1 / 2 / 3) | Photo files to add in `samples/<name>/photos/` |
+|--------|--------------------|-----------------------------------------------|
+| ramen | Traditional / Pop / Minimal | `hero-1.jpg` … `hero-3.jpg`, `gallery-1.jpg` … `gallery-4.jpg` |
+| salon | Elegant / Luxe / Fresh | `hero-1.jpg` … `hero-3.jpg`, `gallery-1.jpg` … `gallery-4.jpg` |
+| cafe | Natural / Retro / Night | `hero-1.jpg` … `hero-3.jpg`, `gallery-1.jpg` … `gallery-6.jpg` |
+| nail | Soft / Chic / Coral | `hero-1.jpg` … `hero-3.jpg`, `design-1.jpg` … `design-4.jpg` |
+| restaurant | Warm / Garden / Royal | `hero-1.jpg` … `hero-3.jpg`, `gallery-1.jpg` … `gallery-4.jpg` |
+| shop | Fresh / Vivid / Organic | `hero-1.jpg` … `hero-3.jpg`, one per product: `banana.jpg`, `apple.jpg`, `mango.jpg`, `tomato.jpg`, `potato.jpg`, `carrot.jpg`, `milk.jpg`, `eggs.jpg` |
+
+**To add a photo:** save it with exactly the file name above (lowercase, `.jpg`) in that sample's `photos` folder. On GitHub, open the sample's folder, then choose **Add file → Upload files** and type `photos/` before the file name. It appears on the site after the next deploy; no code changes are needed. Wide photos (about 1600×1000 pixels, under 400 KB) work best for `hero-*`; square-ish photos for the rest. Use only photos you're allowed to use, such as your own, public-domain/CC0 photos, or AI-made images.
+
+The shared code is in `js/samples.js` and `css/samples.css`. Each style's colours are at the bottom of the `<style>` block in that sample's `index.html` (look for `Style 2` and `Style 3`).
+
 ## Search, link previews and other pages
 
 - `privacy.html`: privacy policy (個人情報保護方針), linked from the footer and under the contact form.
