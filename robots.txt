@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://safal-6dzr.netlify.app/sitemap.xml

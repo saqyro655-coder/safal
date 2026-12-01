@@ -49,3 +49,15 @@ To change a translation, edit the `data-ja="..."` text on the same line as the E
 ```
 
 The switching logic is in `js/i18n.js`. The shop demo's product names are in the `products` list inside `samples/shop/index.html`.
+
+## Search, link previews and other pages
+
+- `privacy.html`: privacy policy (個人情報保護方針), linked from the footer and under the contact form.
+- `thanks.html`: shown after the contact form is sent (the form's `action="/thanks.html"`).
+- `images/og.png`: the preview image shown when the link is shared on LINE, Instagram, etc.
+- `images/favicon.svg` and `images/apple-touch-icon.png`: the browser tab and home-screen icons.
+- `sitemap.xml` and `robots.txt`: help Google find every page.
+
+**If the site address changes** (for example you rename the Netlify site or buy your own domain), replace `https://safal-6dzr.netlify.app` with the new address in: `index.html` (canonical, `og:` tags and the JSON-LD), `privacy.html` (canonical), `sitemap.xml` and `robots.txt`. The address printed on `images/og.png` would also need a new image.
+
+**To add your photo** in the About section, save it as `images/safal.jpg` and follow the comment above the `avatar` in `index.html`.
