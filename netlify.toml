@@ -3,6 +3,12 @@
 [build]
   publish = "."
 
+# GMAIL_USER is the site's public contact address, so it appears in the pages
+# on purpose. Tell Netlify's secret scanner not to fail the build over it.
+# GMAIL_APP_PASSWORD is still scanned and must never appear in any file.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "GMAIL_USER"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
