@@ -16,14 +16,12 @@ A portfolio website for a small-business web design service, plus six sample cli
 
 Plain HTML, CSS and JavaScript. Nothing to install or build.
 
-## Before you share it: change these
+## Contact details used on the site
 
-Search the files for these placeholders and replace them with your real details:
-
-- WhatsApp / phone: +81 90-8285-2556 (already set)
-- Email: already set
+- Phone / WhatsApp: +81 90-8285-2556 (`819082852556` in WhatsApp links)
+- LINE: `@709xqgza` (`https://line.me/R/ti/p/@709xqgza`)
+- Email: safalghimire2007@gmail.com
 - Prices are in Japanese yen (¥). Edit the Pricing section in `index.html` to change them.
-- "SafalSites" → your business name, if different
 
 ## See it on your computer
 
