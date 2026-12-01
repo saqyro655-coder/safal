@@ -6,3 +6,44 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Send visitors of the old Netlify address to the real domain, keeping the page.
+# (Deploy previews use other addresses, so they are not affected.)
+[[redirects]]
+  from = "https://safal-6dzr.netlify.app/*"
+  to = "https://safalsites.com/:splat"
+  status = 301
+  force = true
+
+# Project files that live in the same folder as the site but are not web pages.
+# Answer "not found" instead of showing them. The form's auto-reply still runs:
+# Netlify starts it on each submission, not through this web address.
+[[redirects]]
+  from = "/README.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/LICENSE"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
