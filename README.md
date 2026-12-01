@@ -59,3 +59,13 @@ The switching logic is in `js/i18n.js`. The shop demo's product names are in the
 **If the site address changes** (for example you rename the Netlify site or buy your own domain), replace `https://safal-6dzr.netlify.app` with the new address in: `index.html` (canonical, `og:` tags and the JSON-LD), `privacy.html` (canonical), `sitemap.xml` and `robots.txt`. The address printed on `images/og.png` would also need a new image.
 
 **To add your photo** in the About section, save it as `images/safal.jpg` and follow the comment above the `avatar` in `index.html`.
+
+## Contact form emails
+
+The contact form (`name="contact"`) is handled by Netlify Forms:
+
+1. Netlify → your site → **Manage → Forms** → **Turn on form detection** (only needed once). Netlify finds the form on the next deploy.
+2. Submissions then appear under **Manage → Forms → contact**.
+3. Add an **Email notification** there to get each new message in your inbox.
+
+Spam protection: the hidden `bot-field` honeypot drops most automated submissions, and Netlify filters the rest. After sending, visitors land on `thanks.html`.
