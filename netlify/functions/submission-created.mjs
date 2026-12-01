@@ -11,9 +11,11 @@
 
 import nodemailer from "nodemailer";
 
-const SITE = "https://safal-6dzr.netlify.app/";
+const SITE = "https://safalsites.com/";
 const LINE_ID = "@709xqgza";
-const EMAIL_RE = /^[^\s@<>"']{1,64}@[^\s@<>"']{1,255}\.[A-Za-z]{2,}$/;
+// Only plain addresses like name@example.com: no spaces, quotes, brackets,
+// commas, semicolons or comments that could sneak in extra recipients.
+const EMAIL_RE = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
 // Keep visitor-typed text short and on one line before it goes into an email.
 const clean = (value, max) =>

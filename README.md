@@ -56,7 +56,9 @@ The switching logic is in `js/i18n.js`. The shop demo's product names are in the
 - `images/favicon.svg` and `images/apple-touch-icon.png`: the browser tab and home-screen icons.
 - `sitemap.xml` and `robots.txt`: help Google find every page.
 
-**If the site address changes** (for example you rename the Netlify site or buy your own domain), replace `https://safal-6dzr.netlify.app` with the new address in: `index.html` (canonical, `og:` tags and the JSON-LD), `privacy.html` (canonical), `sitemap.xml` and `robots.txt`. The address printed on `images/og.png` would also need a new image.
+The site's address is **https://safalsites.com** (bought from Namecheap, pointed at Netlify). The old Netlify address, `safal-6dzr.netlify.app`, still works and Netlify sends visitors on to the domain.
+
+**If the site address changes**, replace `https://safalsites.com` with the new address in: `index.html` (canonical, `og:` tags and the JSON-LD), `privacy.html` (canonical), `sitemap.xml`, `robots.txt` and `netlify/functions/submission-created.mjs` (the link in the confirmation email). The address printed on `images/og.png` would also need a new image.
 
 **To add your photo** in the About section, save it as `images/safal.jpg` and follow the comment above the `avatar` in `index.html`.
 

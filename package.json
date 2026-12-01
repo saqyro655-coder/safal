@@ -4,6 +4,6 @@
   "description": "SafalSites website and its Netlify function for the contact-form auto-reply.",
   "type": "module",
   "dependencies": {
-    "nodemailer": "6.9.16"
+    "nodemailer": "10.6.2"
   }
 }
