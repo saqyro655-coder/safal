@@ -359,3 +359,25 @@ document.querySelectorAll(".ba").forEach((ba) => {
   }, { rootMargin: "0px 0px -10% 0px" });
   document.querySelectorAll(".price-card .price, .stats .stat b").forEach(function (el) { cio.observe(el); });
 })();
+
+/* Navbar: stronger shadow after scrolling; underline the section you are in */
+(function () {
+  var nav = document.querySelector(".nav");
+  if (!nav) return;
+  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 10); };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  var links = [].slice.call(nav.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var byId = {};
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) byId[s.id] = a; });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove("active"); });
+      if (byId[e.target.id]) byId[e.target.id].classList.add("active");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  // sections without their own link (e.g. the hero) clear the underline
+  document.querySelectorAll("main > section, body > section").forEach(function (s) { spy.observe(s); });
+})();
