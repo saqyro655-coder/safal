@@ -19,7 +19,7 @@ if (year) year.textContent = new Date().getFullYear();
 
 // Split a heading's text into <span class="w"> pieces (words, or characters
 // in Japanese) so CSS can bring them in one by one. Returns how many.
-function splitWords(el) {
+function splitWords(el, mask) {
   const ja = document.documentElement.lang === "ja";
   let i = 0;
   const walk = (node) => {
@@ -35,7 +35,12 @@ function splitWords(el) {
         w.className = "w";
         w.style.setProperty("--i", i++);
         w.textContent = part;
-        frag.appendChild(w);
+        if (mask) {             // a clipping box, so the word rises out of a line
+          const m = document.createElement("span");
+          m.className = "m";
+          m.appendChild(w);
+          frag.appendChild(m);
+        } else frag.appendChild(w);
       });
       child.replaceWith(frag);
     });
@@ -48,8 +53,8 @@ function splitWords(el) {
 function animateHeadline() {
   const h1 = document.querySelector(".hero h1");
   if (!h1) return;
-  const i = splitWords(h1);
-  const step = 65, start = 250, dur = 750;
+  const i = splitWords(h1, h1.closest(".hero-head"));
+  const step = 70, start = 250, dur = 900;
   const done = start + (i - 1) * step + dur;
   const hero = document.querySelector(".hero");
   hero.style.setProperty("--mark-delay", done - 250 + "ms");
@@ -220,18 +225,24 @@ document.querySelectorAll(".ba").forEach((ba) => {
     type.textContent = imgs[i].getAttribute(ja ? "data-type-ja" : "data-type-en");
     name.textContent = imgs[i].getAttribute("data-name");
   }
+  var bar = box.querySelector(".hph-bar");
+  function runBar() {
+    if (!bar) return;
+    bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+  }
   function next() {
     var prev = imgs[i];
-    imgs.forEach(function (im) { im.classList.remove("was"); });
+    imgs.forEach(function (im) { im.classList.remove("was", "first"); });
     prev.classList.remove("on"); prev.classList.add("was");
     i = (i + 1) % imgs.length;
     if (imgs[i].loading === "lazy") imgs[i].loading = "eager";
     imgs[i].classList.add("on");
+    runBar();
     cap.classList.add("swap");
     setTimeout(function () { label(); cap.classList.remove("swap"); }, 500);
   }
-  function start() { if (!timer && !calm && visible && !document.hidden) timer = setInterval(next, 4200); }
-  function stop() { clearInterval(timer); timer = null; }
+  function start() { if (!timer && !calm && visible && !document.hidden) { timer = setInterval(next, 4200); runBar(); } }
+  function stop() { clearInterval(timer); timer = null; if (bar) bar.classList.remove("run"); }
 
   label();
   document.addEventListener("langchange", label);
@@ -240,4 +251,57 @@ document.querySelectorAll(".ba").forEach((ba) => {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? start() : stop(); }).observe(box);
   }
   setTimeout(start, 1500);
+})();
+
+/* Hero depth: the picture tilts toward the mouse (computers only), and the
+   headline and picture move at different speeds while scrolling. */
+(function () {
+  var intro = document.querySelector(".hero-intro");
+  var photo = document.querySelector(".hero-photo");
+  var head = document.querySelector(".hero-head");
+  if (!intro || !photo || calm) return;
+  var pills = photo.querySelector(".hph-pills");
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    intro.addEventListener("pointermove", function (e) {
+      var r = photo.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / r.width;   // -0.5 .. 0.5 near the picture
+      var y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      x = Math.max(-0.7, Math.min(0.7, x)); y = Math.max(-0.7, Math.min(0.7, y));
+      photo.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+      photo.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+      pills.style.setProperty("--px", (x * 14).toFixed(1) + "px");
+      pills.style.setProperty("--py", (y * 10).toFixed(1) + "px");
+    });
+    intro.addEventListener("pointerleave", function () {
+      ["--rx", "--ry"].forEach(function (v) { photo.style.setProperty(v, "0deg"); });
+      ["--px", "--py"].forEach(function (v) { pills.style.setProperty(v, "0px"); });
+    });
+  }
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = Math.min(window.scrollY, 900);
+    photo.style.setProperty("--sy", (y * 0.12).toFixed(1) + "px");
+    head.style.setProperty("--ty", (y * -0.08).toFixed(1) + "px");
+    head.style.setProperty("--to", Math.max(0.25, 1 - y / 900).toFixed(3));
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+})();
+
+/* "Featured samples" heading: words rise out of a line, the rule draws across */
+(function () {
+  var fh = document.querySelector(".featured-head");
+  if (!fh || calm || !("IntersectionObserver" in window)) return;
+  var h2 = fh.querySelector("h2");
+  function split() { h2.innerHTML = h2.textContent; splitWords(h2, true); }
+  split();
+  document.addEventListener("langchange", split);
+  fh.classList.add("wait");
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    fh.classList.add("in"); fh.classList.remove("wait"); io.disconnect();
+  }, { rootMargin: "0px 0px -10% 0px" });
+  io.observe(fh);
 })();
