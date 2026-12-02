@@ -53,3 +53,12 @@
 /* Dots on light (non full-width) slideshows */
 .ss:not(.ss-bg) .ss-dots button { background: rgba(0,0,0,.2); box-shadow: none; }
 .ss:not(.ss-bg) .ss-dots button[aria-current="true"] { background: rgba(0,0,0,.65); }
+
+/* Banner shown when a sample is opened with ?name= */
+.try-note {
+  position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 200;
+  background: #111827; color: #fff; padding: 9px 16px; border-radius: 30px;
+  font: 600 13px/1.3 system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  max-width: calc(100% - 32px); text-align: center; transition: opacity .5s, transform .5s;
+}
+.try-note.hide { opacity: 0; transform: translate(-50%, -20px); pointer-events: none; }

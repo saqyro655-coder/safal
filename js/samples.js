@@ -98,6 +98,25 @@
     start();
   });
 
+  /* ---------- Try-your-name: ?name=Sakura Bakery puts that name in the logo ---------- */
+  var tryName = (new URLSearchParams(location.search).get("name") || "").trim().slice(0, 30);
+  if (tryName) {
+    var logo = document.querySelector(".logo");
+    if (logo) {
+      // Keep any small subtitle (like the ramen logo's) out; just show the name
+      logo.textContent = tryName;
+      logo.removeAttribute("data-ja");
+    }
+    document.title = tryName + " — sample by SafalSites";
+    var note = document.createElement("div");
+    note.className = "try-note";
+    note.textContent = (navigator.language || "").indexOf("ja") === 0
+      ? "「" + tryName + "」でのイメージです（SafalSitesのサンプル）"
+      : "Preview with your name: " + tryName + " (SafalSites sample)";
+    document.body.appendChild(note);
+    setTimeout(function () { note.classList.add("hide"); }, 5000);
+  }
+
   /* ---------- 3. Design styles ---------- */
   var namesEn = (root.getAttribute("data-style-names") || "").split(",");
   var namesJa = (root.getAttribute("data-style-names-ja") || "").split(",");

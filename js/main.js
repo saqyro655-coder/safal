@@ -127,3 +127,78 @@ if (headingWatch) document.documentElement.classList.add("anim-headings");
 animateHeadline();
 animateHeadings();
 document.addEventListener("langchange", () => { animateHeadline(); animateHeadings(); });
+
+// Price calculator: base site + extra pages + ticked extras = total.
+// "Send this on LINE" opens LINE with the choices written out.
+(function () {
+  const calc = document.querySelector(".calc-form");
+  if (!calc) return;
+  const BASE = 30000, PAGE = 6000, MAX_PAGES = 15;
+  let pages = 0;
+  const yen = (n) => "¥" + n.toLocaleString("ja-JP");
+  function update() {
+    const ja = document.documentElement.lang === "ja";
+    const ticked = [...calc.querySelectorAll("input[type=checkbox]:checked")];
+    const total = BASE + pages * PAGE + ticked.reduce((t, c) => t + +c.value, 0);
+    calc.querySelector("output[name=pages]").textContent = pages;
+    calc.querySelector(".calc-sum").textContent = yen(total);
+    const extras = ticked.map((c) => c.getAttribute(ja ? "data-label-ja" : "data-label-en"));
+    const lines = ja
+      ? ["こんにちは！見積もりを見ました。", "・ホームページ（1ページ）" + (pages ? "＋追加" + pages + "ページ" : "")]
+          .concat(extras.map((e) => "・" + e)).concat(["目安：" + yen(total)])
+      : ["Hi! I used your price calculator:", "- Website (1 page)" + (pages ? " + " + pages + " extra page" + (pages > 1 ? "s" : "") : "")]
+          .concat(extras.map((e) => "- " + e)).concat(["Estimate: " + yen(total)]);
+    calc.querySelector(".calc-send").setAttribute("href",
+      "https://line.me/R/oaMessage/@709xqgza/?" + encodeURIComponent(lines.join("\n")));
+  }
+  calc.addEventListener("change", update);
+  calc.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    pages = Math.max(0, Math.min(MAX_PAGES, pages + +b.dataset.step));
+    update();
+  }));
+  document.addEventListener("langchange", update);
+  update();
+})();
+
+// Before/after slider: the range input moves the dividing line
+document.querySelectorAll(".ba").forEach((ba) => {
+  const range = ba.querySelector(".ba-range");
+  const set = () => ba.style.setProperty("--pos", range.value + "%");
+  range.addEventListener("input", () => { ba.classList.add("touched"); set(); });
+  set();
+  // A small hint: the line sweeps once when the slider first comes into view
+  if (!calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      if (ba.classList.contains("touched")) return;
+      const steps = [50, 30, 70, 50];
+      steps.forEach((v, i) => setTimeout(() => {
+        if (ba.classList.contains("touched")) return;
+        range.value = v; set();
+      }, 400 + i * 500));
+    }, { threshold: 0.6 });
+    io.observe(ba);
+  }
+});
+
+// Light / dark mode button (remembered on this device)
+(function () {
+  const btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  const root = document.documentElement;
+  const label = () => {
+    const dark = root.getAttribute("data-theme") === "dark";
+    btn.textContent = dark ? "☀️" : "🌙";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  };
+  btn.addEventListener("click", () => {
+    const dark = root.getAttribute("data-theme") !== "dark";
+    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    try { localStorage.setItem("safal-theme", dark ? "dark" : "light"); } catch (e) { /* private mode */ }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b0b0c" : "#ffffff");
+    label();
+  });
+  label();
+})();
