@@ -578,10 +578,13 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; overflow-wra
 
 /* LINE QR code in the contact section */
 .line-qr { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); max-width: 420px; }
+.qr-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.qr-row .line-qr { margin-top: 0; flex: 1 1 280px; }
+.wa-qr img { width: 130px; height: 130px; }
 .line-qr img { width: 110px; height: 110px; flex-shrink: 0; }
 .line-qr b { display: block; line-height: 1.4; }
 .line-qr span { color: var(--muted); font-size: 0.9rem; }
-@media (pointer: coarse) and (max-width: 720px) { .line-qr { display: none; } } /* on phones the LINE link is easier */
+@media (pointer: coarse) and (max-width: 720px) { .qr-row { display: none; } } /* on phones the LINE link is easier */
 
 /* Dark mode button */
 .theme-toggle {
