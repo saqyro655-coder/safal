@@ -1,7 +1,7 @@
 /*
- * Hero: the sample sites revolve around the glass shape in a tilted ring,
- * and the caption below steps through how the service works.
- * Cards behind the glass go under it (lower z-index than the canvas).
+ * Hero: the sample sites revolve in a tilted ring around a caption that
+ * steps through how the service works. Cards in the back pass behind the
+ * caption, cards in the front pass in front of it.
  * Stops when off-screen; no motion for visitors who prefer less motion.
  */
 (function () {
@@ -17,7 +17,7 @@
     var w = box.clientWidth, h = box.clientHeight;
     var cw = cards[0] ? cards[0].offsetWidth : 120;
     // Keep the front cards inside the box (and the screen) on narrow phones
-    var rx = Math.min(w * 0.44, w / 2 - cw / 2 - 6), ry = h * 0.12, cy = h * 0.46;
+    var rx = Math.min(w * 0.44, w / 2 - cw / 2 - 6), ry = h * 0.28, cy = h * 0.46;
     cards.forEach(function (c, i) {
       var a = angle + (i / cards.length) * Math.PI * 2;
       var x = Math.sin(a) * rx;
