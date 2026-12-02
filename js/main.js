@@ -305,3 +305,77 @@ document.querySelectorAll(".ba").forEach((ba) => {
   }, { rootMargin: "0px 0px -10% 0px" });
   io.observe(fh);
 })();
+
+/* Extra hero fun (computers get the mouse effects; everyone gets the word swap) */
+(function () {
+  if (calm) return;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // 1. The highlighted word keeps changing (English only; Japanese keeps ホームページ)
+  var WORDS = ["customers", "bookings", "orders", "regulars"];
+  var rotTimer = null;
+  function setupWord() {
+    clearInterval(rotTimer); rotTimer = null;
+    var hl = document.querySelector(".hero-head .highlight");
+    if (!hl || document.documentElement.lang === "ja") return;
+    var w = hl.querySelector(".w");
+    if (!w) return;
+    var k = 0;
+    setTimeout(function () {
+      // keep the marker one size (the longest word) so the lines never jump
+      var widest = 0;
+      WORDS.forEach(function (word) {
+        w.textContent = word;
+        widest = Math.max(widest, hl.getBoundingClientRect().width);
+      });
+      w.textContent = WORDS[0];
+      hl.classList.add("rot");
+      hl.style.width = Math.ceil(widest) + "px";
+      rotTimer = setInterval(function () {
+        if (document.hidden) return;
+        k = (k + 1) % WORDS.length;
+        w.classList.add("out");
+        setTimeout(function () {
+          w.classList.remove("out"); w.classList.add("below");
+          w.textContent = WORDS[k];
+          void w.offsetWidth;
+          requestAnimationFrame(function () { w.classList.remove("below"); });
+        }, 450);
+      }, 2800);
+    }, 3200);   // after the marker has swept in
+  }
+  setupWord();
+  document.addEventListener("langchange", function () { setTimeout(setupWord, 50); });
+
+  if (!fine) return;
+
+  // 2. Magnetic buttons
+  document.querySelectorAll(".hero-head .btn, .hero-badge").forEach(function (b) {
+    b.classList.add("magnetic");
+    b.addEventListener("pointermove", function (e) {
+      var r = b.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
+      b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+    });
+    b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+  });
+
+  // 3. "View" cursor on the picture; clicking opens the sample shown
+  var photo = document.querySelector(".hero-photo");
+  if (!photo) return;
+  var cur = photo.querySelector(".hph-cursor");
+  photo.classList.add("clickable");
+  photo.addEventListener("pointermove", function (e) {
+    var r = photo.getBoundingClientRect();
+    var over = e.target.closest(".hph-pill");
+    photo.classList.toggle("hover", !over);
+    cur.style.setProperty("--cx", (e.clientX - r.left) + "px");
+    cur.style.setProperty("--cy", (e.clientY - r.top) + "px");
+  });
+  photo.addEventListener("pointerleave", function () { photo.classList.remove("hover"); });
+  photo.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    var on = photo.querySelector("img.on");
+    if (on && on.dataset.href) window.open(on.dataset.href, "_blank", "noopener");
+  });
+})();
