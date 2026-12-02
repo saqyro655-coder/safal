@@ -10,6 +10,7 @@
  * and listen for the "langchange" event on document.
  *
  * A page that has no .lang-toggle button gets a floating one automatically.
+ * Pages open in Japanese; the English choice is remembered per device.
  */
 (function () {
   var KEY = "safal-lang";
@@ -66,6 +67,7 @@
     apply(next);
   });
 
-  var browserJa = (navigator.language || "").toLowerCase().indexOf("ja") === 0;
-  apply(readSaved() || (browserJa ? "ja" : "en"));
+  // Japanese first for everyone; English only if the visitor chose it before
+  apply(readSaved() === "en" ? "en" : "ja");
+  document.documentElement.classList.remove("i18n-wait");
 })();

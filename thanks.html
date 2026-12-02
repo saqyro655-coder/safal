@@ -1,6 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
+  <style>html.i18n-wait body{visibility:hidden}</style>
+  <script>
+    // Open in Japanese without a flash of English (falls back after 1.5 s)
+    (function (d) { try { if (localStorage.getItem("safal-lang") === "en") return; } catch (e) {}
+      d.classList.add("i18n-wait"); setTimeout(function () { d.classList.remove("i18n-wait"); }, 1500); })(document.documentElement);
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-ja="送信ありがとうございます｜SafalSites">Thank you — SafalSites</title>
