@@ -81,6 +81,48 @@ function animateHeadings() {
   });
 }
 
+// Sample website cards: each one flies in and lands when it scrolls into
+// view. Cards side by side in the same row take turns; a card's tilt
+// depends on whether it sits on the left, middle or right.
+const cardGrid = document.querySelector("#work .grid");
+if (cardGrid && headingWatch) {
+  const cards = [...cardGrid.querySelectorAll(".work-card")];
+  const place = () => {
+    const tops = cards.map((c) => c.offsetTop);
+    cards.forEach((c, i) => {
+      const row = cards.filter((o, j) => tops[j] === tops[i]);
+      const col = row.indexOf(c);
+      c.style.setProperty("--n", col);
+      c.style.setProperty("--tilt", row.length === 1 ? "0deg" : (col - (row.length - 1) / 2) * 14 + "deg");
+    });
+  };
+  place();
+  const watch = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    watch.unobserve(e.target);
+  }), { rootMargin: "0px 0px -10% 0px" });
+  cards.forEach((c) => watch.observe(c));
+  document.documentElement.classList.add("anim-cards");
+}
+
+// Portfolio screenshots: each card shows its 3 design styles in turn.
+// Cards start at different moments so they don't all change together,
+// and only change while they're on screen.
+document.querySelectorAll(".previews").forEach((box, n) => {
+  const imgs = box.querySelectorAll("img"), chips = box.querySelectorAll(".style-chip");
+  if (imgs.length < 2 || calm) return;
+  let now = 0, onScreen = true;
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }).observe(box);
+  setTimeout(() => setInterval(() => {
+    if (!onScreen || document.hidden) return;
+    imgs[now].classList.remove("on"); if (chips[now]) chips[now].classList.remove("on");
+    now = (now + 1) % imgs.length;
+    imgs[now].classList.add("on"); if (chips[now]) chips[now].classList.add("on");
+  }, 3200), n * 530);
+});
+
 if (headingWatch) document.documentElement.classList.add("anim-headings");
 animateHeadline();
 animateHeadings();

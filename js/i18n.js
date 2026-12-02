@@ -4,7 +4,7 @@
  * How to use in HTML:
  *   <h2 data-ja="日本語の文">English text</h2>        -> swaps the element's content
  *   <input placeholder="Name" data-ja-placeholder="お名前">  -> swaps an attribute
- *   (attributes supported: placeholder, aria-label, content, href, title)
+ *   (attributes supported: placeholder, aria-label, content, href, title, alt)
  *
  * Pages with their own dynamic content can read window.siteLang ("ja" or "en")
  * and listen for the "langchange" event on document.
@@ -13,7 +13,7 @@
  */
 (function () {
   var KEY = "safal-lang";
-  var ATTRS = ["placeholder", "aria-label", "content", "href", "title"];
+  var ATTRS = ["placeholder", "aria-label", "content", "href", "title", "alt"];
 
   function readSaved() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
