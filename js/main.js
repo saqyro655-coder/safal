@@ -202,3 +202,42 @@ document.querySelectorAll(".ba").forEach((ba) => {
   });
   label();
 })();
+
+/* Hero picture (right of the headline): sample sites slide in one after another,
+   with a caption naming each. Stops when off screen or in a hidden tab. */
+(function () {
+  var box = document.querySelector(".hero-photo");
+  if (!box) return;
+  var imgs = box.querySelectorAll("img");
+  var cap = box.querySelector(".hph-caption");
+  var type = box.querySelector(".hph-type");
+  var name = box.querySelector(".hph-name");
+  var i = 0, timer = null, visible = true;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function label() {
+    var ja = document.documentElement.lang === "ja";
+    type.textContent = imgs[i].getAttribute(ja ? "data-type-ja" : "data-type-en");
+    name.textContent = imgs[i].getAttribute("data-name");
+  }
+  function next() {
+    var prev = imgs[i];
+    imgs.forEach(function (im) { im.classList.remove("was"); });
+    prev.classList.remove("on"); prev.classList.add("was");
+    i = (i + 1) % imgs.length;
+    if (imgs[i].loading === "lazy") imgs[i].loading = "eager";
+    imgs[i].classList.add("on");
+    cap.classList.add("swap");
+    setTimeout(function () { label(); cap.classList.remove("swap"); }, 500);
+  }
+  function start() { if (!timer && !calm && visible && !document.hidden) timer = setInterval(next, 4200); }
+  function stop() { clearInterval(timer); timer = null; }
+
+  label();
+  document.addEventListener("langchange", label);
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? start() : stop(); }).observe(box);
+  }
+  setTimeout(start, 1500);
+})();
