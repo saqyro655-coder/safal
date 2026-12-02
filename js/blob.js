@@ -21,7 +21,7 @@
 
   var FRAG = [
     "precision highp float;",
-    "uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse;",
+    "uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uInk;",
 
     // Smooth union: lets the drops melt into each other
     "float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0); return mix(b, a, h) - k*h*(1.0-h); }",
@@ -69,7 +69,7 @@
     "    if (t > 6.0) break;",
     "  }",
     // Just outside the edge: a faint glow, so the outline looks smooth
-    "  if (!hit) { float a = smoothstep(0.012, 0.0, dmin) * 0.55; gl_FragColor = vec4(vec3(0.6, 0.85, 0.95)*a, a); return; }",
+    "  if (!hit) { float a = smoothstep(0.012, 0.0, dmin) * 0.55; gl_FragColor = vec4(mix(vec3(0.6, 0.85, 0.95), vec3(0.05), uInk)*a, a); return; }",
     "  vec3 p = ro + rd*t;",
     "  vec3 n = normalAt(p);",
     "  float fres = 0.05 + 0.95*pow(1.0 - max(dot(n, -rd), 0.0), 3.0);",
@@ -80,9 +80,12 @@
     // A soft mint-to-blue glow inside the glass
     "  vec3 inner = mix(vec3(0.49, 0.95, 0.79), vec3(0.48, 0.64, 1.0), n.y*0.5 + 0.5) * 0.30;",
     "  vec3 col = mix(refr*tint + inner, refl, fres);",
+    // Black glass (for white pages): a dark body that mirrors the lights
+    "  vec3 ink = mix(vec3(0.015, 0.016, 0.02) + refr*0.04, refl*1.1, 0.12 + 0.88*fres);",
+    "  col = mix(col, ink, uInk);",
     // Rainbow shimmer on the edges, like a soap bubble
     "  vec3 irid = 0.5 + 0.5*cos(6.2831*(fres*1.4 + uTime*0.04 + vec3(0.0, 0.33, 0.67)));",
-    "  col += irid * fres * 0.45;",
+    "  col += irid * fres * mix(0.45, 0.25, uInk);",
     "  vec3 L = normalize(vec3(-0.4, 0.8, 0.6));",
     "  col += pow(max(dot(reflect(rd, n), L), 0.0), 80.0) * 1.4;",
     "  col = col / (1.0 + col*0.45);",          // soften bright spots
@@ -115,6 +118,9 @@
   var uRes = gl.getUniformLocation(prog, "uRes");
   var uTime = gl.getUniformLocation(prog, "uTime");
   var uMouse = gl.getUniformLocation(prog, "uMouse");
+  // --blob: dark in css/style.css makes it black glass (for a white page)
+  var ink = getComputedStyle(box).getPropertyValue("--blob").trim() === "dark" ? 1 : 0;
+  gl.uniform1f(gl.getUniformLocation(prog, "uInk"), ink);
 
   // Sharpness: 1.5x on retina screens is plenty and keeps phones cool.
   var scale = Math.min(window.devicePixelRatio || 1, 1.5);
