@@ -2,6 +2,9 @@
 
 /* ---------- Photo slots ---------- */
 [data-photo].has-photo { background-size: cover; background-position: center; }
+/* stronger than page rules like ".hero .s1 { background: ... }", so photos never tile;
+   an inline style="background-position: ..." still wins for custom crops */
+html body [data-photo].has-photo { background-size: cover; background-repeat: no-repeat; background-position: center; }
 .has-photo > .ph-art { opacity: 0; }
 .tile { position: relative; overflow: hidden; }
 .tile.has-photo { font-size: 0 !important; }
