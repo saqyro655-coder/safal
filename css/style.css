@@ -390,3 +390,23 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; overflow-wra
   .oc-body b { font-size: 0.6rem; }
   .orbit-steps li { font-size: 0.82rem; }
 }
+
+/* ===== Portfolio cards: real screenshots that change between the 3 styles ===== */
+.work-thumb.previews { position: relative; display: block; height: auto; aspect-ratio: 16 / 10; overflow: hidden; }
+.previews img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top;
+  opacity: 0; transform: scale(1.05); transition: opacity 0.9s ease, transform 3.2s ease;
+}
+.previews img.on { opacity: 1; transform: scale(1); }
+.style-chip {
+  position: absolute; left: 12px; bottom: 12px; z-index: 1;
+  background: rgba(10, 10, 10, 0.82); color: #fff; font-size: 0.75rem; font-weight: 700; line-height: 1;
+  padding: 6px 11px; border-radius: 20px; opacity: 0; transform: translateY(6px); transition: opacity 0.5s, transform 0.5s;
+}
+.style-chip.on { opacity: 1; transform: none; }
+.work-card:hover .previews img.on { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .previews img, .style-chip { transition: none; } }
+
+/* Orbit cards show the screenshot too */
+.oc-top { background-size: cover; background-position: top center; height: 72px; }
+@media (max-width: 720px) { .oc-top { height: 52px; } }

@@ -106,6 +106,23 @@ if (cardGrid && headingWatch) {
   document.documentElement.classList.add("anim-cards");
 }
 
+// Portfolio screenshots: each card shows its 3 design styles in turn.
+// Cards start at different moments so they don't all change together,
+// and only change while they're on screen.
+document.querySelectorAll(".previews").forEach((box, n) => {
+  const imgs = box.querySelectorAll("img"), chips = box.querySelectorAll(".style-chip");
+  if (imgs.length < 2 || calm) return;
+  let now = 0, onScreen = true;
+  if ("IntersectionObserver" in window)
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }).observe(box);
+  setTimeout(() => setInterval(() => {
+    if (!onScreen || document.hidden) return;
+    imgs[now].classList.remove("on"); if (chips[now]) chips[now].classList.remove("on");
+    now = (now + 1) % imgs.length;
+    imgs[now].classList.add("on"); if (chips[now]) chips[now].classList.add("on");
+  }, 3200), n * 530);
+});
+
 if (headingWatch) document.documentElement.classList.add("anim-headings");
 animateHeadline();
 animateHeadings();
