@@ -97,46 +97,65 @@
         <p class="lead" data-ja="デザイン・スマホ対応・Google対策・LINE予約まで。お店の集客をまるごとサポートします。">Design, mobile-friendly pages, Google setup and LINE booking — everything your shop needs to win customers online.</p>
       </div>
 
-      <!-- 2. Sample sites revolving (left) and what the front one includes,
-              its designs and the price (right). js/orbit.js fills the panel. -->
+      <!-- 2. Sample sites fly in and land one at a time (left), showing their
+              3 designs; the panel (right) explains the one that landed.
+              js/deck.js runs both. -->
       <div class="hero-show">
-        <div class="hero-visual hero-3d">
-          <div class="orbit" aria-label="Sample websites" data-ja-aria-label="サンプルサイト">
-          <a class="orbit-card" href="samples/restaurant/index.html"
-             data-key="restaurant" data-name="Spice Garden" data-type-en="Restaurant" data-type-ja="飲食店"
-             data-desc-en="Menu, table booking, opening hours and map." data-desc-ja="メニュー、席の予約、営業時間、地図。" data-styles-en="Warm,Garden,Royal" data-styles-ja="ウォーム,ガーデン,ロイヤル">
-            <span class="oc-top thumb-restaurant" style="background-image:url(images/previews/restaurant-1.webp)"></span>
-            <span class="oc-body"><b data-ja="飲食店">Restaurant</b><i></i><i></i></span>
+        <div class="hero-visual hero-deck">
+          <div class="deck" aria-label="Sample websites" data-ja-aria-label="サンプルサイト">
+          <a class="deck-card" href="samples/restaurant/index.html" data-name="Spice Garden" data-type-en="Restaurant" data-type-ja="飲食店"
+             data-desc-en="Menu, table booking, hours and map." data-desc-ja="メニュー・席予約・営業時間・地図。" data-styles-en="Warm,Garden,Royal" data-styles-ja="ウォーム,ガーデン,ロイヤル">
+            <span class="deck-shot">
+              <img src="images/previews/restaurant-1.webp" alt="" width="720" height="450" loading="eager" decoding="async" class="on">
+              <img src="images/previews/restaurant-2.webp" alt="" width="720" height="450" loading="eager" decoding="async">
+              <img src="images/previews/restaurant-3.webp" alt="" width="720" height="450" loading="eager" decoding="async">
+            </span>
+            <span class="deck-bar"><b data-ja="飲食店">Restaurant</b><span data-ja="開く →">Open →</span></span>
           </a>
-          <a class="orbit-card" href="samples/salon/index.html"
-             data-key="salon" data-name="Glow Studio" data-type-en="Beauty salon" data-type-ja="美容室"
-             data-desc-en="Services with prices, gallery and appointment booking." data-desc-ja="料金付きメニュー、ギャラリー、予約機能。" data-styles-en="Elegant,Luxe,Fresh" data-styles-ja="エレガント,ラグジュアリー,ナチュラル">
-            <span class="oc-top thumb-salon" style="background-image:url(images/previews/salon-1.webp)"></span>
-            <span class="oc-body"><b data-ja="美容室">Beauty salon</b><i></i><i></i></span>
+          <a class="deck-card" href="samples/salon/index.html" data-name="Glow Studio" data-type-en="Beauty salon" data-type-ja="美容室"
+             data-desc-en="Price list, gallery and online booking." data-desc-ja="料金表・ギャラリー・予約。" data-styles-en="Elegant,Luxe,Fresh" data-styles-ja="エレガント,ラグジュアリー,ナチュラル">
+            <span class="deck-shot">
+              <img src="images/previews/salon-1.webp" alt="" width="720" height="450" loading="lazy" decoding="async" class="on">
+              <img src="images/previews/salon-2.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+              <img src="images/previews/salon-3.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </span>
+            <span class="deck-bar"><b data-ja="美容室">Beauty salon</b><span data-ja="開く →">Open →</span></span>
           </a>
-          <a class="orbit-card" href="samples/shop/index.html"
-             data-key="shop" data-name="Fresh Mart" data-type-en="Local shop" data-type-ja="地域のお店"
-             data-desc-en="Product showcase with WhatsApp ordering." data-desc-ja="商品紹介とWhatsAppでの注文受付。" data-styles-en="Fresh,Vivid,Organic" data-styles-ja="フレッシュ,ビビッド,オーガニック">
-            <span class="oc-top thumb-shop" style="background-image:url(images/previews/shop-1.webp)"></span>
-            <span class="oc-body"><b data-ja="地域のお店">Local shop</b><i></i><i></i></span>
+          <a class="deck-card" href="samples/shop/index.html" data-name="Fresh Mart" data-type-en="Local shop" data-type-ja="地域のお店"
+             data-desc-en="Products, cart and WhatsApp orders." data-desc-ja="商品紹介・カート・WhatsApp注文。" data-styles-en="Fresh,Vivid,Organic" data-styles-ja="フレッシュ,ビビッド,オーガニック">
+            <span class="deck-shot">
+              <img src="images/previews/shop-1.webp" alt="" width="720" height="450" loading="lazy" decoding="async" class="on">
+              <img src="images/previews/shop-2.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+              <img src="images/previews/shop-3.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </span>
+            <span class="deck-bar"><b data-ja="地域のお店">Local shop</b><span data-ja="開く →">Open →</span></span>
           </a>
-          <a class="orbit-card" href="samples/ramen/index.html"
-             data-key="ramen" data-name="麺処 はるか" data-type-en="Ramen shop" data-type-ja="ラーメン店"
-             data-desc-en="Menu, limited specials, ticket-machine info and takeout orders." data-desc-ja="お品書き、限定メニュー、券売機案内、お持ち帰り注文。" data-styles-en="Traditional,Pop,Minimal" data-styles-ja="和風,ポップ,ミニマル">
-            <span class="oc-top thumb-ramen" style="background-image:url(images/previews/ramen-1.webp)"></span>
-            <span class="oc-body"><b data-ja="ラーメン店">Ramen shop</b><i></i><i></i></span>
+          <a class="deck-card" href="samples/ramen/index.html" data-name="麺処 はるか" data-type-en="Ramen shop" data-type-ja="ラーメン店"
+             data-desc-en="Menu, specials and takeout orders." data-desc-ja="お品書き・限定メニュー・持ち帰り注文。" data-styles-en="Traditional,Pop,Minimal" data-styles-ja="和風,ポップ,ミニマル">
+            <span class="deck-shot">
+              <img src="images/previews/ramen-1.webp" alt="" width="720" height="450" loading="lazy" decoding="async" class="on">
+              <img src="images/previews/ramen-2.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+              <img src="images/previews/ramen-3.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </span>
+            <span class="deck-bar"><b data-ja="ラーメン店">Ramen shop</b><span data-ja="開く →">Open →</span></span>
           </a>
-          <a class="orbit-card" href="samples/cafe/index.html"
-             data-key="cafe" data-name="Café 木漏れ日" data-type-en="Café" data-type-ja="カフェ"
-             data-desc-en="Menu, Wi-Fi and outlet info, gallery and reservations." data-desc-ja="メニュー、Wi-Fi・電源案内、ギャラリー、予約。" data-styles-en="Natural,Retro,Night" data-styles-ja="ナチュラル,レトロ,ナイト">
-            <span class="oc-top thumb-cafe" style="background-image:url(images/previews/cafe-1.webp)"></span>
-            <span class="oc-body"><b data-ja="カフェ">Café</b><i></i><i></i></span>
+          <a class="deck-card" href="samples/cafe/index.html" data-name="Café 木漏れ日" data-type-en="Café" data-type-ja="カフェ"
+             data-desc-en="Menu, Wi-Fi info, gallery and bookings." data-desc-ja="メニュー・Wi-Fi案内・ギャラリー・予約。" data-styles-en="Natural,Retro,Night" data-styles-ja="ナチュラル,レトロ,ナイト">
+            <span class="deck-shot">
+              <img src="images/previews/cafe-1.webp" alt="" width="720" height="450" loading="lazy" decoding="async" class="on">
+              <img src="images/previews/cafe-2.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+              <img src="images/previews/cafe-3.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </span>
+            <span class="deck-bar"><b data-ja="カフェ">Café</b><span data-ja="開く →">Open →</span></span>
           </a>
-          <a class="orbit-card" href="samples/nail/index.html"
-             data-key="nail" data-name="Nail Atelier Mio" data-type-en="Nail salon" data-type-ja="ネイルサロン"
-             data-desc-en="Price list, first-visit discount, designs and booking form." data-desc-ja="料金表、初回割引、デザイン紹介、予約フォーム。" data-styles-en="Soft,Chic,Coral" data-styles-ja="ソフト,シック,コーラル">
-            <span class="oc-top thumb-nail" style="background-image:url(images/previews/nail-1.webp)"></span>
-            <span class="oc-body"><b data-ja="ネイルサロン">Nail salon</b><i></i><i></i></span>
+          <a class="deck-card" href="samples/nail/index.html" data-name="Nail Atelier Mio" data-type-en="Nail salon" data-type-ja="ネイルサロン"
+             data-desc-en="Prices, designs and a booking form." data-desc-ja="料金・デザイン・予約フォーム。" data-styles-en="Soft,Chic,Coral" data-styles-ja="ソフト,シック,コーラル">
+            <span class="deck-shot">
+              <img src="images/previews/nail-1.webp" alt="" width="720" height="450" loading="lazy" decoding="async" class="on">
+              <img src="images/previews/nail-2.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+              <img src="images/previews/nail-3.webp" alt="" width="720" height="450" loading="lazy" decoding="async">
+            </span>
+            <span class="deck-bar"><b data-ja="ネイルサロン">Nail salon</b><span data-ja="開く →">Open →</span></span>
           </a>
           </div>
         </div>
@@ -151,8 +170,7 @@
           </div>
           <div class="hp-block hp-price">
             <span class="hp-label" data-ja="料金（一括払い）">Price (one-time)</span>
-            <p><b data-ja="¥30,000〜">From ¥30,000</b> <span data-ja="ビジネス ¥60,000・プレミアム ¥120,000">Business ¥60,000 · Premium ¥120,000</span></p>
-            <a href="#pricing" data-ja="料金プランを見る →">See all packages →</a>
+            <p><b data-ja="¥30,000〜">From ¥30,000</b> <a href="#pricing" data-ja="全プランを見る →">All packages →</a></p>
           </div>
           <ol class="orbit-steps">
             <li><b>1</b><span data-ja="LINEで相談">Chat on LINE</span></li>
@@ -497,6 +515,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/orbit.js"></script>
+  <script src="js/deck.js"></script>
 </body>
 </html>
