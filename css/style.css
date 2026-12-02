@@ -335,3 +335,21 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; overflow-wra
   animation: fade-up 0.7s ease forwards;
   animation-delay: calc(var(--words, 3) * 55ms + 450ms);
 }
+
+/* ===== Sample website cards fly in and land (js/main.js adds .in) ===== */
+.anim-cards #work .grid { perspective: 1200px; }
+.anim-cards #work .grid:not(.in) .work-card { opacity: 0; }
+.anim-cards #work .grid.in .work-card {
+  animation: card-land 1.1s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation-delay: calc(var(--n, 0) * 120ms);
+  transform-origin: 50% 100%;
+}
+.anim-cards #work .grid.in .work-card:nth-child(3n+1) { --tilt: -14deg; }
+.anim-cards #work .grid.in .work-card:nth-child(3n+2) { --tilt: 0deg; }
+.anim-cards #work .grid.in .work-card:nth-child(3n) { --tilt: 14deg; }
+@keyframes card-land {
+  0%   { opacity: 0; transform: translate3d(0, 140px, -260px) rotateX(38deg) rotateY(var(--tilt, 0deg)) scale(0.85); }
+  55%  { opacity: 1; transform: translate3d(0, -14px, 0) rotateX(-4deg) rotateY(0deg) scale(1.02); }
+  75%  { transform: translate3d(0, 4px, 0) rotateX(1.5deg) scale(0.995); }
+  100% { opacity: 1; transform: none; }
+}

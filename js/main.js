@@ -81,6 +81,18 @@ function animateHeadings() {
   });
 }
 
+// Sample website cards: fly in one after another and land when scrolled to
+const cardGrid = document.querySelector("#work .grid");
+if (cardGrid && headingWatch) {
+  cardGrid.querySelectorAll(".work-card").forEach((c, n) => c.style.setProperty("--n", n));
+  new IntersectionObserver((entries, obs) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    cardGrid.classList.add("in");
+    obs.disconnect();
+  }), { rootMargin: "0px 0px -15% 0px" }).observe(cardGrid);
+  document.documentElement.classList.add("anim-cards");
+}
+
 if (headingWatch) document.documentElement.classList.add("anim-headings");
 animateHeadline();
 animateHeadings();
