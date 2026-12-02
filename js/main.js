@@ -253,30 +253,12 @@ document.querySelectorAll(".ba").forEach((ba) => {
   setTimeout(start, 1500);
 })();
 
-/* Hero depth: the picture tilts toward the mouse (computers only), and the
-   headline and picture move at different speeds while scrolling. */
+/* Hero depth: the headline and picture move at different speeds while scrolling. */
 (function () {
   var intro = document.querySelector(".hero-intro");
   var photo = document.querySelector(".hero-photo");
   var head = document.querySelector(".hero-head");
   if (!intro || !photo || calm) return;
-  var pills = photo.querySelector(".hph-pills");
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    intro.addEventListener("pointermove", function (e) {
-      var r = photo.getBoundingClientRect();
-      var x = (e.clientX - (r.left + r.width / 2)) / r.width;   // -0.5 .. 0.5 near the picture
-      var y = (e.clientY - (r.top + r.height / 2)) / r.height;
-      x = Math.max(-0.7, Math.min(0.7, x)); y = Math.max(-0.7, Math.min(0.7, y));
-      photo.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
-      photo.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
-      pills.style.setProperty("--px", (x * 14).toFixed(1) + "px");
-      pills.style.setProperty("--py", (y * 10).toFixed(1) + "px");
-    });
-    intro.addEventListener("pointerleave", function () {
-      ["--rx", "--ry"].forEach(function (v) { photo.style.setProperty(v, "0deg"); });
-      ["--px", "--py"].forEach(function (v) { pills.style.setProperty(v, "0px"); });
-    });
-  }
   var ticking = false;
   function onScroll() {
     ticking = false;
@@ -306,73 +288,11 @@ document.querySelectorAll(".ba").forEach((ba) => {
   io.observe(fh);
 })();
 
-/* Extra hero fun (computers get the mouse effects; everyone gets the word swap) */
+/* Clicking the big hero picture opens the sample it shows */
 (function () {
-  if (calm) return;
-  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  // 1. The highlighted word keeps changing (English only; Japanese keeps ホームページ)
-  var WORDS = ["customers", "bookings", "orders", "regulars"];
-  var rotTimer = null;
-  function setupWord() {
-    clearInterval(rotTimer); rotTimer = null;
-    var hl = document.querySelector(".hero-head .highlight");
-    if (!hl || document.documentElement.lang === "ja") return;
-    var w = hl.querySelector(".w");
-    if (!w) return;
-    var k = 0;
-    setTimeout(function () {
-      // keep the marker one size (the longest word) so the lines never jump
-      var widest = 0;
-      WORDS.forEach(function (word) {
-        w.textContent = word;
-        widest = Math.max(widest, hl.getBoundingClientRect().width);
-      });
-      w.textContent = WORDS[0];
-      hl.classList.add("rot");
-      hl.style.width = Math.ceil(widest) + "px";
-      rotTimer = setInterval(function () {
-        if (document.hidden) return;
-        k = (k + 1) % WORDS.length;
-        w.classList.add("out");
-        setTimeout(function () {
-          w.classList.remove("out"); w.classList.add("below");
-          w.textContent = WORDS[k];
-          void w.offsetWidth;
-          requestAnimationFrame(function () { w.classList.remove("below"); });
-        }, 450);
-      }, 2800);
-    }, 3200);   // after the marker has swept in
-  }
-  setupWord();
-  document.addEventListener("langchange", function () { setTimeout(setupWord, 50); });
-
-  if (!fine) return;
-
-  // 2. Magnetic buttons
-  document.querySelectorAll(".hero-head .btn, .hero-badge").forEach(function (b) {
-    b.classList.add("magnetic");
-    b.addEventListener("pointermove", function (e) {
-      var r = b.getBoundingClientRect();
-      var x = (e.clientX - r.left - r.width / 2) * 0.25, y = (e.clientY - r.top - r.height / 2) * 0.35;
-      b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-    });
-    b.addEventListener("pointerleave", function () { b.style.transform = ""; });
-  });
-
-  // 3. "View" cursor on the picture; clicking opens the sample shown
   var photo = document.querySelector(".hero-photo");
   if (!photo) return;
-  var cur = photo.querySelector(".hph-cursor");
   photo.classList.add("clickable");
-  photo.addEventListener("pointermove", function (e) {
-    var r = photo.getBoundingClientRect();
-    var over = e.target.closest(".hph-pill");
-    photo.classList.toggle("hover", !over);
-    cur.style.setProperty("--cx", (e.clientX - r.left) + "px");
-    cur.style.setProperty("--cy", (e.clientY - r.top) + "px");
-  });
-  photo.addEventListener("pointerleave", function () { photo.classList.remove("hover"); });
   photo.addEventListener("click", function (e) {
     if (e.target.closest("a")) return;
     var on = photo.querySelector("img.on");
@@ -382,25 +302,8 @@ document.querySelectorAll(".ba").forEach((ba) => {
 
 /* ===== Page-wide animations ===== */
 (function () {
-  var root = document.documentElement;
-  // Opening curtain: let the hero start when it lifts
-  if (root.classList.contains("intro")) {
-    setTimeout(function () { root.classList.remove("intro"); }, 1900);
-  }
   if (calm) return;
-
-  // Scroll progress line
-  var bar = document.querySelector(".scroll-progress");
-  var ticking = false;
-  function progress() {
-    ticking = false;
-    var max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
-  }
-  if (bar) addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
-
   if (!("IntersectionObserver" in window)) return;
-  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   // Cards fly in, staggered within their group
   var groups = [".card", ".price-card", ".step", ".faq", ".stat"];
@@ -417,42 +320,10 @@ document.querySelectorAll(".ba").forEach((ba) => {
       var sibs = [].filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
       var n = sibs.indexOf(el);
       el.style.setProperty("--d", n);
-      el.style.setProperty("--rot", (n % 2 ? 1.5 : -1.5) + "deg");
       el.classList.add("rv");
       io.observe(el);
     });
   });
-
-  // 3D tilt + light on cards (computers)
-  if (fine) {
-    document.querySelectorAll(".card, .price-card").forEach(function (c) {
-      c.classList.add("tilt");
-      c.addEventListener("pointermove", function (e) {
-        var r = c.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.setProperty("--ty", ((x - 0.5) * 10).toFixed(2) + "deg");
-        c.style.setProperty("--tx", ((0.5 - y) * 8).toFixed(2) + "deg");
-        c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-        c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-        c.style.setProperty("--lift", "-4px");
-      });
-      c.addEventListener("pointerleave", function () {
-        ["--tx", "--ty"].forEach(function (v) { c.style.setProperty(v, "0deg"); });
-        c.style.setProperty("--lift", "0px");
-      });
-    });
-
-    // Spotlight on black sections
-    document.querySelectorAll(".section-alt").forEach(function (s) {
-      s.addEventListener("pointermove", function (e) {
-        var r = s.getBoundingClientRect();
-        s.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        s.style.setProperty("--my", (e.clientY - r.top) + "px");
-        s.classList.add("lit");
-      });
-      s.addEventListener("pointerleave", function () { s.classList.remove("lit"); });
-    });
-  }
 
   // Steps: line draws, numbers pop in turn
   var steps = document.querySelector(".steps");
