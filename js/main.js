@@ -81,15 +81,28 @@ function animateHeadings() {
   });
 }
 
-// Sample website cards: fly in one after another and land when scrolled to
+// Sample website cards: each one flies in and lands when it scrolls into
+// view. Cards side by side in the same row take turns; a card's tilt
+// depends on whether it sits on the left, middle or right.
 const cardGrid = document.querySelector("#work .grid");
 if (cardGrid && headingWatch) {
-  cardGrid.querySelectorAll(".work-card").forEach((c, n) => c.style.setProperty("--n", n));
-  new IntersectionObserver((entries, obs) => entries.forEach((e) => {
+  const cards = [...cardGrid.querySelectorAll(".work-card")];
+  const place = () => {
+    const tops = cards.map((c) => c.offsetTop);
+    cards.forEach((c, i) => {
+      const row = cards.filter((o, j) => tops[j] === tops[i]);
+      const col = row.indexOf(c);
+      c.style.setProperty("--n", col);
+      c.style.setProperty("--tilt", row.length === 1 ? "0deg" : (col - (row.length - 1) / 2) * 14 + "deg");
+    });
+  };
+  place();
+  const watch = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
-    cardGrid.classList.add("in");
-    obs.disconnect();
-  }), { rootMargin: "0px 0px -15% 0px" }).observe(cardGrid);
+    e.target.classList.add("in");
+    watch.unobserve(e.target);
+  }), { rootMargin: "0px 0px -10% 0px" });
+  cards.forEach((c) => watch.observe(c));
   document.documentElement.classList.add("anim-cards");
 }
 
