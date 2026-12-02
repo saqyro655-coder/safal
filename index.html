@@ -9,8 +9,9 @@
         data-ja-content="飲食店・美容室・小売店など地域のお店向けに、スマホ対応で表示の速いホームページを制作します。ご契約前に無料サンプルをお作りします。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>/* saved light/dark choice, before the page draws */try{var t=localStorage.getItem("safal-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
   <!-- Icons -->
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -83,6 +84,7 @@
         <a href="#contact" class="btn btn-small" data-ja="無料サンプルを依頼">Get a free sample</a>
       </nav>
       <button type="button" class="lang-toggle">日本語</button>
+      <button type="button" class="theme-toggle" aria-label="Dark mode" data-ja-aria-label="ダークモード">🌙</button>
       <button type="button" class="nav-toggle" aria-label="Open menu" data-ja-aria-label="メニューを開く" aria-expanded="false">☰</button>
     </div>
   </header>
@@ -90,11 +92,39 @@
   <!-- ===== HERO ===== -->
   <section class="hero">
     <div class="container">
-      <!-- 1. Headline on top -->
+      <!-- 1. Split intro: elegant headline (left), big sliding picture (right) -->
+      <div class="hero-intro">
       <div class="hero-text hero-head">
         <p class="eyebrow"><span class="dot"></span><span data-ja="LINEで無料相談受付中">Free consultation on LINE</span></p>
         <h1 data-ja="売上につながる<br><span class='highlight'>ホームページ</span>を、<br>最短3日で。">Websites that bring you <span class="highlight">customers</span> — live in 3 days.</h1>
         <p class="lead" data-ja="デザイン・スマホ対応・Google対策・LINE予約まで。お店の集客をまるごとサポートします。">Design, mobile-friendly pages, Google setup and LINE booking — everything your shop needs to win customers online.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn" data-ja="無料サンプルを依頼する">Get a free sample</a>
+          <a href="#work" class="btn btn-outline" data-ja="制作例を見る">See our work</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+      <div class="hero-photo" aria-hidden="true">
+          <img src="images/tall/restaurant.webp" data-href="samples/restaurant/index.html" alt="" width="760" height="920" decoding="async" loading="eager" class="on first" data-type-en="Restaurant" data-type-ja="飲食店" data-name="Spice Garden">
+          <img src="images/tall/ramen.webp" data-href="samples/ramen/index.html" alt="" width="760" height="920" decoding="async" loading="lazy" data-type-en="Ramen shop" data-type-ja="ラーメン店" data-name="麺処 はるか">
+          <img src="images/tall/salon.webp" data-href="samples/salon/index.html" alt="" width="760" height="920" decoding="async" loading="lazy" data-type-en="Beauty salon" data-type-ja="美容室" data-name="Glow Studio">
+          <img src="images/tall/cafe.webp" data-href="samples/cafe/index.html" alt="" width="760" height="920" decoding="async" loading="lazy" data-type-en="Café" data-type-ja="カフェ" data-name="Café 木漏れ日">
+          <img src="images/tall/nail.webp" data-href="samples/nail/index.html" alt="" width="760" height="920" decoding="async" loading="lazy" data-type-en="Nail salon" data-type-ja="ネイルサロン" data-name="Nail Atelier Mio">
+          <img src="images/tall/shop.webp" data-href="samples/shop/index.html" alt="" width="760" height="920" decoding="async" loading="lazy" data-type-en="Local shop" data-type-ja="地域のお店" data-name="Fresh Mart">
+        <div class="hph-pills">
+          <span class="hph-pill" data-ja="📍 全国対応">📍 All of Japan</span>
+          <a class="hph-pill hph-dark" href="#contact" tabindex="-1" data-ja="無料サンプル →">Free sample →</a>
+        </div>
+        <div class="hph-bar"></div>
+        <div class="hph-caption"><b class="hph-type">Restaurant</b><span class="hph-name">Spice Garden</span></div>
+      </div>
+      </div>
+      </div>
+
+
+      <div class="featured-head">
+        <h2 class="serif" data-ja="サンプルサイト">Featured samples</h2>
+        <a href="#work" data-ja="すべて見る <span>→</span>">View all <span>→</span></a>
       </div>
 
       <!-- 2. Sample sites fly in and land one at a time (left), showing their
@@ -178,12 +208,19 @@
             <li><b>3</b><span data-ja="最短3日で制作">Built in 3 days</span></li>
             <li><b>4</b><span data-ja="公開">Go live</span></li>
           </ol>
-          <div class="hp-actions">
-            <a class="hp-demo" href="samples/ramen/index.html" data-ja="このサンプルを見る →">Open this sample →</a>
-          </div>
+          <!-- Try your shop name: opens the sample with the visitor's name as its logo -->
+          <form class="hp-try" action="samples/ramen/index.html" target="_blank">
+            <label for="tryName" data-ja="お店の名前で試す">Try it with your shop name</label>
+            <div class="hp-try-row">
+              <input id="tryName" name="name" type="text" maxlength="30" autocomplete="organization"
+                     placeholder="e.g. Sakura Bakery" data-ja-placeholder="例：さくらベーカリー">
+              <button type="submit" data-ja="見てみる →">See it →</button>
+            </div>
+          </form>
+          <p class="hp-actions"><a class="hp-demo" href="samples/ramen/index.html" data-ja="このサンプルを見る →">Open this sample →</a></p>
           <div class="hero-buttons">
+            <a href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" class="btn btn-line hp-like" data-ja="これが好き！LINEで伝える">I like this one — tell me on LINE</a>
             <a href="#contact" class="btn" data-ja="無料サンプルを依頼する">Get a free sample</a>
-            <a href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" class="btn btn-line" data-ja="LINEで相談する">Chat on LINE</a>
           </div>
         </aside>
       </div>
@@ -238,6 +275,23 @@
   </section>
 
   <!-- ===== WORK / PORTFOLIO ===== -->
+  <!-- ===== BEFORE / AFTER ===== -->
+  <section id="before-after" class="section">
+    <div class="container">
+      <p class="eyebrow center" data-ja="ビフォー・アフター">Before / After</p>
+      <h2 class="center" data-ja="古いホームページを、売れるデザインに">From an old website to one that sells</h2>
+      <p class="center sub" data-ja="線を左右に動かして比べてみてください。（左はよくある古いサイトの例です）">Drag the line to compare. (The left side is an example of a typical old site.)</p>
+      <div class="ba" style="--pos: 50%">
+        <img class="ba-after" src="images/previews/ramen-1.webp" alt="After: a modern ramen shop website by SafalSites" data-ja-alt="アフター：SafalSitesのラーメン店サイト" width="720" height="450" loading="lazy">
+        <img class="ba-before" src="images/before-old.webp" alt="Before: a typical old shop website" data-ja-alt="ビフォー：よくある古いお店のサイト" width="720" height="450" loading="lazy">
+        <span class="ba-tag ba-tag-before" data-ja="ビフォー">Before</span>
+        <span class="ba-tag ba-tag-after" data-ja="アフター">After</span>
+        <span class="ba-line" aria-hidden="true"><span>⟷</span></span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after" data-ja-aria-label="ビフォーとアフターを比べる">
+      </div>
+    </div>
+  </section>
+
   <section id="work" class="section section-alt">
     <div class="container">
       <p class="eyebrow center" data-ja="制作実績">Portfolio</p>
@@ -394,6 +448,43 @@
         </div>
       </div>
       <p class="center small-note" data-ja="➕ 月額保守プラン：公開サポート・更新・修正 — 月額¥3,000〜">➕ Monthly care plan: hosting help, updates &amp; changes — from ¥3,000/month.</p>
+
+      <!-- Price calculator (js/main.js) -->
+      <div class="calc" id="calculator">
+        <div class="calc-head">
+          <h3 data-ja="かんたん見積もり">Quick estimate</h3>
+          <p data-ja="必要なものを選ぶと、すぐに料金がわかります。">Pick what you need and see the price right away.</p>
+        </div>
+        <form class="calc-form" onsubmit="return false">
+          <div class="calc-opts">
+            <div class="calc-opt calc-base"><span data-ja="ホームページ（1ページ）">Website (1 page)</span><b>¥30,000</b></div>
+            <div class="calc-opt calc-pages">
+              <span data-ja="追加ページ（1ページ ¥6,000）">Extra pages (¥6,000 each)</span>
+              <span class="stepper">
+                <button type="button" data-step="-1" aria-label="One page less" data-ja-aria-label="1ページ減らす">−</button>
+                <output name="pages">0</output>
+                <button type="button" data-step="1" aria-label="One page more" data-ja-aria-label="1ページ増やす">+</button>
+              </span>
+            </div>
+            <label class="calc-opt"><input type="checkbox" name="booking" value="10000" data-label-en="Booking form" data-label-ja="予約フォーム">
+              <span data-ja="予約フォーム">Booking form</span><b>+¥10,000</b></label>
+            <label class="calc-opt"><input type="checkbox" name="order" value="20000" data-label-en="Online ordering" data-label-ja="オンライン注文">
+              <span data-ja="オンライン注文">Online ordering</span><b>+¥20,000</b></label>
+            <label class="calc-opt"><input type="checkbox" name="insta" value="5000" data-label-en="Instagram feed" data-label-ja="Instagram表示">
+              <span data-ja="Instagram表示">Instagram feed</span><b>+¥5,000</b></label>
+            <label class="calc-opt"><input type="checkbox" name="maps" value="5000" data-label-en="Google Maps & Business setup" data-label-ja="Googleマップ・ビジネス設定">
+              <span data-ja="Googleマップ・ビジネス設定">Google Maps &amp; Business setup</span><b>+¥5,000</b></label>
+            <label class="calc-opt"><input type="checkbox" name="bilingual" value="10000" data-label-en="English + Japanese" data-label-ja="日本語＋英語">
+              <span data-ja="日本語＋英語">English + Japanese</span><b>+¥10,000</b></label>
+          </div>
+          <div class="calc-total">
+            <span data-ja="見積もり合計（一括払い・税込）">Estimated total (one-time)</span>
+            <strong class="calc-sum">¥30,000</strong>
+            <a class="btn btn-line calc-send" href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" data-ja="この内容をLINEで送る">Send this on LINE</a>
+            <p class="calc-note" data-ja="目安の金額です。ご相談のうえ正式なお見積もりをお出しします。">This is an estimate; I'll confirm the final price after a short chat.</p>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -473,9 +564,20 @@
         <ul class="contact-list">
           <li>📞 <a href="tel:+819082852556">+81 90-8285-2556</a></li>
           <li><span class="line-dot">LINE</span> <a href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" data-ja="LINEで相談する（@709xqgza）">Chat on LINE (@709xqgza)</a></li>
-          <li>💬 <a href="https://wa.me/819082852556" target="_blank" rel="noopener" data-ja="WhatsAppで相談する">Chat on WhatsApp</a></li>
+          <li>💬 <a href="https://wa.me/819082852556?text=Hi%20Safal%21%20I%27d%20like%20a%20website%20for%20my%20shop." data-ja-href="https://wa.me/819082852556?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%EF%BC%81%E3%81%8A%E5%BA%97%E3%81%AE%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" target="_blank" rel="noopener" data-ja="WhatsAppで相談する">Chat on WhatsApp</a></li>
           <li>✉️ <a href="mailto:safalghimire2007@gmail.com">safalghimire2007@gmail.com</a></li>
         </ul>
+        <!-- QR codes for visitors on a computer -->
+        <div class="qr-row">
+        <div class="line-qr">
+          <img src="images/line-qr.svg" alt="QR code to add SafalSites on LINE (@709xqgza)" data-ja-alt="LINE友だち追加のQRコード（@709xqgza）" width="120" height="120" loading="lazy">
+          <p><b data-ja="読み取ってLINE追加">Scan to add me on LINE</b><span data-ja="ID：@709xqgza">ID: @709xqgza</span></p>
+        </div>
+        <div class="line-qr wa-qr">
+          <img src="images/whatsapp-qr-en.svg" data-ja-src="images/whatsapp-qr-ja.svg" alt="QR code to message SafalSites on WhatsApp" data-ja-alt="WhatsAppでメッセージを送るQRコード" width="120" height="120" loading="lazy">
+          <p><b data-ja="読み取ってWhatsAppで相談">Scan to chat on WhatsApp</b><span data-ja="メッセージ入力済み">Message ready to send</span></p>
+        </div>
+        </div>
       </div>
       <!-- Netlify Forms: works automatically when hosted on Netlify -->
       <form class="contact-form" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -503,6 +605,7 @@
   <footer class="footer">
     <div class="container">
       <p>© <span id="year"></span> <span data-ja="SafalSites｜お店の成長を支えるホームページ。">SafalSites. Websites that grow your business.</span></p>
+      <p class="footer-links footer-services"><span data-ja="業種別のホームページ制作：">Websites by business type (Japanese):</span> <a href="services/ramen-website.html" lang="ja">ラーメン店</a> · <a href="services/cafe-website.html" lang="ja">カフェ</a> · <a href="services/restaurant-website.html" lang="ja">飲食店・レストラン</a> · <a href="services/salon-website.html" lang="ja">美容室</a> · <a href="services/nail-salon-website.html" lang="ja">ネイルサロン</a> · <a href="services/shop-website.html" lang="ja">地域のお店・小売店</a></p>
       <p class="footer-links"><a href="privacy.html" data-ja="個人情報保護方針">Privacy policy</a></p>
     </div>
   </footer>
@@ -511,7 +614,7 @@
   <a class="line-float" href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" aria-label="Chat on LINE" data-ja-aria-label="LINEで相談する">LINE</a>
 
   <!-- Floating WhatsApp button -->
-  <a class="whatsapp-float" href="https://wa.me/819082852556" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-ja-aria-label="WhatsAppで相談する">💬</a>
+  <a class="whatsapp-float" href="https://wa.me/819082852556?text=Hi%20Safal%21%20I%27d%20like%20a%20website%20for%20my%20shop." data-ja-href="https://wa.me/819082852556?text=%E3%81%93%E3%82%93%E3%81%AB%E3%81%A1%E3%81%AF%EF%BC%81%E3%81%8A%E5%BA%97%E3%81%AE%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-ja-aria-label="WhatsAppで相談する">💬</a>
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>

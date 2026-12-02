@@ -49,6 +49,24 @@
       return '<span class="' + (i === design ? "on" : "") + '">' + n + "</span>";
     }).join("");
     panel.querySelector(".hp-demo").setAttribute("href", card.getAttribute("href"));
+    var form = panel.querySelector(".hp-try");
+    if (form) form.setAttribute("action", card.getAttribute("href"));
+    updateLike();
+  }
+
+  // "I like this one": opens LINE with a ready message naming the sample
+  // and the design on screen (LINE's oaMessage link for official accounts)
+  function updateLike() {
+    var like = panel && panel.querySelector(".hp-like");
+    var card = cards[current];
+    if (!like || !card) return;
+    var ja = window.siteLang === "ja";
+    var type = card.getAttribute("data-type-" + (ja ? "ja" : "en"));
+    var designName = (card.getAttribute("data-styles-" + (ja ? "ja" : "en")) || "").split(",")[design] || "";
+    var msg = ja
+      ? "こんにちは！サンプルの「" + type + "」（" + designName + "デザイン）が気に入りました。うちのお店でも作れますか？"
+      : "Hi! I like your " + type + " sample in the " + designName + " design. Could you make one for my shop?";
+    like.setAttribute("href", "https://line.me/R/oaMessage/@709xqgza/?" + encodeURIComponent(msg));
   }
 
   function showDesign(n) {
@@ -56,6 +74,7 @@
     var card = cards[current];
     [].forEach.call(card.querySelectorAll(".deck-shot img"), function (img, i) { img.classList.toggle("on", i === n); });
     if (panel) [].forEach.call(panel.querySelectorAll(".hp-chips span"), function (c, i) { c.classList.toggle("on", i === n); });
+    updateLike();
   }
 
   // Show site number n. dir: 1 = came from the right (next), -1 = from the left (back)
@@ -91,6 +110,11 @@
     else next();
   }
 
+  // Hold still while someone types their shop name
+  if (panel) {
+    panel.addEventListener("focusin", function () { paused = true; });
+    panel.addEventListener("focusout", function () { paused = false; });
+  }
   deck.addEventListener("pointerenter", function () { paused = true; });
   deck.addEventListener("pointerleave", function () { paused = false; });
   deck.addEventListener("focusin", function () { paused = true; });

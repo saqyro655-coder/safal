@@ -13,7 +13,7 @@
  */
 (function () {
   var KEY = "safal-lang";
-  var ATTRS = ["placeholder", "aria-label", "content", "href", "title", "alt"];
+  var ATTRS = ["placeholder", "aria-label", "content", "href", "title", "alt", "src"];
 
   function readSaved() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }

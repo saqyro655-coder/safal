@@ -19,7 +19,7 @@ if (year) year.textContent = new Date().getFullYear();
 
 // Split a heading's text into <span class="w"> pieces (words, or characters
 // in Japanese) so CSS can bring them in one by one. Returns how many.
-function splitWords(el) {
+function splitWords(el, mask) {
   const ja = document.documentElement.lang === "ja";
   let i = 0;
   const walk = (node) => {
@@ -35,7 +35,12 @@ function splitWords(el) {
         w.className = "w";
         w.style.setProperty("--i", i++);
         w.textContent = part;
-        frag.appendChild(w);
+        if (mask) {             // a clipping box, so the word rises out of a line
+          const m = document.createElement("span");
+          m.className = "m";
+          m.appendChild(w);
+          frag.appendChild(m);
+        } else frag.appendChild(w);
       });
       child.replaceWith(frag);
     });
@@ -48,8 +53,8 @@ function splitWords(el) {
 function animateHeadline() {
   const h1 = document.querySelector(".hero h1");
   if (!h1) return;
-  const i = splitWords(h1);
-  const step = 65, start = 250, dur = 750;
+  const i = splitWords(h1, h1.closest(".hero-head"));
+  const step = 70, start = 250, dur = 900;
   const done = start + (i - 1) * step + dur;
   const hero = document.querySelector(".hero");
   hero.style.setProperty("--mark-delay", done - 250 + "ms");
@@ -127,3 +132,252 @@ if (headingWatch) document.documentElement.classList.add("anim-headings");
 animateHeadline();
 animateHeadings();
 document.addEventListener("langchange", () => { animateHeadline(); animateHeadings(); });
+
+// Price calculator: base site + extra pages + ticked extras = total.
+// "Send this on LINE" opens LINE with the choices written out.
+(function () {
+  const calc = document.querySelector(".calc-form");
+  if (!calc) return;
+  const BASE = 30000, PAGE = 6000, MAX_PAGES = 15;
+  let pages = 0;
+  const yen = (n) => "¥" + n.toLocaleString("ja-JP");
+  function update() {
+    const ja = document.documentElement.lang === "ja";
+    const ticked = [...calc.querySelectorAll("input[type=checkbox]:checked")];
+    const total = BASE + pages * PAGE + ticked.reduce((t, c) => t + +c.value, 0);
+    calc.querySelector("output[name=pages]").textContent = pages;
+    calc.querySelector(".calc-sum").textContent = yen(total);
+    const extras = ticked.map((c) => c.getAttribute(ja ? "data-label-ja" : "data-label-en"));
+    const lines = ja
+      ? ["こんにちは！見積もりを見ました。", "・ホームページ（1ページ）" + (pages ? "＋追加" + pages + "ページ" : "")]
+          .concat(extras.map((e) => "・" + e)).concat(["目安：" + yen(total)])
+      : ["Hi! I used your price calculator:", "- Website (1 page)" + (pages ? " + " + pages + " extra page" + (pages > 1 ? "s" : "") : "")]
+          .concat(extras.map((e) => "- " + e)).concat(["Estimate: " + yen(total)]);
+    calc.querySelector(".calc-send").setAttribute("href",
+      "https://line.me/R/oaMessage/@709xqgza/?" + encodeURIComponent(lines.join("\n")));
+  }
+  calc.addEventListener("change", update);
+  calc.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
+    pages = Math.max(0, Math.min(MAX_PAGES, pages + +b.dataset.step));
+    update();
+  }));
+  document.addEventListener("langchange", update);
+  update();
+})();
+
+// Before/after slider: the range input moves the dividing line
+document.querySelectorAll(".ba").forEach((ba) => {
+  const range = ba.querySelector(".ba-range");
+  const set = () => ba.style.setProperty("--pos", range.value + "%");
+  range.addEventListener("input", () => { ba.classList.add("touched"); set(); });
+  set();
+  // A small hint: the line sweeps once when the slider first comes into view
+  if (!calm && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((e) => {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      if (ba.classList.contains("touched")) return;
+      const steps = [50, 30, 70, 50];
+      steps.forEach((v, i) => setTimeout(() => {
+        if (ba.classList.contains("touched")) return;
+        range.value = v; set();
+      }, 400 + i * 500));
+    }, { threshold: 0.6 });
+    io.observe(ba);
+  }
+});
+
+// Light / dark mode button (remembered on this device)
+(function () {
+  const btn = document.querySelector(".theme-toggle");
+  if (!btn) return;
+  const root = document.documentElement;
+  const label = () => {
+    const dark = root.getAttribute("data-theme") === "dark";
+    btn.textContent = dark ? "☀️" : "🌙";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  };
+  btn.addEventListener("click", () => {
+    const dark = root.getAttribute("data-theme") !== "dark";
+    if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    try { localStorage.setItem("safal-theme", dark ? "dark" : "light"); } catch (e) { /* private mode */ }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0b0b0c" : "#ffffff");
+    label();
+  });
+  label();
+})();
+
+/* Hero picture (right of the headline): sample sites slide in one after another,
+   with a caption naming each. Stops when off screen or in a hidden tab. */
+(function () {
+  var box = document.querySelector(".hero-photo");
+  if (!box) return;
+  var imgs = box.querySelectorAll("img");
+  var cap = box.querySelector(".hph-caption");
+  var type = box.querySelector(".hph-type");
+  var name = box.querySelector(".hph-name");
+  var i = 0, timer = null, visible = true;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function label() {
+    var ja = document.documentElement.lang === "ja";
+    type.textContent = imgs[i].getAttribute(ja ? "data-type-ja" : "data-type-en");
+    name.textContent = imgs[i].getAttribute("data-name");
+  }
+  var bar = box.querySelector(".hph-bar");
+  function runBar() {
+    if (!bar) return;
+    bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+  }
+  function next() {
+    var prev = imgs[i];
+    imgs.forEach(function (im) { im.classList.remove("was", "first"); });
+    prev.classList.remove("on"); prev.classList.add("was");
+    i = (i + 1) % imgs.length;
+    if (imgs[i].loading === "lazy") imgs[i].loading = "eager";
+    imgs[i].classList.add("on");
+    runBar();
+    cap.classList.add("swap");
+    setTimeout(function () { label(); cap.classList.remove("swap"); }, 500);
+  }
+  function start() { if (!timer && !calm && visible && !document.hidden) { timer = setInterval(next, 4200); runBar(); } }
+  function stop() { clearInterval(timer); timer = null; if (bar) bar.classList.remove("run"); }
+
+  label();
+  document.addEventListener("langchange", label);
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? start() : stop(); }).observe(box);
+  }
+  setTimeout(start, 1500);
+})();
+
+/* Hero depth: the headline and picture move at different speeds while scrolling. */
+(function () {
+  var intro = document.querySelector(".hero-intro");
+  var photo = document.querySelector(".hero-photo");
+  var head = document.querySelector(".hero-head");
+  if (!intro || !photo || calm) return;
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = Math.min(window.scrollY, 900);
+    photo.style.setProperty("--sy", (y * 0.12).toFixed(1) + "px");
+    head.style.setProperty("--ty", (y * -0.08).toFixed(1) + "px");
+    head.style.setProperty("--to", Math.max(0.25, 1 - y / 900).toFixed(3));
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+})();
+
+/* "Featured samples" heading: words rise out of a line, the rule draws across */
+(function () {
+  var fh = document.querySelector(".featured-head");
+  if (!fh || calm || !("IntersectionObserver" in window)) return;
+  var h2 = fh.querySelector("h2");
+  function split() { h2.innerHTML = h2.textContent; splitWords(h2, true); }
+  split();
+  document.addEventListener("langchange", split);
+  fh.classList.add("wait");
+  var io = new IntersectionObserver(function (e) {
+    if (!e[0].isIntersecting) return;
+    fh.classList.add("in"); fh.classList.remove("wait"); io.disconnect();
+  }, { rootMargin: "0px 0px -10% 0px" });
+  io.observe(fh);
+})();
+
+/* Clicking the big hero picture opens the sample it shows */
+(function () {
+  var photo = document.querySelector(".hero-photo");
+  if (!photo) return;
+  photo.classList.add("clickable");
+  photo.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    var on = photo.querySelector("img.on");
+    if (on && on.dataset.href) window.open(on.dataset.href, "_blank", "noopener");
+  });
+})();
+
+/* ===== Page-wide animations ===== */
+(function () {
+  if (calm) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  // Cards fly in, staggered within their group
+  var groups = [".card", ".price-card", ".step", ".faq", ".stat"];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("rv-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest(".hero")) return;
+      var sibs = [].filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
+      var n = sibs.indexOf(el);
+      el.style.setProperty("--d", n);
+      el.classList.add("rv");
+      io.observe(el);
+    });
+  });
+
+  // Steps: line draws, numbers pop in turn
+  var steps = document.querySelector(".steps");
+  if (steps) {
+    steps.querySelectorAll(".step-num").forEach(function (n, k) { n.style.setProperty("--d", k); });
+    new IntersectionObserver(function (e, o) {
+      if (!e[0].isIntersecting) return;
+      steps.classList.add("drawn"); o.disconnect();
+    }, { rootMargin: "0px 0px -15% 0px" }).observe(steps);
+  }
+
+  // Count up: prices (¥30,000) and the hero stats (3 days, ¥30k+, 100%)
+  function countUp(el) {
+    var html = el.innerHTML;
+    var m = html.match(/(\d[\d,]*)/);
+    if (!m) return;
+    var end = parseInt(m[1].replace(/,/g, ""), 10), comma = m[1].indexOf(",") > -1;
+    var t0 = null, dur = 1300;
+    el.classList.add("count");
+    function frame(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.innerHTML = html.replace(m[1], comma ? v.toLocaleString("en-US") : String(v));
+      if (k < 1) requestAnimationFrame(frame); else el.innerHTML = html;
+    }
+    requestAnimationFrame(frame);
+  }
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      countUp(e.target); cio.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".price-card .price, .stats .stat b").forEach(function (el) { cio.observe(el); });
+})();
+
+/* Navbar: stronger shadow after scrolling; underline the section you are in */
+(function () {
+  var nav = document.querySelector(".nav");
+  if (!nav) return;
+  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 10); };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  var links = [].slice.call(nav.querySelectorAll('.nav-links a[href^="#"]:not(.btn)'));
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var byId = {};
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute("href")); if (s) byId[s.id] = a; });
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove("active"); });
+      if (byId[e.target.id]) byId[e.target.id].classList.add("active");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  // sections without their own link (e.g. the hero) clear the underline
+  document.querySelectorAll("main > section, body > section").forEach(function (s) { spy.observe(s); });
+})();
