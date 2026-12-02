@@ -89,56 +89,93 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text">
+    <div class="container">
+      <!-- 1. Headline on top -->
+      <div class="hero-text hero-head">
         <p class="eyebrow"><span class="dot"></span><span data-ja="LINEで無料相談受付中">Free consultation on LINE</span></p>
         <h1 data-ja="売上につながる<br><span class='highlight'>ホームページ</span>を、<br>最短3日で。">Websites that bring you <span class="highlight">customers</span> — live in 3 days.</h1>
         <p class="lead" data-ja="デザイン・スマホ対応・Google対策・LINE予約まで。お店の集客をまるごとサポートします。">Design, mobile-friendly pages, Google setup and LINE booking — everything your shop needs to win customers online.</p>
-        <div class="hero-buttons">
-          <a href="#contact" class="btn" data-ja="無料サンプルを依頼する">Get a free sample</a>
-          <a href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" class="btn btn-line" data-ja="LINEで相談する">Chat on LINE</a>
+      </div>
+
+      <!-- 2. Sample sites revolving (left) and what the front one includes,
+              its designs and the price (right). js/orbit.js fills the panel. -->
+      <div class="hero-show">
+        <div class="hero-visual hero-3d">
+          <div class="orbit" aria-label="Sample websites" data-ja-aria-label="サンプルサイト">
+          <a class="orbit-card" href="samples/restaurant/index.html"
+             data-key="restaurant" data-name="Spice Garden" data-type-en="Restaurant" data-type-ja="飲食店"
+             data-desc-en="Menu, table booking, opening hours and map." data-desc-ja="メニュー、席の予約、営業時間、地図。" data-styles-en="Warm,Garden,Royal" data-styles-ja="ウォーム,ガーデン,ロイヤル">
+            <span class="oc-top thumb-restaurant" style="background-image:url(images/previews/restaurant-1.webp)"></span>
+            <span class="oc-body"><b data-ja="飲食店">Restaurant</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/salon/index.html"
+             data-key="salon" data-name="Glow Studio" data-type-en="Beauty salon" data-type-ja="美容室"
+             data-desc-en="Services with prices, gallery and appointment booking." data-desc-ja="料金付きメニュー、ギャラリー、予約機能。" data-styles-en="Elegant,Luxe,Fresh" data-styles-ja="エレガント,ラグジュアリー,ナチュラル">
+            <span class="oc-top thumb-salon" style="background-image:url(images/previews/salon-1.webp)"></span>
+            <span class="oc-body"><b data-ja="美容室">Beauty salon</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/shop/index.html"
+             data-key="shop" data-name="Fresh Mart" data-type-en="Local shop" data-type-ja="地域のお店"
+             data-desc-en="Product showcase with WhatsApp ordering." data-desc-ja="商品紹介とWhatsAppでの注文受付。" data-styles-en="Fresh,Vivid,Organic" data-styles-ja="フレッシュ,ビビッド,オーガニック">
+            <span class="oc-top thumb-shop" style="background-image:url(images/previews/shop-1.webp)"></span>
+            <span class="oc-body"><b data-ja="地域のお店">Local shop</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/ramen/index.html"
+             data-key="ramen" data-name="麺処 はるか" data-type-en="Ramen shop" data-type-ja="ラーメン店"
+             data-desc-en="Menu, limited specials, ticket-machine info and takeout orders." data-desc-ja="お品書き、限定メニュー、券売機案内、お持ち帰り注文。" data-styles-en="Traditional,Pop,Minimal" data-styles-ja="和風,ポップ,ミニマル">
+            <span class="oc-top thumb-ramen" style="background-image:url(images/previews/ramen-1.webp)"></span>
+            <span class="oc-body"><b data-ja="ラーメン店">Ramen shop</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/cafe/index.html"
+             data-key="cafe" data-name="Café 木漏れ日" data-type-en="Café" data-type-ja="カフェ"
+             data-desc-en="Menu, Wi-Fi and outlet info, gallery and reservations." data-desc-ja="メニュー、Wi-Fi・電源案内、ギャラリー、予約。" data-styles-en="Natural,Retro,Night" data-styles-ja="ナチュラル,レトロ,ナイト">
+            <span class="oc-top thumb-cafe" style="background-image:url(images/previews/cafe-1.webp)"></span>
+            <span class="oc-body"><b data-ja="カフェ">Café</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/nail/index.html"
+             data-key="nail" data-name="Nail Atelier Mio" data-type-en="Nail salon" data-type-ja="ネイルサロン"
+             data-desc-en="Price list, first-visit discount, designs and booking form." data-desc-ja="料金表、初回割引、デザイン紹介、予約フォーム。" data-styles-en="Soft,Chic,Coral" data-styles-ja="ソフト,シック,コーラル">
+            <span class="oc-top thumb-nail" style="background-image:url(images/previews/nail-1.webp)"></span>
+            <span class="oc-body"><b data-ja="ネイルサロン">Nail salon</b><i></i><i></i></span>
+          </a>
+          </div>
         </div>
+
+        <aside class="hero-panel" aria-live="polite">
+          <p class="hp-kicker"><span class="dot"></span><span data-ja="サンプル紹介">Now showing</span></p>
+          <h3 class="hp-title"><span class="hp-type">Ramen shop</span> <span class="hp-name"></span></h3>
+          <p class="hp-desc"></p>
+          <div class="hp-block">
+            <span class="hp-label" data-ja="選べるデザイン 3種類">3 designs to choose from</span>
+            <div class="hp-chips"></div>
+          </div>
+          <div class="hp-block hp-price">
+            <span class="hp-label" data-ja="料金（一括払い）">Price (one-time)</span>
+            <p><b data-ja="¥30,000〜">From ¥30,000</b> <span data-ja="ビジネス ¥60,000・プレミアム ¥120,000">Business ¥60,000 · Premium ¥120,000</span></p>
+            <a href="#pricing" data-ja="料金プランを見る →">See all packages →</a>
+          </div>
+          <ol class="orbit-steps">
+            <li><b>1</b><span data-ja="LINEで相談">Chat on LINE</span></li>
+            <li><b>2</b><span data-ja="無料サンプル">Free sample</span></li>
+            <li><b>3</b><span data-ja="最短3日で制作">Built in 3 days</span></li>
+            <li><b>4</b><span data-ja="公開">Go live</span></li>
+          </ol>
+          <div class="hp-actions">
+            <a class="hp-demo" href="samples/ramen/index.html" data-ja="このサンプルを見る →">Open this sample →</a>
+          </div>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn" data-ja="無料サンプルを依頼する">Get a free sample</a>
+            <a href="https://line.me/R/ti/p/@709xqgza" target="_blank" rel="noopener" class="btn btn-line" data-ja="LINEで相談する">Chat on LINE</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 3. Quick facts -->
         <div class="stats">
           <div class="stat"><b data-ja="3日">3 days</b><span data-ja="最短納品">fastest delivery</span></div>
           <div class="stat"><b data-ja="¥30k〜">¥30k+</b><span data-ja="料金">price</span></div>
           <div class="stat"><b>100%</b><span data-ja="スマホ対応">mobile-friendly</span></div>
         </div>
-      </div>
-      <!-- The sample sites revolve around the 4 steps (js/orbit.js) -->
-      <div class="hero-visual hero-3d">
-        <div class="orbit" aria-label="Sample websites" data-ja-aria-label="サンプルサイト">
-          <a class="orbit-card" href="samples/restaurant/index.html">
-            <span class="oc-top thumb-restaurant" style="background-image:url(images/previews/restaurant-1.webp)"></span>
-            <span class="oc-body"><b data-ja="飲食店">Restaurant</b><i></i><i></i></span>
-          </a>
-          <a class="orbit-card" href="samples/salon/index.html">
-            <span class="oc-top thumb-salon" style="background-image:url(images/previews/salon-1.webp)"></span>
-            <span class="oc-body"><b data-ja="美容室">Beauty salon</b><i></i><i></i></span>
-          </a>
-          <a class="orbit-card" href="samples/shop/index.html">
-            <span class="oc-top thumb-shop" style="background-image:url(images/previews/shop-1.webp)"></span>
-            <span class="oc-body"><b data-ja="地域のお店">Local shop</b><i></i><i></i></span>
-          </a>
-          <a class="orbit-card" href="samples/ramen/index.html">
-            <span class="oc-top thumb-ramen" style="background-image:url(images/previews/ramen-1.webp)"></span>
-            <span class="oc-body"><b data-ja="ラーメン店">Ramen shop</b><i></i><i></i></span>
-          </a>
-          <a class="orbit-card" href="samples/cafe/index.html">
-            <span class="oc-top thumb-cafe" style="background-image:url(images/previews/cafe-1.webp)"></span>
-            <span class="oc-body"><b data-ja="カフェ">Café</b><i></i><i></i></span>
-          </a>
-          <a class="orbit-card" href="samples/nail/index.html">
-            <span class="oc-top thumb-nail" style="background-image:url(images/previews/nail-1.webp)"></span>
-            <span class="oc-body"><b data-ja="ネイルサロン">Nail salon</b><i></i><i></i></span>
-          </a>
-        </div>
-        <ol class="orbit-steps">
-          <li><b>1</b><span data-ja="LINEでご相談">Chat on LINE</span></li>
-          <li><b>2</b><span data-ja="無料サンプルで確認">See a free sample</span></li>
-          <li><b>3</b><span data-ja="最短3日で制作">Built in 3 days</span></li>
-          <li><b>4</b><span data-ja="公開・集客スタート">Go live, win customers</span></li>
-        </ol>
-      </div>
     </div>
   </section>
 

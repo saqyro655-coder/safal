@@ -1,7 +1,7 @@
 /*
- * Hero: the sample sites revolve in a tilted ring around a caption that
- * steps through how the service works. Cards in the back pass behind the
- * caption, cards in the front pass in front of it.
+ * Hero: the sample sites revolve in a tilted ring. The panel next to it
+ * (.hero-panel) explains the card at the front: what the site includes,
+ * its 3 designs and a link to open it. The 4 steps light up in turn.
  * Stops when off-screen; no motion for visitors who prefer less motion.
  */
 (function () {
@@ -13,11 +13,34 @@
 
   var angle = 0.4, speed = 0.0045, paused = false, visible = true, running = false;
 
+  // The explanation panel follows the card at the front
+  var panel = document.querySelector(".hero-panel");
+  var front = null;
+  function fillPanel(card) {
+    if (!panel || !card) return;
+    var ja = window.siteLang === "ja";
+    var pick = function (k) { return card.getAttribute("data-" + k + (ja ? "-ja" : "-en")) || ""; };
+    panel.classList.add("swap");
+    setTimeout(function () {
+      panel.querySelector(".hp-type").textContent = pick("type") + (ja ? "のホームページ" : " website");
+      panel.querySelector(".hp-name").textContent = "· " + card.getAttribute("data-name");
+      panel.querySelector(".hp-desc").textContent = pick("desc");
+      panel.querySelector(".hp-chips").innerHTML = pick("styles").split(",").map(function (n) {
+        return "<span>" + n + "</span>";
+      }).join("");
+      panel.querySelector(".hp-demo").setAttribute("href", card.getAttribute("href"));
+      panel.classList.remove("swap");
+    }, panel.classList.contains("ready") ? 250 : 0);
+    panel.classList.add("ready");
+  }
+  document.addEventListener("langchange", function () { fillPanel(front); });
+
   function place() {
+    var best = null, bestDepth = -2;
     var w = box.clientWidth, h = box.clientHeight;
     var cw = cards[0] ? cards[0].offsetWidth : 120;
     // Keep the front cards inside the box (and the screen) on narrow phones
-    var rx = Math.min(w * 0.44, w / 2 - cw / 2 - 6), ry = h * 0.28, cy = h * 0.46;
+    var rx = Math.min(w * 0.42, w / 2 - cw / 2 - 6), ry = h * 0.2, cy = h * 0.48;
     cards.forEach(function (c, i) {
       var a = angle + (i / cards.length) * Math.PI * 2;
       var x = Math.sin(a) * rx;
@@ -27,10 +50,16 @@
       c.style.transform =
         "translate(-50%, -50%) translate(" + (w / 2 + x).toFixed(1) + "px," + y.toFixed(1) + "px) " +
         "perspective(900px) scale(" + s.toFixed(3) + ") rotateY(" + (Math.sin(a) * -28).toFixed(1) + "deg)";
-      c.style.zIndex = depth > 0 ? 3 : 0;
+      c.style.zIndex = Math.round((depth + 1) * 10);
       c.style.opacity = (0.45 + 0.55 * (depth + 1) / 2).toFixed(2);
       c.tabIndex = depth > 0.3 ? 0 : -1;
+      if (depth > bestDepth) { bestDepth = depth; best = c; }
     });
+    if (best !== front) {
+      if (front) front.classList.remove("front");
+      front = best; front.classList.add("front");
+      fillPanel(front);
+    }
   }
 
   function frame() {
