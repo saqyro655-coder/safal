@@ -783,3 +783,10 @@ html[lang="ja"] .hero-head h1 { line-height: 1.35; font-size: clamp(2rem, 4.4vw,
   .nav-links .btn { margin: 8px 0 0; text-align: center; }
   .logo::before { width: 28px; height: 28px; }
 }
+
+/* Logo (option 1): serif S mark + "Safal" bold + "Sites" serif italic */
+.logo span { font-family: "Playfair Display", "Hiragino Mincho ProN", serif; font-style: italic; font-weight: 600; color: var(--text); margin-left: 1px; }
+.logo::before { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.35rem; padding-bottom: 2px; box-sizing: border-box; }
+.footer-brand { display: inline-flex; margin-bottom: 10px; font-size: 1.25rem; }
+.footer .logo, .footer .logo span { color: #fff; }
+.footer .logo::before { background: #fff; color: #0a0a0a; }
