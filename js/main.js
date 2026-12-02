@@ -379,3 +379,112 @@ document.querySelectorAll(".ba").forEach((ba) => {
     if (on && on.dataset.href) window.open(on.dataset.href, "_blank", "noopener");
   });
 })();
+
+/* ===== Page-wide animations ===== */
+(function () {
+  var root = document.documentElement;
+  // Opening curtain: let the hero start when it lifts
+  if (root.classList.contains("intro")) {
+    setTimeout(function () { root.classList.remove("intro"); }, 1900);
+  }
+  if (calm) return;
+
+  // Scroll progress line
+  var bar = document.querySelector(".scroll-progress");
+  var ticking = false;
+  function progress() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
+  }
+  if (bar) addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+
+  if (!("IntersectionObserver" in window)) return;
+  var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Cards fly in, staggered within their group
+  var groups = [".card", ".price-card", ".step", ".faq", ".stat"];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("rv-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  groups.forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (el.closest(".hero")) return;
+      var sibs = [].filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
+      var n = sibs.indexOf(el);
+      el.style.setProperty("--d", n);
+      el.style.setProperty("--rot", (n % 2 ? 1.5 : -1.5) + "deg");
+      el.classList.add("rv");
+      io.observe(el);
+    });
+  });
+
+  // 3D tilt + light on cards (computers)
+  if (fine) {
+    document.querySelectorAll(".card, .price-card").forEach(function (c) {
+      c.classList.add("tilt");
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--ty", ((x - 0.5) * 10).toFixed(2) + "deg");
+        c.style.setProperty("--tx", ((0.5 - y) * 8).toFixed(2) + "deg");
+        c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+        c.style.setProperty("--lift", "-4px");
+      });
+      c.addEventListener("pointerleave", function () {
+        ["--tx", "--ty"].forEach(function (v) { c.style.setProperty(v, "0deg"); });
+        c.style.setProperty("--lift", "0px");
+      });
+    });
+
+    // Spotlight on black sections
+    document.querySelectorAll(".section-alt").forEach(function (s) {
+      s.addEventListener("pointermove", function (e) {
+        var r = s.getBoundingClientRect();
+        s.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        s.style.setProperty("--my", (e.clientY - r.top) + "px");
+        s.classList.add("lit");
+      });
+      s.addEventListener("pointerleave", function () { s.classList.remove("lit"); });
+    });
+  }
+
+  // Steps: line draws, numbers pop in turn
+  var steps = document.querySelector(".steps");
+  if (steps) {
+    steps.querySelectorAll(".step-num").forEach(function (n, k) { n.style.setProperty("--d", k); });
+    new IntersectionObserver(function (e, o) {
+      if (!e[0].isIntersecting) return;
+      steps.classList.add("drawn"); o.disconnect();
+    }, { rootMargin: "0px 0px -15% 0px" }).observe(steps);
+  }
+
+  // Count up: prices (¥30,000) and the hero stats (3 days, ¥30k+, 100%)
+  function countUp(el) {
+    var html = el.innerHTML;
+    var m = html.match(/(\d[\d,]*)/);
+    if (!m) return;
+    var end = parseInt(m[1].replace(/,/g, ""), 10), comma = m[1].indexOf(",") > -1;
+    var t0 = null, dur = 1300;
+    el.classList.add("count");
+    function frame(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.innerHTML = html.replace(m[1], comma ? v.toLocaleString("en-US") : String(v));
+      if (k < 1) requestAnimationFrame(frame); else el.innerHTML = html;
+    }
+    requestAnimationFrame(frame);
+  }
+  var cio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      countUp(e.target); cio.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".price-card .price, .stats .stat b").forEach(function (el) { cio.observe(el); });
+})();

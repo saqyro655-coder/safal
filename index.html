@@ -68,8 +68,19 @@
     ]
   }
   </script>
+  <script>
+    // Short opening curtain, once per visit (skipped for reduced motion)
+    try {
+      if (!sessionStorage.getItem("safal-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro");
+        sessionStorage.setItem("safal-intro", "1");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="intro-curtain" aria-hidden="true"><span class="ic-logo">Safal<b>Sites</b></span><span class="ic-line"></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ===== NAVBAR ===== -->
   <header class="nav">
