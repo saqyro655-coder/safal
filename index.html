@@ -105,8 +105,42 @@
         </div>
       </div>
       <!-- 3D "melting glass" shape, drawn by js/blob.js -->
-      <div class="hero-visual hero-3d" aria-hidden="true">
-        <canvas id="blob"></canvas>
+      <!-- 3D "melting glass" shape (js/blob.js) with the sample sites
+           revolving around it and the 4 steps as a caption (js/orbit.js) -->
+      <div class="hero-visual hero-3d">
+        <canvas id="blob" aria-hidden="true"></canvas>
+        <div class="orbit" aria-label="Sample websites" data-ja-aria-label="サンプルサイト">
+          <a class="orbit-card" href="samples/restaurant/index.html">
+            <span class="oc-top thumb-restaurant">Spice Garden</span>
+            <span class="oc-body"><b data-ja="飲食店">Restaurant</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/salon/index.html">
+            <span class="oc-top thumb-salon">Glow Studio</span>
+            <span class="oc-body"><b data-ja="美容室">Beauty salon</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/shop/index.html">
+            <span class="oc-top thumb-shop">Fresh Mart</span>
+            <span class="oc-body"><b data-ja="地域のお店">Local shop</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/ramen/index.html">
+            <span class="oc-top thumb-ramen">麺処 はるか</span>
+            <span class="oc-body"><b data-ja="ラーメン店">Ramen shop</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/cafe/index.html">
+            <span class="oc-top thumb-cafe">Café 木漏れ日</span>
+            <span class="oc-body"><b data-ja="カフェ">Café</b><i></i><i></i></span>
+          </a>
+          <a class="orbit-card" href="samples/nail/index.html">
+            <span class="oc-top thumb-nail">Nail Atelier Mio</span>
+            <span class="oc-body"><b data-ja="ネイルサロン">Nail salon</b><i></i><i></i></span>
+          </a>
+        </div>
+        <ol class="orbit-steps">
+          <li><b>1</b><span data-ja="LINEでご相談">Chat on LINE</span></li>
+          <li><b>2</b><span data-ja="無料サンプルで確認">See a free sample</span></li>
+          <li><b>3</b><span data-ja="最短3日で制作">Built in 3 days</span></li>
+          <li><b>4</b><span data-ja="公開・集客スタート">Go live, win customers</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -388,5 +422,6 @@
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script src="js/blob.js"></script>
+  <script src="js/orbit.js"></script>
 </body>
 </html>
