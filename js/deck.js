@@ -4,8 +4,10 @@
  * the next one lands. The panel next to it (.hero-panel) explains the
  * landed site in a few words that rise in, highlights the design being
  * shown, and the 4 steps light up in turn.
- * Pauses while pointed at and when off-screen. Visitors who prefer less
- * motion get gentle fades instead of flying.
+ * Visitors can swipe (or drag) the card: left for the next site, right
+ * for the previous one; arrows and dots do the same. Autoplay waits a few
+ * seconds after that, pauses while pointed at and when off-screen.
+ * Visitors who prefer less motion get gentle fades instead of flying.
  */
 (function () {
   var deck = document.querySelector(".deck");
@@ -56,25 +58,34 @@
     if (panel) [].forEach.call(panel.querySelectorAll(".hp-chips span"), function (c, i) { c.classList.toggle("on", i === n); });
   }
 
-  function next() {
+  // Show site number n. dir: 1 = came from the right (next), -1 = from the left (back)
+  function go(n, dir) {
     var prev = current;
-    current = (current + 1) % cards.length;
+    current = (n + cards.length) % cards.length;
+    if (prev === current) return;
     if (prev >= 0) {
-      cards[prev].classList.remove("is-current");
-      cards[prev].classList.add("is-leaving");
-      setTimeout(function (c) { return function () { c.classList.remove("is-leaving"); }; }(cards[prev]), 900);
+      var old = cards[prev];
+      old.classList.remove("is-current", "from-left");
+      // (a dragged card keeps its position and flies off from there)
+      old.classList.toggle("to-right", dir < 0);
+      old.classList.add("is-leaving");
+      setTimeout(function () { old.classList.remove("is-leaving", "to-right"); old.style.transform = ""; }, 900);
     }
     var card = cards[current];
+    card.classList.toggle("from-left", dir < 0);
     design = 0;
     [].forEach.call(card.querySelectorAll(".deck-shot img"), function (img, i) { img.classList.toggle("on", i === 0); });
     card.classList.add("is-current");
     cards.forEach(function (c) { c.tabIndex = c === card ? 0 : -1; });
     fillPanel(card);
+    dots.forEach(function (d, i) { d.setAttribute("aria-current", i === current ? "true" : "false"); });
   }
+  function next() { go(current + 1, 1); }
 
   // One "tick" per design; after the 3rd design the next site lands
+  var holdUntil = 0;
   function tick() {
-    if (paused || !visible || document.hidden) return;
+    if (paused || dragging || !visible || document.hidden || Date.now() < holdUntil) return;
     var count = cards[current].querySelectorAll(".deck-shot img").length;
     if (design + 1 < count) showDesign(design + 1);
     else next();
@@ -100,6 +111,70 @@
   }
   document.addEventListener("langchange", function () { fillPanel(cards[current]); showDesign(design); });
 
-  next();
+  // Arrows and dots
+  var ja0 = document.documentElement.lang === "ja";
+  var nav = document.createElement("div");
+  nav.className = "deck-nav";
+  nav.innerHTML =
+    '<button type="button" class="deck-arrow" data-dir="-1" aria-label="Previous sample">‹</button>' +
+    '<span class="deck-dots"></span>' +
+    '<button type="button" class="deck-arrow" data-dir="1" aria-label="Next sample">›</button>' +
+    '<span class="deck-hint" aria-hidden="true">' + (ja0 ? "← スワイプ →" : "← Swipe →") + "</span>";
+  deck.parentNode.appendChild(nav);
+  var dots = cards.map(function (c, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", c.getAttribute("data-name"));
+    d.addEventListener("click", function () { manual(i, i < current ? -1 : 1); });
+    nav.querySelector(".deck-dots").appendChild(d);
+    return d;
+  });
+  [].forEach.call(nav.querySelectorAll(".deck-arrow"), function (b) {
+    b.addEventListener("click", function () { var d = +b.getAttribute("data-dir"); manual(current + d, d); });
+  });
+  function manual(n, dir) {
+    holdUntil = Date.now() + 6000;      // let them look before autoplay continues
+    nav.classList.add("used");
+    go(n, dir);
+  }
+
+  // Swipe / drag: the card follows the finger, then flies off that way
+  var dragging = false, startX = 0, startY = 0, dx = 0, moved = false;
+  deck.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 || current < 0) return;
+    dragging = true; moved = false; startX = e.clientX; startY = e.clientY; dx = 0;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    var dy = e.clientY - startY;
+    if (!moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) { dragging = false; return; } // scrolling the page
+    if (Math.abs(dx) > 8) moved = true;
+    if (moved && !calm) {
+      var c = cards[current];
+      c.style.animation = "none";
+      c.style.opacity = "1";
+      c.style.transform = "translateX(" + dx + "px) rotate(" + dx / 22 + "deg)";
+    }
+  });
+  window.addEventListener("pointerup", function () {
+    if (!dragging) return;
+    dragging = false;
+    var c = cards[current];
+    c.style.animation = ""; c.style.opacity = "";
+    if (moved && Math.abs(dx) > 60) manual(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    else c.style.transform = "";
+  });
+  window.addEventListener("pointercancel", function () {
+    if (!dragging) return;
+    dragging = false;
+    var c = cards[current]; c.style.animation = ""; c.style.opacity = ""; c.style.transform = "";
+  });
+  // Stop the browser from dragging the link itself
+  deck.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  // A drag is not a tap: don't open the sample after dragging
+  deck.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  go(0, 1);
   timer = setInterval(tick, calm ? DESIGN_MS * 2 : DESIGN_MS);
 })();
