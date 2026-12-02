@@ -319,3 +319,19 @@ html[lang="ja"] body { word-break: auto-phrase; line-break: strict; overflow-wra
   .hero .highlight { animation: none; color: var(--bg); }
   .hero .highlight::before { animation: none; transform: none; }
 }
+
+/* ===== Section headings: animate when scrolled into view (js/main.js) ===== */
+.anim-headings .rise-group h2 .w {
+  display: inline-block; opacity: 0; transform: translateY(0.6em); filter: blur(5px);
+}
+.anim-headings .rise-group.in h2 .w {
+  animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+}
+.anim-headings .rise-group .rise-before,
+.anim-headings .rise-group .rise-after { opacity: 0; transform: translateY(12px); }
+.anim-headings .rise-group.in .rise-before { animation: fade-up 0.6s ease forwards; }
+.anim-headings .rise-group.in .rise-after {
+  animation: fade-up 0.7s ease forwards;
+  animation-delay: calc(var(--words, 3) * 55ms + 450ms);
+}

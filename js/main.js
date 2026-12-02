@@ -17,12 +17,9 @@ if (toggle && links) {
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
-// Hero headline: wrap each word (each character in Japanese) so CSS can
-// bring them in one by one; then the highlighted word gets its marker.
-// Runs again when the language changes, which replays the animation.
-function animateHeadline() {
-  const h1 = document.querySelector(".hero h1");
-  if (!h1) return;
+// Split a heading's text into <span class="w"> pieces (words, or characters
+// in Japanese) so CSS can bring them in one by one. Returns how many.
+function splitWords(el) {
   const ja = document.documentElement.lang === "ja";
   let i = 0;
   const walk = (node) => {
@@ -43,12 +40,48 @@ function animateHeadline() {
       child.replaceWith(frag);
     });
   };
-  walk(h1);
+  walk(el);
+  return i;
+}
+
+// Hero headline: words come in, then the highlighted word gets its marker.
+function animateHeadline() {
+  const h1 = document.querySelector(".hero h1");
+  if (!h1) return;
+  const i = splitWords(h1);
   const step = 65, start = 250, dur = 750;
   const done = start + (i - 1) * step + dur;
   const hero = document.querySelector(".hero");
   hero.style.setProperty("--mark-delay", done - 250 + "ms");
   hero.style.setProperty("--after", done + 150 + "ms");
 }
+
+// Section headings: words rise in when the heading scrolls into view; the
+// small label above and the line below fade in with it.
+const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const headingWatch = "IntersectionObserver" in window && !calm
+  ? new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      headingWatch.unobserve(e.target);
+    }), { rootMargin: "0px 0px -12% 0px" })
+  : null;
+
+function animateHeadings() {
+  document.querySelectorAll(".section h2").forEach((h2) => {
+    const count = splitWords(h2);
+    if (!headingWatch) return;
+    const group = h2.closest(".container > div, .container") || h2.parentElement;
+    group.classList.add("rise-group");
+    group.style.setProperty("--words", count);
+    const before = h2.previousElementSibling, after = h2.nextElementSibling;
+    if (before && before.classList.contains("eyebrow")) before.classList.add("rise-before");
+    if (after && after.matches("p")) after.classList.add("rise-after");
+    if (!group.classList.contains("in")) headingWatch.observe(group);
+  });
+}
+
+if (headingWatch) document.documentElement.classList.add("anim-headings");
 animateHeadline();
-document.addEventListener("langchange", animateHeadline);
+animateHeadings();
+document.addEventListener("langchange", () => { animateHeadline(); animateHeadings(); });
