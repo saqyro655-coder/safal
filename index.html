@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="mono">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +15,7 @@
   <!-- Icons -->
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#ffffff">
 
   <!-- Search & link previews. Site URL: if the domain changes, change
        "https://safalsites.com" here, in the JSON-LD below, in sitemap.xml and robots.txt. -->
@@ -104,22 +104,9 @@
           <div class="stat"><b>100%</b><span data-ja="スマホ対応">mobile-friendly</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="mock-browser">
-          <div class="mock-bar"><span></span><span></span><span></span></div>
-          <div class="mock-body">
-            <div class="mock-hero"></div>
-            <div class="mock-line w80"></div>
-            <div class="mock-line w60"></div>
-            <div class="mock-cards"><div></div><div></div><div></div></div>
-          </div>
-        </div>
-        <div class="mock-phone">
-          <div class="mock-hero small"></div>
-          <div class="mock-line w80"></div>
-          <div class="mock-line w60"></div>
-          <div class="mock-btn"></div>
-        </div>
+      <!-- 3D "melting glass" shape, drawn by js/blob.js -->
+      <div class="hero-visual hero-3d" aria-hidden="true">
+        <canvas id="blob"></canvas>
       </div>
     </div>
   </section>
@@ -400,5 +387,6 @@
 
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/blob.js"></script>
 </body>
 </html>
