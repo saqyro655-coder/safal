@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 ## Contact details used on the site
 
 - Phone / WhatsApp: +81 90-8285-2556 (`819082852556` in WhatsApp links)
-- LINE: `@709xqgza` (`https://line.me/R/ti/p/@709xqgza`)
+- LINE: `@709xqgza` (`https://lin.ee/9rMYBDO`)
 - Email: safalghimire2007@gmail.com
 - Prices are in Japanese yen (¥). Edit the Pricing section in `index.html` to change them.
 
@@ -78,7 +78,7 @@ The shared code is in `js/samples.js` and `css/samples.css`. Each style's colour
 - **Price calculator** (Pricing section): prices are in `js/main.js` (`BASE`, `PAGE`) and in the checkboxes' `value` in `index.html` (search for `calc-opt`). "Send this on LINE" opens LINE with the choices written out.
 - **"I like this one" and "Try it with your shop name"** (in the hero panel): the LINE message names the sample and the design on screen; the name opens the sample with `?name=…`, which `js/samples.js` puts in the logo.
 - **Before / after slider**: `images/before-old.webp` is a made-up example of an old shop site (not a real business); the "after" is the ramen sample.
-- **LINE QR code**: `images/line-qr.svg` (opens `https://line.me/R/ti/p/@709xqgza`). Make a new one if the LINE ID changes.
+- **LINE QR code**: `images/line-qr.svg` (opens `https://lin.ee/9rMYBDO`). Make a new one if the LINE ID changes.
 - **Dark mode**: the 🌙 button next to 日本語; colours are under `html[data-theme="dark"]` in `css/style.css`.
 - **Business-type pages** (Japanese, for Google): `services/*.html`, one per business type, listed in `sitemap.xml` and linked from the footer.
 

@@ -154,7 +154,7 @@ document.addEventListener("langchange", () => { animateHeadline(); animateHeadin
       : ["Hi! I used your price calculator:", "- Website (1 page)" + (pages ? " + " + pages + " extra page" + (pages > 1 ? "s" : "") : "")]
           .concat(extras.map((e) => "- " + e)).concat(["Estimate: " + yen(total)]);
     calc.querySelector(".calc-send").setAttribute("href",
-      "https://line.me/R/oaMessage/@709xqgza/?" + encodeURIComponent(lines.join("\n")));
+      "https://line.me/R/oaMessage/%40709xqgza/?" + encodeURIComponent(lines.join("\n")));
   }
   calc.addEventListener("change", update);
   calc.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {

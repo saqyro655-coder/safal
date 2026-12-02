@@ -66,7 +66,7 @@
     var msg = ja
       ? "こんにちは！サンプルの「" + type + "」（" + designName + "デザイン）が気に入りました。うちのお店でも作れますか？"
       : "Hi! I like your " + type + " sample in the " + designName + " design. Could you make one for my shop?";
-    like.setAttribute("href", "https://line.me/R/oaMessage/@709xqgza/?" + encodeURIComponent(msg));
+    like.setAttribute("href", "https://line.me/R/oaMessage/%40709xqgza/?" + encodeURIComponent(msg));
   }
 
   function showDesign(n) {
