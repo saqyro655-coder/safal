@@ -67,6 +67,8 @@ Every sample site has:
 
 **To add a photo:** save it with exactly the file name above (lowercase, `.jpg`) in that sample's `photos` folder. On GitHub, open the sample's folder, then choose **Add file → Upload files** and type `photos/` before the file name. It appears on the site after the next deploy; no code changes are needed. Wide photos (about 1600×1000 pixels, under 400 KB) work best for `hero-*`; square-ish photos for the rest. Use only photos you're allowed to use, such as your own, public-domain/CC0 photos, or AI-made images.
 
+**Photos in use (Dec 2026).** Each sample has `photos/hero-1.jpg` (the first slide of its top slideshow), chosen by the owner from Unsplash (free to use, no credit required). The other slots still show the built-in designs until more photos are added.
+
 **Preview pictures on the main page.** The portfolio cards and the revolving cards at the top show screenshots of each sample in its 3 styles: `images/previews/<sample>-1.webp` … `-3.webp` (720×450). If you change a sample's look (for example after adding photos), take new screenshots of `samples/<sample>/index.html?style=1`, `?style=2` and `?style=3` and replace those files.
 
 The shared code is in `js/samples.js` and `css/samples.css`. Each style's colours are at the bottom of the `<style>` block in that sample's `index.html` (look for `Style 2` and `Style 3`).
