@@ -62,3 +62,6 @@
   max-width: calc(100% - 32px); text-align: center; transition: opacity .5s, transform .5s;
 }
 .try-note.hide { opacity: 0; transform: translate(-50%, -20px); pointer-events: none; }
+
+/* Hide the "Powered by Netlify" badge Netlify injects (hideable on the paid plan) */
+#nl-badge-frame { display: none !important; }

@@ -790,3 +790,6 @@ html[lang="ja"] .hero-head h1 { line-height: 1.35; font-size: clamp(2rem, 4.4vw,
 .footer-brand { display: inline-flex; margin-bottom: 10px; font-size: 1.25rem; }
 .footer .logo, .footer .logo span { color: #fff; }
 .footer .logo::before { background: #fff; color: #0a0a0a; }
+
+/* Hide the "Powered by Netlify" badge Netlify injects (hideable on the paid plan) */
+#nl-badge-frame { display: none !important; }
