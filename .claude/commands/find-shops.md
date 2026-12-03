@@ -21,7 +21,7 @@ Area and shop type: $ARGUMENTS
 - One personal detail for the message (a dish, a photo, the shop's style).
 
 ## 3. Prepare messages (never send them)
-- Use the templates in the SafalSites customer guide: Japanese for Japanese shops, English (or Nepali/Hindi if the owner asks) for foreign-run shops.
+- Use the templates in `.claude/outreach-templates.md` (also in the SafalSites customer guide): Japanese for Japanese shops, English (or Nepali/Hindi if the owner asks) for foreign-run shops.
 - Add the one personal line, and the personal sample link:
   `https://safalsites.com/samples/<ramen|restaurant|cafe|salon|nail|shop>/?name=<SHOP NAME>`
 - Write the LINE ID as `709xqgza` without "@" (Instagram turns "@" into a username).
