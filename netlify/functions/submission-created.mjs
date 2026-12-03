@@ -6,9 +6,7 @@
 //
 // Needs two environment variables set in Netlify (never commit these):
 //   GMAIL_USER          your Gmail address, e.g. safalghimire2007@gmail.com
-//   REPLY_FROM          optional; the address customers see (default info@safalsites.com).
-//                       It must be a verified "Send mail as" address in that Gmail,
-//                       otherwise Gmail sends from GMAIL_USER instead.
+//   REPLY_FROM          optional; where customers' replies go (default info@safalsites.com).
 //   GMAIL_APP_PASSWORD  a 16-character Gmail "App password" (not your normal password)
 // If either is missing, the function does nothing and the form still works.
 
@@ -88,8 +86,10 @@ export const handler = async (event) => {
       service: "gmail",
       auth: { user, pass: pass.replace(/\s+/g, "") },
     });
-    const shown = process.env.REPLY_FROM || "info@safalsites.com";
-    await transporter.sendMail({ from: `"SafalSites" <${shown}>`, to, replyTo: shown, subject, text });
+    // Sent from the Gmail address itself (passes spam checks); replies go to info@.
+    // safalsites.com's SPF only allows Namecheap forwarding, so "From: info@" lands in spam.
+    const replyTo = process.env.REPLY_FROM || "info@safalsites.com";
+    await transporter.sendMail({ from: `"SafalSites" <${user}>`, to, replyTo, subject, text });
     console.log("Auto-reply sent.");
   } catch (err) {
     // Never fail the submission because of the email; just log it.
