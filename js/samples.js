@@ -56,10 +56,25 @@
     dots.className = "ss-dots";
     var current = 0, timer = null;
 
+    // Once some slides have real photos, skip the ones still showing placeholders
+    function usable(n) {
+      var any = slides.some(function (s) { return s.classList.contains("has-photo"); });
+      return !any || slides[n].classList.contains("has-photo");
+    }
+    function syncDots() {
+      var shown = 0;
+      slides.forEach(function (s, n) { var ok = usable(n); dots.children[n].hidden = !ok; if (ok) shown++; });
+      dots.hidden = shown < 2;
+    }
     function show(i) {
+      var step = i < current ? -1 : 1, tries = 0;
+      i = (i + slides.length) % slides.length;
+      while (!usable(i) && tries++ < slides.length) i = (i + step + slides.length) % slides.length;
+      syncDots();
+      if (i === current) return;
       slides[current].classList.remove("is-active");
       dots.children[current].setAttribute("aria-current", "false");
-      current = (i + slides.length) % slides.length;
+      current = i;
       slides[current].classList.add("is-active");
       dots.children[current].setAttribute("aria-current", "true");
     }
@@ -82,6 +97,7 @@
 
     slides[0].classList.add("is-active");
     dots.children[0].setAttribute("aria-current", "true");
+    setTimeout(syncDots, 1500);   // after the photo checks have finished
 
     // Swipe on phones
     var x0 = null;
@@ -110,7 +126,7 @@
     document.title = tryName + " — sample by SafalSites";
     var note = document.createElement("div");
     note.className = "try-note";
-    note.textContent = (navigator.language || "").indexOf("ja") === 0
+    note.textContent = window.siteLang !== "en"
       ? "「" + tryName + "」でのイメージです（SafalSitesのサンプル）"
       : "Preview with your name: " + tryName + " (SafalSites sample)";
     document.body.appendChild(note);
@@ -120,7 +136,7 @@
   /* ---------- 3. Design styles ---------- */
   var namesEn = (root.getAttribute("data-style-names") || "").split(",");
   var namesJa = (root.getAttribute("data-style-names-ja") || "").split(",");
-  if (namesEn.length < 2 || !namesEn[0]) return;
+  if (namesEn.length < 2 || !namesEn[0]) { demoBar(); return; }
 
   function readSaved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* private mode */ } }
@@ -153,4 +169,21 @@
   });
   document.addEventListener("langchange", label);
   apply(style);
+  demoBar();
 })();
+
+/* ---------- 4. One small bar for the sample controls ----------
+   "Back to SafalSites", the design switch and the language switch sit
+   together at the bottom instead of three separate floating buttons. */
+function demoBar() {
+  if (document.querySelector(".demo-bar")) return;
+  var parts = [".back", ".style-toggle", ".lang-toggle"]
+    .map(function (q) { return document.querySelector(q); })
+    .filter(Boolean);
+  if (parts.length < 2) return;
+  var bar = document.createElement("div");
+  bar.className = "demo-bar";
+  parts.forEach(function (el) { el.removeAttribute("style"); bar.appendChild(el); });
+  document.body.appendChild(bar);
+  document.documentElement.classList.add("has-demo-bar");
+}

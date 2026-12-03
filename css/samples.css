@@ -68,3 +68,25 @@ html body [data-photo].has-photo { background-size: cover; background-repeat: no
 
 /* Hide the "Powered by Netlify" badge Netlify injects (hideable on the paid plan) */
 #nl-badge-frame { display: none !important; }
+
+/* One small bar for "back / design / language" (built by js/samples.js) */
+.demo-bar {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 60;
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+  background: rgba(17, 17, 17, .82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25); max-width: calc(100vw - 24px);
+}
+.demo-bar > * {
+  position: static !important; inset: auto !important; transform: none !important;
+  background: transparent !important; color: #fff !important; border: 0 !important; box-shadow: none !important;
+  font: 600 12px/1 system-ui, -apple-system, sans-serif !important; padding: 9px 12px !important;
+  border-radius: 999px !important; white-space: nowrap; cursor: pointer; text-decoration: none; margin: 0 !important;
+}
+.demo-bar > *:hover { background: rgba(255, 255, 255, .14) !important; }
+.demo-bar > .style-toggle { background: rgba(255, 255, 255, .16) !important; }
+
+/* Ramen: hide the bowl emoji when a real photo is behind the headline */
+.hero:has(.ss-slide.is-active.has-photo) .bowl { display: none; }
+
+/* Dots for placeholder slides that are skipped */
+.ss-dots[hidden], .ss-dots button[hidden] { display: none !important; }

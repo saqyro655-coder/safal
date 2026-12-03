@@ -53,3 +53,9 @@
   to = "/404"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404"
+  status = 404
+  force = true
