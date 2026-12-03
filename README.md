@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 
 - Phone / WhatsApp: +81 90-8285-2556 (`819082852556` in WhatsApp links)
 - LINE: `@709xqgza` (`https://lin.ee/9rMYBDO`)
-- Email: safalghimire2007@gmail.com
+- Email: info@safalsites.com (Namecheap forwards it to safalghimire2007@gmail.com; Gmail "Send mail as" replies from it)
 - Prices are in Japanese yen (¥). Edit the Pricing section in `index.html` to change them.
 
 ## See it on your computer
