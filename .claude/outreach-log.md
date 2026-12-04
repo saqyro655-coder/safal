@@ -13,9 +13,9 @@
 | 2026-12-04 | ヤンナラヤロウヨ | 竹ノ塚 | Instagram @yanyaro_rahmen | sent 12/4 (Instagram DM), follow up 12/10 |
 | 2026-12-04 | 鶏白湯専門店 いちばん星 | 西新井 | Instagram @edaa_ichi | sent 12/4 (Instagram DM), follow up 12/10 |
 | 2026-12-04 | ラーメン 波（シー） | 北綾瀬 | Instagram @raamen_sea | sent 12/4 (Instagram DM), follow up 12/10 |
-| 2026-12-03 | じゃっくぽっと | 北綾瀬 | Instagram @jackpot_555777 | prepared, not sent |
-| 2026-12-03 | 麺屋 多伊夢 | 西新井大師 | Instagram @menya_taimu | prepared, not sent |
-| 2026-12-03 | 濃厚豚そば ぶれん | 竹ノ塚 | Instagram @buren_ramen | prepared, not sent |
+| 2026-12-04 | じゃっくぽっと | 北綾瀬 | Instagram @jackpot_555777 | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-04 | 麺屋 多伊夢 | 西新井大師 | Instagram @menya_taimu | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-04 | 濃厚豚そば ぶれん | 竹ノ塚 | Instagram @buren_ramen | sent 12/4 (Instagram DM), follow up 12/10 |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ
