@@ -12,7 +12,7 @@ Area and shop type: $ARGUMENTS
 - Use web search (Google Maps results, Tabelog, Hot Pepper, Instagram, shop pages) for the area + shop type.
 - Keep shops that are **active** (recent reviews or posts) and have **no website**, only an Instagram/Linktree/Hot Pepper page, or an **old / not phone-friendly** site.
 - Skip chains, franchises, and shops that already have a good modern site.
-- Skip any shop that has said no before (check `outreach-log.md` in the scratchpad if it exists).
+- Skip any shop that has said no before (check `.claude/outreach-log.md`).
 
 ## 2. For each shop, collect only public business information
 - Shop name, type, area/station, link where you found it.
@@ -31,4 +31,4 @@ Area and shop type: $ARGUMENTS
 ## 4. Report to the owner (short, for an iPhone)
 - A numbered list: shop, where found, why it fits, how to contact, and the message (or "Gmail draft ready").
 - Reminders: send no more than 5–10 a day, follow up only once after 5–7 days, stop if they say no.
-- Add the shops to `outreach-log.md` in the scratchpad (date, shop, channel, status) so they are not contacted twice.
+- Add the shops to `.claude/outreach-log.md` (date, shop, channel, status) so they are not contacted twice.

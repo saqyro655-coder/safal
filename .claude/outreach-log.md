@@ -1,0 +1,34 @@
+# Outreach log
+
+| Date | Shop | Area | Channel | Status |
+|---|---|---|---|---|
+| 2026-12-03 | ラーメン 山太郎 | 五反野 | (to choose: Instagram DM / walk-in) | prepared, not sent |
+| 2026-12-03 | 濃厚とんこつラーメン 一峰 | 竹ノ塚駅西口 | (to choose: Instagram DM / walk-in) | prepared, not sent |
+| 2026-12-03 | よつ家 | 竹ノ塚 | (to choose: Instagram DM / walk-in) | prepared, not sent |
+| 2026-12-03 | 麺屋 音 | 北千住 | (to choose: Instagram DM / walk-in) | prepared, not sent |
+| 2026-12-04 | 攻ニボ | 保塚町 | (to choose: Instagram DM / walk-in) | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-03 | 麺屋 音 | 北千住 | — | skipped (6-shop chain, @menya_oto) |
+| 2026-12-03 | 攻ニボ | 保塚町 | Instagram @semenibo | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-04 | 豚骨醤油ラーメン 心 | 栗原 | Instagram @20kokoro24 | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-04 | ヤンナラヤロウヨ | 竹ノ塚 | Instagram @yanyaro_rahmen | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-04 | 鶏白湯専門店 いちばん星 | 西新井 | Instagram @edaa_ichi | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-04 | ラーメン 波（シー） | 北綾瀬 | Instagram @raamen_sea | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-03 | じゃっくぽっと | 北綾瀬 | Instagram @jackpot_555777 | prepared, not sent |
+| 2026-12-03 | 麺屋 多伊夢 | 西新井大師 | Instagram @menya_taimu | prepared, not sent |
+| 2026-12-03 | 濃厚豚そば ぶれん | 竹ノ塚 | Instagram @buren_ramen | prepared, not sent |
+
+## Daily rotation (area · shop type) — used by the daily shop list
+1. 北千住 · カフェ
+2. 西新井 · 美容室
+3. 竹ノ塚 · ネイルサロン
+4. 綾瀬 · インドカレー / ネパール料理
+5. 梅島 · ラーメン
+6. 五反野 · 居酒屋
+7. 北綾瀬 · カフェ
+8. 北千住 · 美容室
+9. 西新井 · ラーメン
+10. 竹ノ塚 · 八百屋・小売店
+11. 綾瀬 · ネイルサロン
+12. 草加 · カフェ
+13. 亀有 · ラーメン
+14. 北千住 · インドカレー / ネパール料理
