@@ -16,9 +16,14 @@
 | 2026-12-04 | じゃっくぽっと | 北綾瀬 | Instagram @jackpot_555777 | sent 12/4 (Instagram DM), follow up 12/10 |
 | 2026-12-04 | 麺屋 多伊夢 | 西新井大師 | Instagram @menya_taimu | sent 12/4 (Instagram DM), follow up 12/10 |
 | 2026-12-04 | 濃厚豚そば ぶれん | 竹ノ塚 | Instagram @buren_ramen | sent 12/4 (Instagram DM), follow up 12/10 |
+| 2026-12-05 | 北千住 cafe わかば堂 | 北千住 | Instagram @cafe.wakabadou | prepared, not sent |
+| 2026-12-05 | Sunny cafe | 北千住 | Instagram @kitasenju.sunny.cafe1010 | prepared, not sent |
+| 2026-12-05 | Takuru cafe | 北千住 | Instagram @takuru_cafe | prepared, not sent |
+| 2026-12-05 | 千寿茶房 | 北千住 | Instagram @senjusabo | prepared, not sent |
+| 2026-12-05 | カフェ・ド・ナリ | 北千住 | Instagram @cafe_de_nari | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
-1. 北千住 · カフェ
+1. 北千住 · カフェ — used 2026-12-05
 2. 西新井 · 美容室
 3. 竹ノ塚 · ネイルサロン
 4. 綾瀬 · インドカレー / ネパール料理
