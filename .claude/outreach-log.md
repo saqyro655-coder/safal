@@ -21,10 +21,15 @@
 | 2026-12-05 | Takuru cafe | 北千住 | Instagram @takuru_cafe | sent 12/5 (Instagram DM), follow up 12/11 |
 | 2026-12-05 | 千寿茶房 | 北千住 | Instagram @senjusabo | sent 12/5 (Instagram DM), follow up 12/11 |
 | 2026-12-05 | カフェ・ド・ナリ | 北千住 | Instagram @cafe_de_nari | sent 12/5 (Instagram DM), follow up 12/11 |
+| 2026-12-06 | HAIR SHAPE | 大師前 | Instagram @hairshape.jp | prepared, not sent |
+| 2026-12-06 | アクティブ Active | 西新井・梅島 | Instagram @active.hair_insta | prepared, not sent |
+| 2026-12-06 | HAIR SALON UT | 西新井栄町 | Instagram (search name in app) | prepared, not sent |
+| 2026-12-06 | SNUG | 大師前 | Instagram (search name in app) / walk-in | prepared, not sent |
+| 2026-12-06 | ル シャルム Le Charme | 西新井栄町 | Instagram (search name in app) / walk-in | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
-2. 西新井 · 美容室
+2. 西新井 · 美容室 — used 2026-12-06
 3. 竹ノ塚 · ネイルサロン
 4. 綾瀬 · インドカレー / ネパール料理
 5. 梅島 · ラーメン
