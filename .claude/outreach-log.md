@@ -26,11 +26,16 @@
 | 2026-12-06 | HAIR SALON UT | 西新井栄町 | Instagram (search name in app) | prepared, not sent |
 | 2026-12-06 | SNUG | 大師前 | Instagram (search name in app) / walk-in | prepared, not sent |
 | 2026-12-06 | ル シャルム Le Charme | 西新井栄町 | Instagram (search name in app) / walk-in | prepared, not sent |
+| 2026-12-07 | アスピーネイル | 竹ノ塚 | Instagram @asupi_nail | prepared, not sent |
+| 2026-12-07 | はあとねいる | 竹ノ塚 | Instagram @heartnail.takenotsuka | prepared, not sent |
+| 2026-12-07 | EYE&NAIL Dollar | 竹の塚 | Instagram @dollar_miho | prepared, not sent |
+| 2026-12-07 | aisti（まつ毛・眉毛） | 竹ノ塚 | Instagram @aisti.eyelash | prepared, not sent |
+| 2026-12-07 | selas（まつげ） | 竹ノ塚 | Instagram @selas.takenotsuka | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
 2. 西新井 · 美容室 — used 2026-12-06
-3. 竹ノ塚 · ネイルサロン
+3. 竹ノ塚 · ネイルサロン — used 2026-12-07
 4. 綾瀬 · インドカレー / ネパール料理
 5. 梅島 · ラーメン
 6. 五反野 · 居酒屋
