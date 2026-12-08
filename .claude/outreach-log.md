@@ -31,12 +31,17 @@
 | 2026-12-07 | EYE&NAIL Dollar | 竹の塚 | Instagram @dollar_miho | prepared, not sent |
 | 2026-12-07 | aisti（まつ毛・眉毛） | 竹ノ塚 | Instagram @aisti.eyelash | prepared, not sent |
 | 2026-12-07 | selas（まつげ） | 竹ノ塚 | Instagram @selas.takenotsuka | prepared, not sent |
+| 2026-12-08 | スモンさんのスープカレー | 綾瀬 | Instagram @sumonsannosoupcurry | prepared, not sent |
+| 2026-12-08 | SAMUNDRA サムンドラ | 綾瀬 | Instagram (search name in app) / walk-in | prepared, not sent |
+| 2026-12-08 | アジアン居酒屋タマン | 綾瀬 | Instagram (search name in app) / walk-in | prepared, not sent |
+| 2026-12-08 | Ando Bagita | 綾瀬5丁目 | Instagram (search name in app) / walk-in | prepared, not sent |
+| 2026-12-08 | デリシャス インドネパールレストラン | 青井 | Instagram (search name in app) / walk-in | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
 2. 西新井 · 美容室 — used 2026-12-06
 3. 竹ノ塚 · ネイルサロン — used 2026-12-07
-4. 綾瀬 · インドカレー / ネパール料理
+4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08
 5. 梅島 · ラーメン
 6. 五反野 · 居酒屋
 7. 北綾瀬 · カフェ
