@@ -36,10 +36,10 @@
 | 2026-12-08 | アジアン居酒屋タマン | 綾瀬 | Instagram (search name in app) / walk-in | prepared, not sent |
 | 2026-12-08 | Ando Bagita | 綾瀬5丁目 | Instagram (search name in app) / walk-in | prepared, not sent |
 | 2026-12-08 | デリシャス インドネパールレストラン | 青井 | Instagram (search name in app) / walk-in | prepared, not sent |
-| 2026-12-09 | 虹屋～NIJIYA～ | 梅島 | Instagram @nijiya_umejima | prepared, not sent |
-| 2026-12-09 | 西新井らーめん | 西新井栄町 | Instagram @nishiarai_ramen | prepared, not sent |
-| 2026-12-09 | ふうりゅう 梅島本店 | 梅島 | Instagram (search name in app) / walk-in | prepared, not sent |
-| 2026-12-09 | らーめん梅 | 梅島 | Instagram (search name in app) / walk-in | prepared, not sent |
+| 2026-12-09 | 虹屋～NIJIYA～ | 梅島 | Instagram @nijiya_umejima | sent 12/9 (Instagram DM), follow up 12/16 |
+| 2026-12-09 | 西新井らーめん | 西新井栄町 | Instagram @nishiarai_ramen | sent 12/9 (Instagram DM), follow up 12/16 |
+| 2026-12-09 | ふうりゅう 梅島本店 | 梅島 | walk-in (no Instagram found) | prepared, not sent |
+| 2026-12-09 | らーめん梅 | 梅島 | walk-in (no Instagram found) | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
