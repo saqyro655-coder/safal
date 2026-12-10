@@ -40,6 +40,11 @@
 | 2026-12-09 | 西新井らーめん | 西新井栄町 | Instagram @nishiarai_ramen | sent 12/9 (Instagram DM), follow up 12/16 |
 | 2026-12-09 | ふうりゅう 梅島本店 | 梅島 | walk-in (no Instagram found) | prepared, not sent |
 | 2026-12-09 | らーめん梅 | 梅島 | walk-in (no Instagram found) | prepared, not sent |
+| 2026-12-10 | 和だいにんぐ ぶーの | 五反野 | Instagram @wadainingbuuno | prepared, not sent |
+| 2026-12-10 | えび寿（えび酒場） | 五反野 | Instagram @ebisu.829 | prepared, not sent |
+| 2026-12-10 | けんちゃん家 五反野駅前店 | 五反野 | Instagram @kenchan_chi_gotanno | prepared, not sent |
+| 2026-12-10 | すし処 とし | 五反野 | Instagram @sushidokoro.toshi_ | prepared, not sent |
+| 2026-12-10 | Sun Spot.（サンスポット） | 五反野 | Instagram @sunspot_gotanno | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -47,7 +52,7 @@
 3. 竹ノ塚 · ネイルサロン — used 2026-12-07
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08
 5. 梅島 · ラーメン — used 2026-12-09
-6. 五反野 · 居酒屋
+6. 五反野 · 居酒屋 — used 2026-12-10
 7. 北綾瀬 · カフェ
 8. 北千住 · 美容室
 9. 西新井 · ラーメン
