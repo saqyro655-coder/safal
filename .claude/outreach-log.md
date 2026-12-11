@@ -45,6 +45,11 @@
 | 2026-12-10 | けんちゃん家 五反野駅前店 | 五反野 | Instagram @kenchan_chi_gotanno | prepared, not sent |
 | 2026-12-10 | すし処 とし | 五反野 | Instagram @sushidokoro.toshi_ | prepared, not sent |
 | 2026-12-10 | Sun Spot.（サンスポット） | 五反野 | Instagram @sunspot_gotanno | prepared, not sent |
+| 2026-12-11 | Blau espresso | 綾瀬4丁目 | Instagram @blau_espresso | prepared, not sent |
+| 2026-12-11 | Caffe Risata（カフェ・リサータ） | 綾瀬1丁目 | Instagram @abar.caffe | prepared, not sent |
+| 2026-12-11 | パティスリーアンプリル | 北綾瀬 | Instagram @2012emplir | prepared, not sent (check for a website first) |
+| 2026-12-11 | cafe&bar BASE (motty) | 綾瀬 | Instagram @cafe_base_adachi | prepared, not sent |
+| 2026-12-11 | アヤセベーカリー | 綾瀬 | Instagram @ayasebakery | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -53,7 +58,7 @@
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08
 5. 梅島 · ラーメン — used 2026-12-09
 6. 五反野 · 居酒屋 — used 2026-12-10
-7. 北綾瀬 · カフェ
+7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added)
 8. 北千住 · 美容室
 9. 西新井 · ラーメン
 10. 竹ノ塚 · 八百屋・小売店
