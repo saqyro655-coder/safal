@@ -50,6 +50,11 @@
 | 2026-12-11 | パティスリーアンプリル | 北綾瀬 | Instagram @2012emplir | prepared, not sent (check for a website first) |
 | 2026-12-11 | cafe&bar BASE (motty) | 綾瀬 | Instagram @cafe_base_adachi | prepared, not sent |
 | 2026-12-11 | アヤセベーカリー | 綾瀬 | Instagram @ayasebakery | prepared, not sent |
+| 2026-12-12 | 個室salon K. | 北千住 | Instagram @kazuki0325 | prepared, not sent |
+| 2026-12-12 | citra hair | 北千住 | Instagram @citra_hair | prepared, not sent (check for a website first) |
+| 2026-12-12 | Renee (hair salon) | 北千住 | Instagram @renee_hairsalon | prepared, not sent |
+| 2026-12-12 | sii. hair salon | 北千住 (check) | Instagram @sii.hair_salon | prepared, not sent (check area first) |
+| 2026-12-12 | chacolle（美容室・眉毛サロン） | 北千住 | Instagram @kasahara_chacolle | prepared, not sent (check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -59,7 +64,7 @@
 5. 梅島 · ラーメン — used 2026-12-09
 6. 五反野 · 居酒屋 — used 2026-12-10
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added)
-8. 北千住 · 美容室
+8. 北千住 · 美容室 — used 2026-12-12
 9. 西新井 · ラーメン
 10. 竹ノ塚 · 八百屋・小売店
 11. 綾瀬 · ネイルサロン
