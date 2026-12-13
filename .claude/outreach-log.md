@@ -55,6 +55,10 @@
 | 2026-12-12 | Renee (hair salon) | 北千住 | Instagram @renee_hairsalon | prepared, not sent |
 | 2026-12-12 | sii. hair salon | 北千住 (check) | Instagram @sii.hair_salon | prepared, not sent (check area first) |
 | 2026-12-12 | chacolle（美容室・眉毛サロン） | 北千住 | Instagram @kasahara_chacolle | prepared, not sent (check for a website first) |
+| 2026-12-13 | ラーメン セドナ（支那そば） | 西新井栄町 | Instagram @chijiremen000 | prepared, not sent |
+| 2026-12-13 | 中華 剛仁 | 西新井5丁目 | Instagram @chuuka_takajin | prepared, not sent |
+| 2026-12-13 | 食撃の琥煌（淡麗煮干しそば） | 西新井2丁目 | Instagram @syokugekinokoko | prepared, not sent |
+| 2026-12-13 | 麺屋 鳳（二郎系） | 足立区（area unconfirmed） | Instagram @menyaootori | prepared, not sent (check the area first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -65,7 +69,7 @@
 6. 五反野 · 居酒屋 — used 2026-12-10
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added)
 8. 北千住 · 美容室 — used 2026-12-12
-9. 西新井 · ラーメン
+9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
 10. 竹ノ塚 · 八百屋・小売店
 11. 綾瀬 · ネイルサロン
 12. 草加 · カフェ
