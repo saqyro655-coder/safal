@@ -59,6 +59,11 @@
 | 2026-12-13 | 中華 剛仁 | 西新井5丁目 | Instagram @chuuka_takajin | prepared, not sent |
 | 2026-12-13 | 食撃の琥煌（淡麗煮干しそば） | 西新井2丁目 | Instagram @syokugekinokoko | prepared, not sent |
 | 2026-12-13 | 麺屋 鳳（二郎系） | 足立区（area unconfirmed） | Instagram @menyaootori | prepared, not sent (check the area first) |
+| 2026-12-14 | Flower&Green えいか園（花屋） | 竹の塚 | Instagram @flowergreen_eikaen | prepared, not sent |
+| 2026-12-14 | サンベーカリー SUN Bakery | 竹ノ塚 | Instagram @sunbakery.tokyo | prepared, not sent |
+| 2026-12-14 | 古着屋 Maniraiz（無人古着） | 竹ノ塚6丁目 | Instagram @maniraiz.self.furugi | prepared, not sent |
+| 2026-12-14 | ショコラトリーリス | 西竹ノ塚 | Instagram @lyschocolat2025 | prepared, not sent |
+| 2026-12-14 | 作業衣専門店 浜田 | 竹の塚 | Instagram @proshop_hamada | prepared, not sent (has mail order — check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -70,7 +75,7 @@
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added)
 8. 北千住 · 美容室 — used 2026-12-12
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
-10. 竹ノ塚 · 八百屋・小売店
+10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead)
 11. 綾瀬 · ネイルサロン
 12. 草加 · カフェ
 13. 亀有 · ラーメン
