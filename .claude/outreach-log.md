@@ -69,6 +69,15 @@
 | 2026-12-15 | ネイルイズ（アレルギーレスジェル） | 綾瀬・西亀有 | Instagram @saeko___nail.is | prepared, not sent |
 | 2026-12-15 | ayako nail（自宅サロン・耳ツボ） | 綾瀬 | Instagram @taka.ayako_0611 | prepared, not sent |
 | 2026-12-15 | Nail salon -A（自宅サロン） | 綾瀬?（area unconfirmed） | Instagram @nailsa1on.a | prepared, not sent (check the area first) |
+| 2026-12-16 | cafe CONVERSION | 草加駅東口 徒歩7分 | Instagram @cafe__conversion | prepared, not sent |
+| 2026-12-16 | うめだ商店（ランチ） | 草加市柿木町 | Instagram @_umedastore | prepared, not sent |
+| 2026-12-16 | ドッグカフェ coco家カフェ | 草加市中央 | Instagram @dogcafe_cocoie | prepared, not sent |
+| 2026-12-16 | coffee CANTATA（自家焙煎） | 草加 | Instagram @coffee_cantata | prepared, not sent |
+| 2026-12-16 | 珈琲とお菓子 つぐみ | 草加?（area unconfirmed） | Instagram @tugumicoffee | prepared, not sent (check the area first) |
+| 2026-12-17 | Ramen金碧 | 葛飾区亀有 | Instagram @ramen_kinpeki | prepared, not sent |
+| 2026-12-17 | 中華工房 和 | 亀有 | Instagram @kazu_kameari | prepared, not sent |
+| 2026-12-17 | 亀有中華そば 水しま | 足立区中川（亀有駅 徒歩11分） | Instagram @ramen_cyuucasobamizushima | prepared, not sent |
+| 2026-12-17 | 担担麺しかないお店 | 亀有駅南口 徒歩2分 | Instagram @tantanmen_shikanaiomise | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -82,6 +91,6 @@
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead)
 11. 綾瀬 · ネイルサロン — used 2026-12-15
-12. 草加 · カフェ
-13. 亀有 · ラーメン
+12. 草加 · カフェ — used 2026-12-16 (done late on 12/17)
+13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found)
 14. 北千住 · インドカレー / ネパール料理
