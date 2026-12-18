@@ -78,6 +78,9 @@
 | 2026-12-17 | 中華工房 和 | 亀有 | Instagram @kazu_kameari | prepared, not sent |
 | 2026-12-17 | 亀有中華そば 水しま | 足立区中川（亀有駅 徒歩11分） | Instagram @ramen_cyuucasobamizushima | prepared, not sent |
 | 2026-12-17 | 担担麺しかないお店 | 亀有駅南口 徒歩2分 | Instagram @tantanmen_shikanaiomise | prepared, not sent |
+| 2026-12-18 | インドフードウェルカム | 北千住 | Instagram @indian_food_welcome | prepared, not sent |
+| 2026-12-18 | SPICE UP CURRY ことこと、 | 北千住（地下鉄1番出口 徒歩3分） | Instagram @cotokoto_spiceupcurry_1010 | prepared, not sent |
+| 2026-12-18 | ジェイズカレー 北千住本店 | 足立区千住3丁目 | Instagram @jscurry_kitasenju | prepared, not sent (has a 本店, so check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05
@@ -93,4 +96,4 @@
 11. 綾瀬 · ネイルサロン — used 2026-12-15
 12. 草加 · カフェ — used 2026-12-16 (done late on 12/17)
 13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found)
-14. 北千住 · インドカレー / ネパール料理
+14. 北千住 · インドカレー / ネパール料理 — used 2026-12-18 (only 3 shops found)
