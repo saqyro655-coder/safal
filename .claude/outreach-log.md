@@ -81,9 +81,14 @@
 | 2026-12-18 | インドフードウェルカム | 北千住 | Instagram @indian_food_welcome | prepared, not sent |
 | 2026-12-18 | SPICE UP CURRY ことこと、 | 北千住（地下鉄1番出口 徒歩3分） | Instagram @cotokoto_spiceupcurry_1010 | prepared, not sent |
 | 2026-12-18 | ジェイズカレー 北千住本店 | 足立区千住3丁目 | Instagram @jscurry_kitasenju | prepared, not sent (has a 本店, so check for a website first) |
+| 2026-12-19 | 千住宿 珈琲物語（自家焙煎37年） | 北千住 | Instagram @kitasenjucoffeestory | prepared, not sent |
+| 2026-12-19 | 喫茶蔵 | 北千住 | Instagram @kissa_kura.official | prepared, not sent |
+| 2026-12-19 | cafe Fika | 足立区千住龍田町 | Instagram @cafefika_kitasenju | prepared, not sent |
+| 2026-12-19 | Cindi Roast & Brew | 北千住きたろーど | Instagram @cindi_roastbrew | prepared, not sent |
+| 2026-12-19 | LUSH-COFFEE Roaster & Laboratory | 北千住駅西口 徒歩3分 | Instagram @lushkafe.asu | prepared, not sent (48 seats, so check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
-1. 北千住 · カフェ — used 2026-12-05
+1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
 2. 西新井 · 美容室 — used 2026-12-06
 3. 竹ノ塚 · ネイルサロン — used 2026-12-07
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08
