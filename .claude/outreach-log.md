@@ -86,10 +86,13 @@
 | 2026-12-19 | cafe Fika | 足立区千住龍田町 | Instagram @cafefika_kitasenju | prepared, not sent |
 | 2026-12-19 | Cindi Roast & Brew | 北千住きたろーど | Instagram @cindi_roastbrew | prepared, not sent |
 | 2026-12-19 | LUSH-COFFEE Roaster & Laboratory | 北千住駅西口 徒歩3分 | Instagram @lushkafe.asu | prepared, not sent (48 seats, so check for a website first) |
+| 2026-12-20 | ヘアセットサロン hyang | 西新井（大師前 徒歩6分） | Instagram @hairmake_hyang | prepared, not sent |
+| 2026-12-20 | Amenite hair（1人サロン） | 梅島駅 徒歩0分 | Instagram @gacchiboo | prepared, not sent |
+| 2026-12-20 | まつ毛・眉毛専門店 プーラ | 西新井駅 徒歩3分 | Instagram @eyelash_pura | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
-2. 西新井 · 美容室 — used 2026-12-06
+2. 西新井 · 美容室 — used 2026-12-06, 2026-12-20 (only 3 new shops; added an eyelash salon)
 3. 竹ノ塚 · ネイルサロン — used 2026-12-07
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08
 5. 梅島 · ラーメン — used 2026-12-09
