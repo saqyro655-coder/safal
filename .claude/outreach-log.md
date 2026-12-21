@@ -89,11 +89,15 @@
 | 2026-12-20 | ヘアセットサロン hyang | 西新井（大師前 徒歩6分） | Instagram @hairmake_hyang | prepared, not sent |
 | 2026-12-20 | Amenite hair（1人サロン） | 梅島駅 徒歩0分 | Instagram @gacchiboo | prepared, not sent |
 | 2026-12-20 | まつ毛・眉毛専門店 プーラ | 西新井駅 徒歩3分 | Instagram @eyelash_pura | prepared, not sent |
+| 2026-12-21 | nailynaily 竹ノ塚店 | 竹ノ塚 | Instagram @nailsalon.nailynaily | prepared, not sent (named 竹ノ塚店, so check it isn't a chain first) |
+| 2026-12-21 | blanc.nail（プライベートサロン） | 西新井 | Instagram @blanc.nail.yu | prepared, not sent |
+| 2026-12-21 | SALON es（シンプルネイル専門・完全予約制） | 青井 | Instagram @salon.es.nail | prepared, not sent |
+| 2026-12-21 | マイア（ネイル・マツエク） | 西新井 | Instagram @maia702 | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
 2. 西新井 · 美容室 — used 2026-12-06, 2026-12-20 (only 3 new shops; added an eyelash salon)
-3. 竹ノ塚 · ネイルサロン — used 2026-12-07
+3. 竹ノ塚 · ネイルサロン — used 2026-12-07, 2026-12-21 (only 1 new in 竹ノ塚; 3 from nearby 西新井・青井)
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08
 5. 梅島 · ラーメン — used 2026-12-09
 6. 五反野 · 居酒屋 — used 2026-12-10
