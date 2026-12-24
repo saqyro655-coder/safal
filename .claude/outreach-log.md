@@ -99,6 +99,11 @@
 | 2026-12-22 | GOLDEN CROWN 亀有本店（南インド） | 亀有 | Instagram @goldencrown_restaurent | prepared, not sent (has a 本店, so check for a website first) |
 | 2026-12-23 | 麺処MORI MORI（二郎系まぜそば） | 五反野 | Instagram @yasu3084 | prepared, not sent (check the latest posts first: it may have closed) |
 | 2026-12-23 | 濱之家 入谷店（家系） | 足立区入谷 | Instagram @ha.ma.no.ya | prepared, not sent (named 入谷店, so check it isn't a chain first) |
+| 2026-12-24 | もつ焼き 幸楽 五反野本店（昭和46年創業） | 足立区弘道1丁目 | Instagram @kouraku.gotanno | prepared, not sent (named 本店, so check for a website first) |
+| 2026-12-24 | 昭和焼肉かたの | 五反野駅 徒歩9分 | Instagram @showa_yakiniku.katano | prepared, not sent |
+| 2026-12-24 | 木じま 五反野店（焼肉ホルモン） | 五反野駅 徒歩2分 | Instagram @kijima_gotanno | prepared, not sent (named 五反野店, so check it isn't a chain first) |
+| 2026-12-24 | 薬膳カフェ イスルク | 五反野 | Instagram @isrk_yakuzen | prepared, not sent (check for a website first) |
+| 2026-12-24 | インドカレー ティカデビ | 五反野 | Instagram @tikadevi.gotanno | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -106,7 +111,7 @@
 3. 竹ノ塚 · ネイルサロン — used 2026-12-07, 2026-12-21 (only 1 new in 竹ノ塚; 3 from nearby 西新井・青井)
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08, 2026-12-22 (only 4 new shops; 綾瀬 has few curry shops on Instagram, added 亀有・お花茶屋)
 5. 梅島 · ラーメン — used 2026-12-09, 2026-12-23 (only 2 new shops; ramen in this area is used up)
-6. 五反野 · 居酒屋 — used 2026-12-10
+6. 五反野 · 居酒屋 — used 2026-12-10, 2026-12-24 (few new izakaya; added yakiniku, a yakuzen café and a curry shop)
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added)
 8. 北千住 · 美容室 — used 2026-12-12
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
