@@ -339,8 +339,8 @@ async function drawFrame(n) {
   const t = n / P.fps, cEnd = P.card.end; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   const seq = P._seq, k = seq.findLastIndex(s => t >= s.start), cur = seq[Math.max(0, k)];
   if (cur.type === 'card') { g.drawImage(drawWall(t), 0, 0); const l = drawCard(t), p = prog(t, cEnd - P.card.crack, cEnd); g.save(); g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 70; g.shadowOffsetY = 34; if (p > 0) { const j = p > .55 ? 3 * p : 0; g.translate(j * Math.sin(n * 2.3), j * Math.cos(n * 3.1)); } g.drawImage(l, 0, 0); g.restore(); if (p > 0) { drawCracks(l, p); bloom(.28 * p ** 3); } }
-  if (cur.type === 'shot') await drawShot(t, cur, k); if (cur.type === 'key') await drawKey(t); if (cur.type === 'neon') await drawNeon(t);
-  for (const s of seq) if (s.in && s.in !== 'cut' && s.start > cEnd + .01 && Math.abs(t - s.start) < .6) transition(t, s.start, s.in);
+  if (cur.type === 'shot') await drawShot(t, cur, k); if (cur.type === 'key') await drawKey(t); if (cur.type === 'neon') { const pl = P.neon.plain; if (pl) await drawShot(t, pl[Math.max(0, pl.findLastIndex(s => t >= s.start))], 50); else await drawNeon(t); }
+  for (const s of [...seq, ...(P.neon.plain || [])]) if (s.in && s.in !== 'cut' && s.start > cEnd + .01 && Math.abs(t - s.start) < .6) transition(t, s.start, s.in);
   const u = t - cEnd; if (u >= 0 && u < 1.4) { drawWall(cEnd - .001); const w = 1 - smooth(prog(u, 0, .35)); if (w > 0) { g.globalAlpha = w; g.drawImage(B.wall[0], 0, 0); g.globalAlpha = 1; } drawShatter(drawCard(cEnd - .001), u); bloom(u < .08 ? mix(.28, .85, u / .08) : .85 * (1 - outC(prog(u, .08, 1.0)))); }
   // vignette, grain, fades
   const v = g.createRadialGradient(W / 2, H / 2, 480, W / 2, H / 2, 1180); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${LOOK.vignette})`); g.fillStyle = v; g.fillRect(0, 0, W, H);
