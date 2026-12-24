@@ -6,6 +6,7 @@ const LOOK = {
   wallBg: '#160203', wallA: '#6d0a12', wallB: '#47060c', red: '#e3131f',
   pink: '#ff4fa8', pinkCore: '#fff0f8', plum: '#1d0319',
   tilt: 0.24, roll: -0.025, wallSpeed: 38, push: 0.08, grain: 0.10, vignette: 0.42, floor: 790,
+  tint: '#ff5cae', neonLight: 0.92,                        // colour and brightness of the clips in the neon ending
 };
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -260,6 +261,7 @@ function drawPhrase(t, ph, end) {
 }
 function transition(t, at, kind) {
   const u = t - at; if (kind === 'flash') { const a = u < 0 ? .5 * prog(u, -.08, 0) : .6 * (1 - outC(prog(u, 0, .42))); if (a > .004) { g.fillStyle = `rgba(255,250,246,${a})`; g.fillRect(0, 0, W, H); } }
+  if (kind === 'fade') { const a = 1 - smooth(clamp(Math.abs(u) / .42)); if (a > 0) { g.fillStyle = `rgba(8,1,2,${a})`; g.fillRect(0, 0, W, H); } }
   if (kind === 'burn') { const a = u < 0 ? smooth(prog(u, -.3, 0)) : 1 - smooth(prog(u, 0, .5)); if (a <= 0) return; g.save(); g.globalCompositeOperation = 'lighter';
     for (let k = 0; k < 6; k++) { const x = W * (-.1 + 1.2 * hash(k + 3) + u * .5), y = H * hash(k + 31), r = 380 + 520 * hash(k + 60), q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(255,${70 + 70 * hash(k) | 0},30,${.8 * a})`); q.addColorStop(.5, `rgba(215,12,20,${.45 * a})`); q.addColorStop(1, 'rgba(120,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); } g.restore(); }
 }
@@ -300,9 +302,9 @@ function flick(i, u) { if (u < 0) return 0; if (u < .24) return hash(i * 97 + Ma
 async function drawNeon(tt) {
   const N = P.neon, F = LOOK.floor, lastW = WD[N.phrases.at(-1).at(-1)], hold = Math.min(P.duration - .4, Math.max(lastW.s + 1.0, Math.min(lastW.e, lastW.s + 2.5))), t = Math.min(tt, hold);   // hold the last picture
   const k = N.clips.findLastIndex(c => t >= c.start), c = N.clips[Math.max(0, k)], cEnd = k + 1 < N.clips.length ? N.clips[k + 1].start : N.end, [b, x] = B.bg;
-  const duo = async (cl, s, e, a) => { const m = await media(cl, t, s, e); x.globalCompositeOperation = 'source-over'; x.globalAlpha = a; x.filter = 'grayscale(1) contrast(1.12) brightness(.92)'; x.drawImage(m, 0, 0); x.filter = 'none'; };
+  const duo = async (cl, s, e, a) => { const m = await media(cl, t, s, e); x.globalCompositeOperation = 'source-over'; x.globalAlpha = a; x.filter = `grayscale(1) contrast(1.12) brightness(${LOOK.neonLight})`; x.drawImage(m, 0, 0); x.filter = 'none'; };
   await duo(c, c.start, cEnd, 1); if (k + 1 < N.clips.length && t > cEnd - .5) await duo(N.clips[k + 1], cEnd, N.clips[k + 2]?.start ?? N.end, prog(t, cEnd - .5, cEnd));
-  x.globalAlpha = 1; x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ff5cae'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighten'; x.fillStyle = LOOK.plum; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
+  x.globalAlpha = 1; x.globalCompositeOperation = 'multiply'; x.fillStyle = LOOK.tint; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighten'; x.fillStyle = LOOK.plum; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
   let q = x.createLinearGradient(0, 0, 0, H); q.addColorStop(0, 'rgba(18,0,16,.18)'); q.addColorStop(.45, 'rgba(18,0,16,.38)'); q.addColorStop(F / H, 'rgba(12,0,11,.82)'); q.addColorStop(1, 'rgba(8,0,8,.9)'); x.fillStyle = q; x.fillRect(0, 0, W, H);
   // words on their own layer, so the floor can mirror them
   const [l, y] = B.fx; y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = 'source-over'; y.globalAlpha = 1; y.clearRect(0, 0, W, H); const hits = [];

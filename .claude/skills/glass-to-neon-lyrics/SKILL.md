@@ -128,7 +128,7 @@ Numbers in `words` lists are the `i` values from `words.json`; numbers in `card.
 - One phrase is one line or half a line. The next phrase replaces it.
 - `align`: `left`, `center`, `right`. `valign`: 0 top to 1 bottom. `"ink": "dark"` for bright skies. `scrim`: 0–0.5 soft shade behind the text (default 0.26). `scriptColor`: a brighter red such as `#ff4a52` when the clip itself is red.
 - `alive` is for photos: `stars`, `shooting`, `drift`. `sky` is the area for stars; keep it off people and ground. `light` sets the drift colour, for example `rgba(255,220,150,.15)`.
-- `in`: `flash`, `burn` or `cut`. Mix them: flash for lift, burn for ache. The shatter covers the first change.
+- `in`: `flash`, `burn`, `fade` or `cut`. Flash for lift, burn for ache, fade (a soft dip) for quiet songs. The shatter covers the first change.
 - `neon.phrases`: 1–5 words each. End a phrase where the singer breathes, so its last word has time to glow before the next one lands. `neon.end` equals the song's `duration`. With several neon clips, give each a `start`.
 
 ```bash
@@ -177,4 +177,4 @@ Fixed in `engine.js`, so don't re-specify it. Use this to judge stills and answe
 5. **Neon**: pink duotone, darker below; words drop, land on their sung moment, bounce, flicker on, splash and mirror in a rippling floor; light rain and drops on the glass. After the last word the picture holds and fades out.
 6. Grain and a soft vignette over everything.
 
-If the user asks for a change of taste, put it in `"look"` in `plan.json` (`red`, `pink`, `tilt`, `wallSpeed`, `push`, `grain`, `vignette`, `floor`; defaults are at the top of `engine.js`) so it affects this song only. Edit `engine.js` only when they want the style itself changed for good.
+If the user asks for a change of taste, put it in `"look"` in `plan.json` (`red`, `pink`, `tilt`, `wallSpeed`, `push`, `grain`, `vignette`, `floor`, `tint`, `neonLight`; defaults are at the top of `engine.js`) so it affects this song only. Edit `engine.js` only when they want the style itself changed for good.
