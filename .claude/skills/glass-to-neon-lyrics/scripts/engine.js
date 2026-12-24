@@ -247,7 +247,7 @@ function drawPhrase(t, ph, end) {
     g.save(); g.globalAlpha = fade; g.textBaseline = 'alphabetic';
     if (r.st === 'script') {
       const [c, q] = B.fx, p = clamp((t - wd.s) / Math.max(.4, Math.min(1.1, wd.e - wd.s))), m = px * .5, ww = o.w * r.k; q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H);
-      q.save(); q.shadowColor = 'rgba(0,0,0,.45)'; q.shadowBlur = 16; q.font = font(400, px, LOOK.script); q.fillStyle = q.strokeStyle = ph.scriptColor || LOOK.red; q.lineWidth = px * .008; q.fillText(o.s, x, r.y); q.shadowBlur = 0; q.strokeText(o.s, x, r.y); q.restore();
+      q.save(); q.shadowColor = 'rgba(0,0,0,.45)'; q.shadowBlur = 16; q.font = font(400, px, LOOK.script); q.letterSpacing = '0px'; q.fillStyle = q.strokeStyle = ph.scriptColor || LOOK.red; q.lineWidth = px * .008; q.fillText(o.s, x, r.y); q.shadowBlur = 0; q.strokeText(o.s, x, r.y); q.restore();
       if (p < 1) { const e = mix(x - m, x + ww + m * 1.3, p), sl = px * .35, f = q.createLinearGradient(e - px * .16, r.y, e, r.y + sl * .4); f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); q.globalCompositeOperation = 'destination-in'; q.fillStyle = f; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'source-over'; }
       g.drawImage(c, 0, 0);
     } else {
@@ -281,7 +281,7 @@ function buildKey() {
   const m = W / w; return { rows, ax: bx * m, ay: by * m, S: 2300 / Math.max(3, (D[by * w + bx] - 1.5) * m) };
 }
 function keyText(x, rows, a) {
-  for (const r of rows) { x.font = font(900, r.px * r.k); x.letterSpacing = r.track * r.px * r.k + 'px'; x.textBaseline = 'alphabetic'; for (const o of r.it) { const v = a(o.i); if (v > 0) { x.globalAlpha = v; x.fillText(o.s, r.x + o.x * r.k, r.y); } } } x.globalAlpha = 1;
+  for (const r of rows) { x.font = font(900, r.px * r.k); x.letterSpacing = r.track * r.px * r.k + 'px'; x.textBaseline = 'alphabetic'; for (const o of r.it) { const v = a(o.i); if (v > 0) { x.globalAlpha = v; x.fillText(o.s, r.x + o.x * r.k, r.y); } } } x.globalAlpha = 1; x.letterSpacing = '0px';
 }
 async function drawKey(t) {
   const K = P.key, G = keyGeo, ids = K.rows.flat(), last = WD[ids.at(-1)], from = Math.min(Math.max(last.s + .3, last.e), K.end - .9), p = prog(t, from, K.end - .12);

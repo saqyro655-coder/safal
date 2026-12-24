@@ -9,7 +9,7 @@ pron.json   optional {"24/7": "twenty four seven"}: how to SAY a word that has n
             Only alignment uses it; the video always shows the user's spelling.
 writes      outdir/words.json, outdir/vocals.wav, outdir/no_vocals.wav
 """
-import argparse, json, re, subprocess, sys, unicodedata
+import argparse, json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 import librosa, numpy as np, soundfile as sf, torch, torchaudio
 from torchaudio.pipelines import MMS_FA
@@ -58,7 +58,8 @@ if not voc.exists():
     mix = out / "mix.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.song, "-ar", "44100", "-ac", "2", str(mix)], check=True)
     subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs",
-                    "-o", str(out / "stems"), str(mix)], check=True)
+                    "-o", str(out / "stems"), str(mix)], check=True,
+                   env={**os.environ, "HF_HUB_OFFLINE": "1"})     # straight to the original model host
     d = out / "stems" / "htdemucs" / "mix"
     (d / "vocals.wav").replace(voc); (d / "no_vocals.wav").replace(inst)
 
@@ -82,21 +83,46 @@ em = torch.cat(em)[:n]
 em = torch.log_softmax(em, -1) if em.exp().sum(-1).max() > 2.5 else em
 
 # ---- align; a star between lines soaks up ad-libs, breaths and instrumentals ---------
-tok, own, prev = [D["*"]], [-1], None
-for w in words:
-    if prev is not None and w["line"] != prev: tok.append(D["*"]); own.append(-1)
-    prev = w["line"]
-    for c in w["_k"]: tok.append(D[c]); own.append(w["i"])
-tok.append(D["*"]); own.append(-1)
-if len(tok) > len(em): sys.exit("more letters than audio: these lyrics are longer than this clip")
-ali, sc = torchaudio.functional.forced_align(em[None], torch.tensor([tok], dtype=torch.int32), blank=0)
-spans = torchaudio.functional.merge_tokens(ali[0], sc[0].exp())
-assert len(spans) == len(tok)
-for w in words:
-    sp = [s for s, o in zip(spans, own) if o == w["i"]]
-    w["s"] = sp[0].start * HOP / SR
-    w["e"] = sp[-1].end * HOP / SR
-    w["score"] = float(sum(s.score * (s.end - s.start) for s in sp) / sum(s.end - s.start for s in sp))
+def align(em, ws, t0=0.0):
+    tok, own, prev = [D["*"]], [-1], None
+    for w in ws:
+        if prev is not None and w["line"] != prev: tok.append(D["*"]); own.append(-1)
+        prev = w["line"]
+        for c in w["_k"]: tok.append(D[c]); own.append(w["i"])
+    tok.append(D["*"]); own.append(-1)
+    if len(tok) > len(em): return None
+    ali, sc = torchaudio.functional.forced_align(em[None], torch.tensor([tok], dtype=torch.int32), blank=0)
+    spans = torchaudio.functional.merge_tokens(ali[0], sc[0].exp())
+    assert len(spans) == len(tok)
+    out = {}
+    for w in ws:
+        sp = [s for s, o in zip(spans, own) if o == w["i"]]
+        out[w["i"]] = dict(s=t0 + sp[0].start * HOP / SR, e=t0 + sp[-1].end * HOP / SR,
+                           score=float(sum(s.score * (s.end - s.start) for s in sp) / sum(s.end - s.start for s in sp)))
+    return out
+
+got = align(em, words)
+if got is None: sys.exit("more letters than audio: these lyrics are longer than this clip")
+for w in words: w.update(got[w["i"]])
+
+# Second look at lines with a doubtful word, heard alone. Long held notes can pull the next
+# word early in the full pass; a doubtful word takes the new time if it scores better.
+for li in sorted({w["line"] for w in words if w["score"] < 0.2}):
+    ws = [w for w in words if w["line"] == li]
+    before = [w["e"] for w in words if w["i"] < ws[0]["i"]]
+    after = [w["s"] for w in words if w["i"] > ws[-1]["i"]]
+    a0 = max(0.0, ws[0]["s"] - 0.4, before[-1] if before else 0.0)
+    b0 = after[0] - 0.02 if after else duration
+    seg = y[int(a0 * SR):int(b0 * SR)]
+    if not 0.5 < len(seg) / SR < 40: continue
+    with torch.inference_mode():
+        e, _ = model(torch.from_numpy(seg / (np.abs(seg).max() + 1e-9)).float()[None])
+    new = align(e[0], ws, a0)
+    for w in ws if new else []:
+        v, k = new[w["i"]], w["i"]
+        lo = words[k - 1]["s"] if k else -1
+        hi = words[k + 1]["s"] if k + 1 < len(words) else duration
+        if w["score"] < 0.2 and v["score"] > w["score"] and lo < v["s"] < hi: w.update(v)
 
 # The aligner marks where the last letter begins, not how long the note is held. Measure
 # the hold from the vocal's loudness, up to the next word.
@@ -115,7 +141,7 @@ for k, w in enumerate(words):
 b, bsr = librosa.load(inst if inst.exists() else a.song, sr=22050, mono=True)
 tempo, beats = librosa.beat.beat_track(y=b, sr=bsr, units="time")
 
-flag = [w["i"] for w in words if w["score"] < 0.2 or not w["voiced"]]
+flag = [w["i"] for w in words if w["score"] < 0.1 or not w["voiced"]]
 for w in words:
     w.pop("_k"); w["s"], w["e"], w["score"] = round(w["s"], 3), round(w["e"], 3), round(w["score"], 3)
 json.dump(dict(duration=round(duration, 3), tempo=round(float(np.atleast_1d(tempo)[0]), 1),
