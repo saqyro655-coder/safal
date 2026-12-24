@@ -6,6 +6,7 @@ const LOOK = {
   wallBg: '#160203', wallA: '#6d0a12', wallB: '#47060c', red: '#e3131f',
   pink: '#ff4fa8', pinkCore: '#fff0f8', plum: '#1d0319',
   tilt: 0.24, roll: -0.025, wallSpeed: 38, push: 0.08, grain: 0.10, vignette: 0.42, floor: 790,
+  natural: false, rain: 1, wet: '255,200,228', shade: '18,0,16', dimEdge: 'rgba(150,50,105,.8)', dimFill: 'rgba(60,14,44,.75)',   // ending: keep the clip's own colours, rain amount, water and shadow colours
   tint: '#ff5cae', neonLight: 0.92,                        // colour and brightness of the clips in the neon ending
 };
 const cv = document.getElementById('c'), g = cv.getContext('2d');
@@ -297,15 +298,15 @@ async function drawKey(t) {
 function neonGeo(ids) { const r = fitRow(ids, 800, 230, 1560, LOOK.sans, i => WD[i].w, -.01, .3); r.x = (W - r.w) / 2; r.sp = r.it.map(o => {
   const m = 130, [c, x] = mk(o.w + m * 2, r.px * 1.4 + m * 2); x.font = font(800, r.px); x.letterSpacing = r.track * r.px + 'px'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; const X = m, Y = m + r.px;
   x.shadowColor = LOOK.pink; x.strokeStyle = LOOK.pink; for (const b of [110, 60, 24]) { x.shadowBlur = b; x.lineWidth = r.px * .045; x.strokeText(o.s, X, Y); } x.shadowBlur = 10; x.fillStyle = LOOK.pinkCore; x.fillText(o.s, X, Y);
-  const [d, z] = mk(c.width, c.height); z.font = x.font; z.letterSpacing = x.letterSpacing; z.lineWidth = 3; z.strokeStyle = 'rgba(150,50,105,.8)'; z.fillStyle = 'rgba(60,14,44,.75)'; z.fillText(o.s, X, Y); z.strokeText(o.s, X, Y); return { c, d, m, X, Y }; }); return r; }
+  const [d, z] = mk(c.width, c.height); z.font = x.font; z.letterSpacing = x.letterSpacing; z.lineWidth = 3; z.strokeStyle = LOOK.dimEdge; z.fillStyle = LOOK.dimFill; z.fillText(o.s, X, Y); z.strokeText(o.s, X, Y); return { c, d, m, X, Y }; }); return r; }
 function flick(i, u) { if (u < 0) return 0; if (u < .24) return hash(i * 97 + Math.floor(u * 30)) < .35 + u * 2.4 ? 1 : .12; return .94 + .06 * Math.sin(u * 9 + i) - (hash(i * 31 + Math.floor(u * 15)) < .012 ? .5 : 0); }
 async function drawNeon(tt) {
   const N = P.neon, F = LOOK.floor, lastW = WD[N.phrases.at(-1).at(-1)], hold = Math.min(P.duration - .4, Math.max(lastW.s + 1.0, Math.min(lastW.e, lastW.s + 2.5))), t = Math.min(tt, hold);   // hold the last picture
   const k = N.clips.findLastIndex(c => t >= c.start), c = N.clips[Math.max(0, k)], cEnd = k + 1 < N.clips.length ? N.clips[k + 1].start : N.end, [b, x] = B.bg;
-  const duo = async (cl, s, e, a) => { const m = await media(cl, t, s, e); x.globalCompositeOperation = 'source-over'; x.globalAlpha = a; x.filter = `grayscale(1) contrast(1.12) brightness(${LOOK.neonLight})`; x.drawImage(m, 0, 0); x.filter = 'none'; };
+  const duo = async (cl, s, e, a) => { const m = await media(cl, t, s, e); x.globalCompositeOperation = 'source-over'; x.globalAlpha = a; x.filter = `grayscale(${LOOK.natural ? 0 : 1}) contrast(${LOOK.natural ? 1 : 1.12}) brightness(${LOOK.neonLight})`; x.drawImage(m, 0, 0); x.filter = 'none'; };
   await duo(c, c.start, cEnd, 1); if (k + 1 < N.clips.length && t > cEnd - .5) await duo(N.clips[k + 1], cEnd, N.clips[k + 2]?.start ?? N.end, prog(t, cEnd - .5, cEnd));
-  x.globalAlpha = 1; x.globalCompositeOperation = 'multiply'; x.fillStyle = LOOK.tint; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighten'; x.fillStyle = LOOK.plum; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
-  let q = x.createLinearGradient(0, 0, 0, H); q.addColorStop(0, 'rgba(18,0,16,.18)'); q.addColorStop(.45, 'rgba(18,0,16,.38)'); q.addColorStop(F / H, 'rgba(12,0,11,.82)'); q.addColorStop(1, 'rgba(8,0,8,.9)'); x.fillStyle = q; x.fillRect(0, 0, W, H);
+  x.globalAlpha = 1; if (!LOOK.natural) { x.globalCompositeOperation = 'multiply'; x.fillStyle = LOOK.tint; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'lighten'; x.fillStyle = LOOK.plum; x.fillRect(0, 0, W, H); } x.globalCompositeOperation = 'source-over';
+  let q = x.createLinearGradient(0, 0, 0, H); q.addColorStop(0, `rgba(${LOOK.shade},${LOOK.natural ? 0 : .18})`); q.addColorStop(.45, `rgba(${LOOK.shade},${LOOK.natural ? .06 : .38})`); q.addColorStop(F / H, `rgba(${LOOK.shade},${LOOK.natural ? .6 : .82})`); q.addColorStop(1, `rgba(${LOOK.shade},.9)`); x.fillStyle = q; x.fillRect(0, 0, W, H);
   // words on their own layer, so the floor can mirror them
   const [l, y] = B.fx; y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = 'source-over'; y.globalAlpha = 1; y.clearRect(0, 0, W, H); const hits = [];
   N.phrases.forEach((ids, n) => {
@@ -318,19 +319,19 @@ async function drawNeon(tt) {
   });
   g.drawImage(b, 0, 0);
   // floor
-  g.save(); g.beginPath(); g.rect(0, F, W, H - F); g.clip(); g.fillStyle = '#0a0109'; g.fillRect(0, F, W, H - F);
+  g.save(); g.beginPath(); g.rect(0, F, W, H - F); g.clip(); g.fillStyle = `rgb(${LOOK.shade})`; g.fillRect(0, F, W, H - F);
   const wob = hits.reduce((a, h) => a + Math.exp(-h.u * 3), 0), layer = (src, al, amp) => { g.globalAlpha = al; for (let Y = F; Y < H; Y += 2) { const d = Y - F, sy = F - d * 1.25 - 3; if (sy < 0) break; g.drawImage(src, 0, sy, W, 3, amp * (d / 90 + .3) * (Math.sin(d * .11 - t * 4.2) + .4 * Math.sin(d * .23 + t * 6.1)) * (1 + wob * 1.6), Y, W, 2); } };
   layer(b, .5, 3); g.globalCompositeOperation = 'screen'; g.filter = 'none'; layer(l, .62, 3.4); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-  q = g.createLinearGradient(0, F, 0, H); q.addColorStop(0, 'rgba(255,120,190,.12)'); q.addColorStop(.06, 'rgba(10,0,9,.06)'); q.addColorStop(1, 'rgba(8,0,7,.86)'); g.fillStyle = q; g.fillRect(0, F, W, H - F);
-  const ring = (X, Y, r, a, lw) => { if (a <= 0 || r <= 0) return; g.strokeStyle = `rgba(255,190,224,${a})`; g.lineWidth = lw; g.beginPath(); g.ellipse(X, Y, r, r * .2, 0, 0, TAU); g.stroke(); };
+  q = g.createLinearGradient(0, F, 0, H); q.addColorStop(0, `rgba(${LOOK.wet},.12)`); q.addColorStop(.06, `rgba(${LOOK.shade},.06)`); q.addColorStop(1, `rgba(${LOOK.shade},.86)`); g.fillStyle = q; g.fillRect(0, F, W, H - F);
+  const ring = (X, Y, r, a, lw) => { if (a <= 0 || r <= 0) return; g.strokeStyle = `rgba(${LOOK.wet},${a})`; g.lineWidth = lw; g.beginPath(); g.ellipse(X, Y, r, r * .2, 0, 0, TAU); g.stroke(); };
   for (const h of hits) for (let j = 0; j < 3; j++) { const u = h.u - j * .13; if (u > 0) ring(h.x, F + 26, h.w * .35 + 430 * outC(u / 1.7), .6 * (1 - u / 1.5) / (1 + j * .5), 2.6 - j * .6); }
-  for (let j = 0; j < 26; j++) { const per = .8 + hash(j) * .9, z = t / per + hash(j + 40), n = Math.floor(z), u = z - n; ring(W * hash(j * 53 + n * 7), F + 14 + (H - F - 20) * hash(j * 11 + n * 3), 34 * u, .26 * (1 - u), 1.2); } g.restore();
+  for (let j = 0; j < 26 * LOOK.rain; j++) { const per = .8 + hash(j) * .9, z = t / per + hash(j + 40), n = Math.floor(z), u = z - n; ring(W * hash(j * 53 + n * 7), F + 14 + (H - F - 20) * hash(j * 11 + n * 3), 34 * u, .26 * (1 - u), 1.2); } g.restore();
   g.drawImage(l, 0, 0);
-  for (const h of hits) for (let j = 0; j < 22; j++) { const s = h.i * 100 + j, vx = (hash(s) - .5) * 620, vy = -(230 + 430 * hash(s + 1e4)), X = h.x + (hash(s + 2e4) - .5) * h.w * .9 + vx * h.u, Y = F + 10 + vy * h.u + 1250 * h.u * h.u; if (Y > F + 34 || h.u > 1.1) continue; const r = 1.4 + 3 * hash(s + 3e4); g.fillStyle = 'rgba(255,205,232,.85)'; g.beginPath(); g.ellipse(X, Y, r, r * 1.5, 0, 0, TAU); g.fill(); }
+  for (const h of hits) for (let j = 0; j < 22; j++) { const s = h.i * 100 + j, vx = (hash(s) - .5) * 620, vy = -(230 + 430 * hash(s + 1e4)), X = h.x + (hash(s + 2e4) - .5) * h.w * .9 + vx * h.u, Y = F + 10 + vy * h.u + 1250 * h.u * h.u; if (Y > F + 34 || h.u > 1.1) continue; const r = 1.4 + 3 * hash(s + 3e4); g.fillStyle = `rgba(${LOOK.wet},.85)`; g.beginPath(); g.ellipse(X, Y, r, r * 1.5, 0, 0, TAU); g.fill(); }
   // rain, then drops on the lens
-  g.lineCap = 'round'; for (let j = 0; j < 170; j++) { const z = .5 + hash(j + 500), len = 26 + 34 * z, sp = 1150 * z, y0 = (hash(j + 900) * 1400 + t * sp) % 1300 - 100, X = (hash(j + 700) * 2100 - y0 * .06); g.strokeStyle = `rgba(255,205,230,${.07 + .13 * hash(j + 300)})`; g.lineWidth = .8 + z * .7; g.beginPath(); g.moveTo(X, y0); g.lineTo(X - len * .06, y0 + len); g.stroke(); }
+  g.lineCap = 'round'; for (let j = 0; j < 170 * LOOK.rain; j++) { const z = .5 + hash(j + 500), len = (26 + 34 * z) * (LOOK.rain > 1 ? 1.9 : 1), sp = 1150 * z * (LOOK.rain > 1 ? 1.5 : 1), y0 = (hash(j + 900) * 1400 + t * sp) % 1300 - 100, X = (hash(j + 700) * 2100 - y0 * .06); g.strokeStyle = `rgba(${LOOK.wet},${(.07 + .13 * hash(j + 300)) * (LOOK.rain > 1 ? 1.5 : 1)})`; g.lineWidth = .8 + z * .7; g.beginPath(); g.moveTo(X, y0); g.lineTo(X - len * .06, y0 + len); g.stroke(); }
   for (let j = 0; j < 16; j++) { const r = 7 + 17 * hash(j + 1200) ** 2, X = W * hash(j + 1300), sl = j % 4 ? 0 : (t * (9 + 14 * hash(j))) % 420, Y = (H * hash(j + 1400) + sl) % H; g.save(); g.beginPath(); g.ellipse(X, Y, r, r * 1.18, 0, 0, TAU); g.clip(); g.translate(X, Y); g.scale(-1, -1); g.globalAlpha = .9; g.drawImage(b, clamp(X - r * 7, 0, W - r * 14), clamp(Y * .6 - r * 7, 0, H - r * 14), r * 14, r * 14, -r * 1.2, -r * 1.2, r * 2.4, r * 2.4); g.restore();
-    const q = g.createRadialGradient(X - r * .35, Y - r * .45, 0, X, Y, r * 1.2); q.addColorStop(0, 'rgba(255,240,248,.7)'); q.addColorStop(.25, 'rgba(255,200,228,.1)'); q.addColorStop(.8, 'rgba(255,170,215,.05)'); q.addColorStop(1, 'rgba(20,0,16,.4)'); g.fillStyle = q; g.beginPath(); g.ellipse(X, Y, r, r * 1.18, 0, 0, TAU); g.fill(); }
+    const q = g.createRadialGradient(X - r * .35, Y - r * .45, 0, X, Y, r * 1.2); q.addColorStop(0, 'rgba(255,240,248,.7)'); q.addColorStop(.25, `rgba(${LOOK.wet},.1)`); q.addColorStop(.8, `rgba(${LOOK.wet},.05)`); q.addColorStop(1, `rgba(${LOOK.shade},.4)`); g.fillStyle = q; g.beginPath(); g.ellipse(X, Y, r, r * 1.18, 0, 0, TAU); g.fill(); }
 }
 
 // ---------- frame ----------------------------------------------------------------------
