@@ -69,7 +69,7 @@ This drafts `plan.json`: lines shared over the pictures in order, light or dark 
   "phrases": [ { "words": [40, 41, 42, 43] }, { "words": [44, 45, 46] } ] }
 ```
 
-- `words`: the `i` values in `words.json`. One phrase is one tower: 2–7 words, broken where the singer breathes. The next tower replaces it.
+- `words`: the `i` values in `words.json`. One phrase is one tower: 2–7 words, broken where the singer breathes. The next tower replaces it. Add `"rows": [2, 2]` (words per row) when the automatic break splits a pair that belongs together or leaves a short word alone.
 - `start`: a little before the first word (about 0.35 s). The change is a 0.7 s dissolve centred on it.
 - `band`: `light` (deep crimson, for pale skies) or `dark` (brighter crimson, for night). `ink` sets one shot's colour.
 - `box`: `[x, y, width, height]` for the tower on 1080×1920. Move or shrink it if a head or lantern is in the way; `phrases` can have their own.

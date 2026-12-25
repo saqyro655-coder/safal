@@ -30,9 +30,9 @@ const mkDot = (c0, c1) => { const c = document.createElement('canvas'); c.width 
 
 // ---- the tower: rows are broken and sized so the block fills the band ----
 const font = px => `${P.fontWeight || 400} ${px}px "Tower"`, U = 200;
-function tower(ids, box) {
+function tower(ids, box, cut) {   // cut: words per row, e.g. [2, 2]; left out, the best break is found
   g.font = font(U); const m = ids.map(i => { const q = g.measureText(WD[i].d), w = q.actualBoundingBoxRight + q.actualBoundingBoxLeft; return { i, w: q.width, up: q.actualBoundingBoxAscent, dn: q.actualBoundingBoxDescent, ink: w }; }), sp = U * .22, gap = U * .20, n = m.length; let best;
-  for (let b = 0; b < 1 << (n - 1); b++) { const rows = [[]]; m.forEach((w, k) => { rows.at(-1).push(w); if (b >> k & 1) rows.push([]); }); if (rows.length > 4) continue;
+  for (let b = 0; b < 1 << (n - 1); b++) { const rows = [[]]; m.forEach((w, k) => { rows.at(-1).push(w); if (b >> k & 1) rows.push([]); }); if (cut ? rows.map(r => r.length).join() !== cut.join() : rows.length > 4) continue;
     const R = rows.map(r => ({ r, w: r.reduce((a, q) => a + q.w, 0) + sp * (r.length - 1), up: Math.max(...r.map(q => q.up)), dn: Math.max(...r.map(q => q.dn)) }));
     let k = R.map(q => Math.min(L.maxWord / U, box[2] / q.w)); const lo = Math.min(...k); k = k.map(v => Math.min(v, lo * 1.5));            // no row more than 1.5x another
     const hh = R.reduce((a, q, j) => a + (q.up + q.dn) * k[j], 0) + gap * lo * (R.length - 1), f = Math.min(1, box[3] / hh); k = k.map(v => v * f);
@@ -64,7 +64,7 @@ window.ready = (async () => {
   const c = document.createElement('canvas'); c.width = c.height = 240; const x = c.getContext('2d'), im = x.createImageData(240, 240); for (let i = 0; i < 57600; i++) { const v = 128 + (h1(i) - .5) * 190; im.data.set([v, v, v, 255], i * 4); } x.putImageData(im, 0, 0); GR = g.createPattern(c, 'repeat');
   if (Q.has('bare')) return 0; const r = await fetch(url('plan.json')); if (!r.ok) return 0; P = await r.json(); WD = (await (await fetch(url('words.json'))).json()).words; L = { ...LOOK, ...P.look };
   for (const f of P.fonts) { const F = new FontFace('Tower', `url(${url(f.file)})`, f.range ? { unicodeRange: f.range } : {}); document.fonts.add(await F.load()); }
-  WD.forEach(w => w.d ??= w.w); P.shots.forEach((s, i) => { s.end = P.shots[i + 1]?.start ?? P.end; s.phrases.forEach((p, j) => { const nx = s.phrases[j + 1]; p.out = nx ? WD[nx.words[0]].s - .06 : i === P.shots.length - 1 ? P.end - .1 : s.end + L.dissolve * .2; const next = P.shots[i + 1]?.phrases[0]; if (!nx && next) p.out = Math.min(p.out, WD[next.words[0]].s - .06); p.lay = tower(p.words, p.box || s.box || L.box); }); });
+  WD.forEach(w => w.d ??= w.w); P.shots.forEach((s, i) => { s.end = P.shots[i + 1]?.start ?? P.end; s.phrases.forEach((p, j) => { const nx = s.phrases[j + 1]; p.out = nx ? WD[nx.words[0]].s - .06 : i === P.shots.length - 1 ? P.end - .1 : s.end + L.dissolve * .2; const next = P.shots[i + 1]?.phrases[0]; if (!nx && next) p.out = Math.min(p.out, WD[next.words[0]].s - .06); p.lay = tower(p.words, p.box || s.box || L.box, p.rows); }); });
   // a tight gap gets a quicker fade, so the last word of a tower is still read before the next tower lands
   P.shots.forEach(s => s.phrases.forEach(p => { const z = WD[p.words.at(-1)].s; p.fade = Math.min(L.out, Math.max(.10, (p.out - z) * .3)); }));
   return Math.round(P.end * FPS);
