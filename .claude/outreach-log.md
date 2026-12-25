@@ -104,6 +104,10 @@
 | 2026-12-24 | 木じま 五反野店（焼肉ホルモン） | 五反野駅 徒歩2分 | Instagram @kijima_gotanno | prepared, not sent (named 五反野店, so check it isn't a chain first) |
 | 2026-12-24 | 薬膳カフェ イスルク | 五反野 | Instagram @isrk_yakuzen | prepared, not sent (check for a website first) |
 | 2026-12-24 | インドカレー ティカデビ | 五反野 | Instagram @tikadevi.gotanno | prepared, not sent |
+| 2026-12-25 | ハルカフェ | 足立区綾瀬1丁目（北綾瀬にも店舗） | Instagram @haruharu_ayase | prepared, not sent (2 shops; check for a website first) |
+| 2026-12-25 | roimimi | 足立区花畑 | Instagram @cafe.roimimi | prepared, not sent |
+| 2026-12-25 | Rokumachi cafe | 六町駅 徒歩3分 | Instagram @rokumachi_cafe | prepared, not sent |
+| 2026-12-25 | カフェ 茶Cha茶Cha茶Cha（美容室が運営） | 西新井駅 徒歩2分 | Instagram @cafe_chachacha_ | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -112,7 +116,7 @@
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08, 2026-12-22 (only 4 new shops; 綾瀬 has few curry shops on Instagram, added 亀有・お花茶屋)
 5. 梅島 · ラーメン — used 2026-12-09, 2026-12-23 (only 2 new shops; ramen in this area is used up)
 6. 五反野 · 居酒屋 — used 2026-12-10, 2026-12-24 (few new izakaya; added yakiniku, a yakuzen café and a curry shop)
-7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added)
+7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added), 2026-12-25 (only 1 new near 北綾瀬; 3 more from 花畑・六町・西新井)
 8. 北千住 · 美容室 — used 2026-12-12
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead)
