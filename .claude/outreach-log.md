@@ -108,6 +108,11 @@
 | 2026-12-25 | roimimi | 足立区花畑 | Instagram @cafe.roimimi | prepared, not sent |
 | 2026-12-25 | Rokumachi cafe | 六町駅 徒歩3分 | Instagram @rokumachi_cafe | prepared, not sent |
 | 2026-12-25 | カフェ 茶Cha茶Cha茶Cha（美容室が運営） | 西新井駅 徒歩2分 | Instagram @cafe_chachacha_ | prepared, not sent |
+| 2026-12-26 | &WORKS アンドワークス（深夜美容室・メンズ） | 北千住駅東口 徒歩3分 | Instagram @_andworks_ | prepared, not sent |
+| 2026-12-26 | LondAvenir ロンドアベニール | 千住旭町（北千住駅東口 徒歩3分） | Instagram @londavenir | prepared, not sent |
+| 2026-12-26 | cocono salon（完全個室・髪質改善） | 北千住駅 徒歩3分 | Instagram @cocono_salon_hanare | prepared, not sent (a "hanare" annex, so check for a main salon website first) |
+| 2026-12-26 | s t u | 北千住・五反野 | Instagram @stu080229 | prepared, not sent |
+| 2026-12-26 | elu | 北千住 | Instagram @elu__hairsalon | prepared, not sent (hiring staff, so check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -117,7 +122,7 @@
 5. 梅島 · ラーメン — used 2026-12-09, 2026-12-23 (only 2 new shops; ramen in this area is used up)
 6. 五反野 · 居酒屋 — used 2026-12-10, 2026-12-24 (few new izakaya; added yakiniku, a yakuzen café and a curry shop)
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added), 2026-12-25 (only 1 new near 北綾瀬; 3 more from 花畑・六町・西新井)
-8. 北千住 · 美容室 — used 2026-12-12
+8. 北千住 · 美容室 — used 2026-12-12, 2026-12-26
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead)
 11. 綾瀬 · ネイルサロン — used 2026-12-15
