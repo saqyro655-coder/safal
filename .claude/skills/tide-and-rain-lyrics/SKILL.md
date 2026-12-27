@@ -58,7 +58,7 @@ Pass `--bpm` whenever it is known: librosa can lock on to 4/3 of the real tempo.
 ## 3. Plan
 
 ```bash
-node $SK/render.mjs $W plan [--wide] [--audio file.wav] [--accent HEX] [--sea HEX]
+node $SK/render.mjs $W plan [--wide] [--no-rain] [--audio file.wav] [--accent HEX] [--sea HEX]
 ```
 
 - The video ends on a whole number of bars, so the beat carries on when the platform loops it.
@@ -72,7 +72,7 @@ node $SK/render.mjs $W plan [--wide] [--audio file.wav] [--accent HEX] [--sea HE
 | 65–85% | **Bridge:** from above; a foam ring bursts behind each word as it is sung |
 | 85–100% | **Loop outro:** mist, then the storm closes back to the first frame |
 
-`--audio` uses another file for the sound (it must start at the same moment as `song.wav`). The arc plays once, so it suits clips of about 15–60 s; for a full song, offer the best section. If the chorus isn't at 40–65%, say so and suggest a better cut of the song. After editing `plan.json`, run `check`.
+`--no-rain` removes the falling rain, drops and drip rings; gold sparks then fill the whole drop. `--audio` uses another file for the sound (it must start at the same moment as `song.wav`). The arc plays once, so it suits clips of about 15–60 s; for a full song, offer the best section. If the chorus isn't at 40–65%, say so and suggest a better cut of the song. After editing `plan.json`, run `check`.
 
 When a second voice overlaps the main line, add it to `plan.json` as a smaller line below: `"second": [{"text": "I love you", "start": 25.19, "end": 28.19}]`. Its times must be measured too, for example from lyrics highlighted in the user's clip. Stacked voices often confuse the aligner: keep word times only where separate repeats of the line agree, otherwise show the whole line at once.
 
