@@ -113,6 +113,9 @@
 | 2026-12-26 | cocono salon（完全個室・髪質改善） | 北千住駅 徒歩3分 | Instagram @cocono_salon_hanare | prepared, not sent (a "hanare" annex, so check for a main salon website first) |
 | 2026-12-26 | s t u | 北千住・五反野 | Instagram @stu080229 | prepared, not sent |
 | 2026-12-26 | elu | 北千住 | Instagram @elu__hairsalon | prepared, not sent (hiring staff, so check for a website first) |
+| 2026-12-27 | 西新井立ち食い ゆうちゃん蕎麦 | 西新井 | Instagram @ysoba24 | prepared, not sent (soba, not ramen) |
+| 2026-12-27 | らぁめん雅知 | 千住 | Instagram @tomohisa.gati | prepared, not sent |
+| 2026-12-27 | まぜそば専門店 天元突破 西新店 | 西新井? (check) | Instagram @tengentoppa0401 | prepared, not sent (check location and that it isn't a chain first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -123,7 +126,7 @@
 6. 五反野 · 居酒屋 — used 2026-12-10, 2026-12-24 (few new izakaya; added yakiniku, a yakuzen café and a curry shop)
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added), 2026-12-25 (only 1 new near 北綾瀬; 3 more from 花畑・六町・西新井)
 8. 北千住 · 美容室 — used 2026-12-12, 2026-12-26
-9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log)
+9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log), 2026-12-27 (only 3 new; 西新井 ramen is used up, consider changing this rotation entry)
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead)
 11. 綾瀬 · ネイルサロン — used 2026-12-15
 12. 草加 · カフェ — used 2026-12-16 (done late on 12/17)
