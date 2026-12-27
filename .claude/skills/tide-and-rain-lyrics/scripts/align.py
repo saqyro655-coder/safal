@@ -65,7 +65,7 @@ voc, inst = out / "vocals.wav", out / "no_vocals.wav"
 if not voc.exists():
     mix = out / "mix.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.song, "-ar", "44100", "-ac", "2", str(mix)], check=True)
-    subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs",
+    subprocess.run([sys.executable, "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs", "--shifts", "0",
                     "-o", str(out / "stems"), str(mix)], check=True,
                    env={**os.environ, "HF_HUB_OFFLINE": "1"})     # straight to the original model host
     d = out / "stems" / "htdemucs" / "mix"
