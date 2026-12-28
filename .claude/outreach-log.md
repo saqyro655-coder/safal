@@ -116,6 +116,11 @@
 | 2026-12-27 | 西新井立ち食い ゆうちゃん蕎麦 | 西新井 | Instagram @ysoba24 | prepared, not sent (soba, not ramen) |
 | 2026-12-27 | らぁめん雅知 | 千住 | Instagram @tomohisa.gati | prepared, not sent |
 | 2026-12-27 | まぜそば専門店 天元突破 西新店 | 西新井? (check) | Instagram @tengentoppa0401 | prepared, not sent (check location and that it isn't a chain first) |
+| 2026-12-28 | Bake Coffee Flore（焼き菓子・自家焙煎コーヒー） | 竹ノ塚駅 徒歩7分 | Instagram @flore_bakeandcoffee | prepared, not sent |
+| 2026-12-28 | まるはな屋&すし花月 | 竹ノ塚 | Instagram @maruhana_ya | prepared, not sent (45-year-old sushi shop, so check for a website first) |
+| 2026-12-28 | 竹ノ塚 海（海鮮居酒屋） | 竹ノ塚 | Instagram @kaisenumi | prepared, not sent |
+| 2026-12-28 | BARBER SHOP RAYMOND | 竹ノ塚 | Instagram @raymond.arabustam | prepared, not sent |
+| 2026-12-28 | 済州苑（焼肉） | 竹ノ塚駅東口 徒歩3分 | Instagram @saisyuen_yakiniku | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -127,7 +132,7 @@
 7. 北綾瀬 · カフェ — used 2026-12-11 (few cafés at 北綾瀬 itself; 綾瀬 area added), 2026-12-25 (only 1 new near 北綾瀬; 3 more from 花畑・六町・西新井)
 8. 北千住 · 美容室 — used 2026-12-12, 2026-12-26
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log), 2026-12-27 (only 3 new; 西新井 ramen is used up, consider changing this rotation entry)
-10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead)
+10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead), 2026-12-28 (few shops; added a bakery-café, sushi, izakaya, barber and yakiniku)
 11. 綾瀬 · ネイルサロン — used 2026-12-15
 12. 草加 · カフェ — used 2026-12-16 (done late on 12/17)
 13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found)
