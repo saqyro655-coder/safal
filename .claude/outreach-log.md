@@ -121,6 +121,11 @@
 | 2026-12-28 | 竹ノ塚 海（海鮮居酒屋） | 竹ノ塚 | Instagram @kaisenumi | prepared, not sent |
 | 2026-12-28 | BARBER SHOP RAYMOND | 竹ノ塚 | Instagram @raymond.arabustam | prepared, not sent |
 | 2026-12-28 | 済州苑（焼肉） | 竹ノ塚駅東口 徒歩3分 | Instagram @saisyuen_yakiniku | prepared, not sent |
+| 2026-12-29 | ネイルサロン Culore（巻き爪ケア・完全個室） | 亀有駅北口 徒歩5分 | Instagram @nailsalon_culore | prepared, not sent |
+| 2026-12-29 | Nailcute.Kameari（ネイル＆まつげ） | 亀有 駅近 | Instagram @nail.cutekameari | prepared, not sent |
+| 2026-12-29 | 亀有《まつげとフェイシャル》（完全貸切） | 亀有 | Instagram @kameari.matuge.facewax.noheanc | prepared, not sent |
+| 2026-12-29 | anna（まつ毛サロン） | 亀有駅 徒歩5分 | Instagram @_anna.114_ | prepared, not sent |
+| 2026-12-29 | エムアンドアール（まつげパーマ・キッズスペース） | 亀有駅北口 徒歩10分 | Instagram @m.and.r_eyelash | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -133,7 +138,7 @@
 8. 北千住 · 美容室 — used 2026-12-12, 2026-12-26
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log), 2026-12-27 (only 3 new; 西新井 ramen is used up, consider changing this rotation entry)
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead), 2026-12-28 (few shops; added a bakery-café, sushi, izakaya, barber and yakiniku)
-11. 綾瀬 · ネイルサロン — used 2026-12-15
+11. 綾瀬 · ネイルサロン — used 2026-12-15, 2026-12-29 (綾瀬 nail salons used up; 5 nail/eyelash salons in nearby 亀有)
 12. 草加 · カフェ — used 2026-12-16 (done late on 12/17)
 13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found)
 14. 北千住 · インドカレー / ネパール料理 — used 2026-12-18 (only 3 shops found)
