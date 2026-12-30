@@ -126,6 +126,11 @@
 | 2026-12-29 | 亀有《まつげとフェイシャル》（完全貸切） | 亀有 | Instagram @kameari.matuge.facewax.noheanc | prepared, not sent |
 | 2026-12-29 | anna（まつ毛サロン） | 亀有駅 徒歩5分 | Instagram @_anna.114_ | prepared, not sent |
 | 2026-12-29 | エムアンドアール（まつげパーマ・キッズスペース） | 亀有駅北口 徒歩10分 | Instagram @m.and.r_eyelash | prepared, not sent |
+| 2026-12-30 | パティスリー ノックノック | 草加市松原（獨協大学前駅 西口 徒歩3分） | Instagram @patisserie_knockknock | prepared, not sent |
+| 2026-12-30 | fruppy（アサイーボウル・テイクアウト） | 新田駅 徒歩2分 | Instagram @fruppy_2025 | prepared, not sent |
+| 2026-12-30 | 蔵カフェ中屋 | 草加 | Instagram @kuracafenakaya | prepared, not sent (check for a website first) |
+| 2026-12-30 | パンと喫茶のお店 カフェルポ | 草加? (check) | Instagram @caferepos | prepared, not sent (check area first) |
+| 2026-12-30 | 喫茶 カルネ | 草加? (check) | Instagram @coffee_carnet | prepared, not sent (check area first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -139,6 +144,6 @@
 9. 西新井 · ラーメン — used 2026-12-13 (only 4 new shops found; others already in log), 2026-12-27 (only 3 new; 西新井 ramen is used up, consider changing this rotation entry)
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead), 2026-12-28 (few shops; added a bakery-café, sushi, izakaya, barber and yakiniku)
 11. 綾瀬 · ネイルサロン — used 2026-12-15, 2026-12-29 (綾瀬 nail salons used up; 5 nail/eyelash salons in nearby 亀有)
-12. 草加 · カフェ — used 2026-12-16 (done late on 12/17)
+12. 草加 · カフェ — used 2026-12-16 (done late on 12/17), 2026-12-30
 13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found)
 14. 北千住 · インドカレー / ネパール料理 — used 2026-12-18 (only 3 shops found)
