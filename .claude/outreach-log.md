@@ -131,6 +131,11 @@
 | 2026-12-30 | 蔵カフェ中屋 | 草加 | Instagram @kuracafenakaya | prepared, not sent (check for a website first) |
 | 2026-12-30 | パンと喫茶のお店 カフェルポ | 草加? (check) | Instagram @caferepos | prepared, not sent (check area first) |
 | 2026-12-30 | 喫茶 カルネ | 草加? (check) | Instagram @coffee_carnet | prepared, not sent (check area first) |
+| 2026-12-31 | らーめん志〜cocoro〜 | 亀有 | Instagram @cocoro12.22 | prepared, not sent |
+| 2026-12-31 | つけ麺一滴 | 東金町 | Instagram @tsukemen_itteki | prepared, not sent |
+| 2026-12-31 | 麺やKATSU! | 東金町 | Instagram @men_ya_katsu | prepared, not sent |
+| 2026-12-31 | 下町ら～めん | 東金町 | Instagram @kanamachishitamachi | prepared, not sent |
+| 2026-12-31 | オカモトモノガタリ | 金町 | Instagram @okamotomonogatari.ramen | prepared, not sent |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -145,5 +150,5 @@
 10. 竹ノ塚 · 八百屋・小売店 — used 2026-12-14 (no greengrocers on Instagram; other small shops instead), 2026-12-28 (few shops; added a bakery-café, sushi, izakaya, barber and yakiniku)
 11. 綾瀬 · ネイルサロン — used 2026-12-15, 2026-12-29 (綾瀬 nail salons used up; 5 nail/eyelash salons in nearby 亀有)
 12. 草加 · カフェ — used 2026-12-16 (done late on 12/17), 2026-12-30
-13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found)
+13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found), 2026-12-31 (1 亀有 + 4 金町)
 14. 北千住 · インドカレー / ネパール料理 — used 2026-12-18 (only 3 shops found)
