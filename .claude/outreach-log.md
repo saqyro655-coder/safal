@@ -136,6 +136,11 @@
 | 2026-12-31 | 麺やKATSU! | 東金町 | Instagram @men_ya_katsu | prepared, not sent |
 | 2026-12-31 | 下町ら～めん | 東金町 | Instagram @kanamachishitamachi | prepared, not sent |
 | 2026-12-31 | オカモトモノガタリ | 金町 | Instagram @okamotomonogatari.ramen | prepared, not sent |
+| 2027-01-01 | SUZA bistro | 北千住 | Instagram @suza_bistro | prepared, not sent (check for a website first) |
+| 2027-01-01 | ビストロウエハラ | 北千住 | Instagram @bistro_uehara | prepared, not sent (check for a website first) |
+| 2027-01-01 | 北千住ビストロ男前 | 北千住 | Instagram @bistro_otokomae_kitasenju | prepared, not sent (check for a website first) |
+| 2027-01-01 | ビストロ2538 | 北千住 | Instagram @bistro2538.kitasenju | prepared, not sent (check for a website first) |
+| 2027-01-01 | 千住MEAT | 北千住 | Instagram @senju_meat | prepared, not sent (check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
 1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
@@ -151,4 +156,4 @@
 11. 綾瀬 · ネイルサロン — used 2026-12-15, 2026-12-29 (綾瀬 nail salons used up; 5 nail/eyelash salons in nearby 亀有)
 12. 草加 · カフェ — used 2026-12-16 (done late on 12/17), 2026-12-30
 13. 亀有 · ラーメン — used 2026-12-17 (only 4 shops found), 2026-12-31 (1 亀有 + 4 金町)
-14. 北千住 · インドカレー / ネパール料理 — used 2026-12-18 (only 3 shops found)
+14. 北千住 · インドカレー / ネパール料理 — used 2026-12-18 (only 3 shops found), 2027-01-01 (北千住 curry used up; 5 bistros instead — consider changing this entry)
