@@ -141,9 +141,14 @@
 | 2027-01-01 | 北千住ビストロ男前 | 北千住 | Instagram @bistro_otokomae_kitasenju | prepared, not sent (check for a website first) |
 | 2027-01-01 | ビストロ2538 | 北千住 | Instagram @bistro2538.kitasenju | prepared, not sent (check for a website first) |
 | 2027-01-01 | 千住MEAT | 北千住 | Instagram @senju_meat | prepared, not sent (check for a website first) |
+| 2027-01-02 | Tama Coffee Roaster | 北千住 | Instagram @tamacoffeeroaster | prepared, not sent (check for a website first) |
+| 2027-01-02 | イチカベーカリー | 北千住 | Instagram @ichikabakery | prepared, not sent (check for a website first) |
+| 2027-01-02 | CAFE&DINER KHB | 北千住 | Instagram @khb_tokyo | prepared, not sent (check for a website first) |
+| 2027-01-02 | ブルースターパンケーキハウス | 北千住 | Instagram @__bluestar_pancakehouse__ | prepared, not sent (check for a website first) |
+| 2027-01-02 | 千住 芳味 | 北千住 | Instagram @home_y_1010 | prepared, not sent (check for a website first) |
 
 ## Daily rotation (area · shop type) — used by the daily shop list
-1. 北千住 · カフェ — used 2026-12-05, 2026-12-19
+1. 北千住 · カフェ — used 2026-12-05, 2026-12-19, 2027-01-02 (4 cafés/bakery + 1 evening restaurant)
 2. 西新井 · 美容室 — used 2026-12-06, 2026-12-20 (only 3 new shops; added an eyelash salon)
 3. 竹ノ塚 · ネイルサロン — used 2026-12-07, 2026-12-21 (only 1 new in 竹ノ塚; 3 from nearby 西新井・青井)
 4. 綾瀬 · インドカレー / ネパール料理 — used 2026-12-08, 2026-12-22 (only 4 new shops; 綾瀬 has few curry shops on Instagram, added 亀有・お花茶屋)
